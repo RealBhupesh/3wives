@@ -33,12 +33,10 @@ export function EngineTeaser() {
         <div className="max-w-[620px]">
           <p className="mono-label">Inference engine</p>
           <h2 className="heading mt-4 text-[clamp(32px,4.2vw,50px)]">
-            Inside the 300 milliseconds
-            <br />
-            <span className="text-muted">between message and response.</span>
+            What happens in the 300 ms before a reply
           </h2>
           <p className="mt-5 max-w-[520px] text-[14.5px] leading-[1.7] text-muted">
-            Eight deterministic stages. A single identity. Every message is routed, grounded, scored for emotional
+            Every message passes eight checks. It is routed, grounded, scored for emotional
             context, and checked for cross-context leakage before it reaches a preview.
           </p>
         </div>

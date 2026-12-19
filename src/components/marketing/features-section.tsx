@@ -25,7 +25,7 @@ function CompactFeature({
   id?: string;
 }) {
   return (
-    <div id={id} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[28px] border border-line bg-white">
+    <div id={id} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[20px] border border-line bg-white">
       <div className={`stage stage-${tone} !rounded-none !p-5`}>
         <div className="relative shadow-[0_18px_40px_-24px_rgba(30,20,90,0.35)]">{children}</div>
       </div>
@@ -44,11 +44,7 @@ export function FeaturesSection() {
       <SectionHeading
         kicker="The platform"
         title={
-          <>
-            Seven systems.
-            <br />
-            <span className="text-muted">One identity.</span>
-          </>
+"Seven tools that work quietly in the background."
         }
         description="Every layer of the stack exists for the same reason: three relationships must feel like three complete lives, while remaining one coherent operation."
         action={
@@ -67,7 +63,7 @@ export function FeaturesSection() {
           id="twin"
           tone="olivia"
           kicker="Identity"
-          title="Replies that sound like you, because they learn from you."
+          title="Replies that sound like you, because they learn from you"
           description="The conversational twin learns vocabulary, rhythm, humor, emoji habits, and tone from your own messages. Drafts arrive in your voice, never a generic one, and nothing is sent without you."
           bullets={[
             "Per-relationship voice model trained on your own messages",
@@ -83,7 +79,7 @@ export function FeaturesSection() {
           id="isolation"
           tone="isabella"
           kicker="Isolation"
-          title="Each relationship is its own private world."
+          title="Each relationship is its own private world"
           description="Each relationship owns a separate vector memory namespace with its own retrieval key. The router resolves identity before it touches memory. There is no shared buffer to leak."
           bullets={[
             "One namespace per relationship, cryptographically separated",
@@ -100,7 +96,7 @@ export function FeaturesSection() {
           id="collision"
           tone="sophia"
           kicker="Coordination"
-          title="Conflicts resolved before they reach your calendar."
+          title="Conflicts resolved before they reach your calendar"
           description="The collision engine reads three calendars, travel buffers, and conversational commitments. When two plans overlap, it proposes a considerate change before the conflict ever reaches you."
           bullets={[
             "Overlap detection across all three calendars",
@@ -119,7 +115,7 @@ export function FeaturesSection() {
             id="anniversary"
           tone="sophia"
             kicker="Memory"
-            title="Every date remembered. Every gift considered."
+            title="Never forget a date that matters"
             description="Occasions are resolved once, then armed across redundant reminders. Gift history is checked before any recommendation reaches you."
           >
             <AnniversaryDemo />
@@ -128,7 +124,7 @@ export function FeaturesSection() {
             id="emotional"
           tone="olivia"
             kicker="Emotion"
-            title="Understand how each person is really feeling."
+            title="Understand how each person is really feeling"
             description="An independent emotional context model per relationship. The recommendation changes before the conversation does."
           >
             <EmotionalDemo />
@@ -137,7 +133,7 @@ export function FeaturesSection() {
             id="gift"
           tone="isabella"
             kicker="Gifts"
-            title="Thoughtful gifts, chosen for who they are."
+            title="Thoughtful gifts, chosen for who they are"
             description="Every suggestion is weighed against her interests, the occasion, and what you have already given."
           >
             <GiftDemo />
@@ -150,7 +146,7 @@ export function FeaturesSection() {
           id="incident"
           tone="danger"
           kicker="Response"
-          title="When something goes wrong, a calm plan in seconds."
+          title="When something goes wrong, a calm plan in seconds"
           description="When a difficult question arrives, 3Wives pauses all drafting, gathers the relevant context, and prepares three considered responses for you to choose from. Nothing is sent without you."
           bullets={[
             "Identity resolution across every namespace in under 300ms",

@@ -10,13 +10,9 @@ export function PricingPreview() {
         <SectionHeading
           kicker="Pricing"
           title={
-            <>
-              Simple pricing,
-              <br />
-              <span className="text-muted">per relationship.</span>
-            </>
+"You pay per relationship, not per message"
           }
-          description="Relationship infrastructure is priced per identity, not per message. Every plan includes full context isolation."
+          description="Every plan keeps each relationship fully separate. Start with one for free."
           action={
             <Link
               href="/pricing"

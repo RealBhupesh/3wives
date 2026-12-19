@@ -231,7 +231,7 @@ function MemoryVaultView() {
     <div className="space-y-4">
       <PageHeader
         kicker="Memory vault · 3 sealed namespaces"
-        title="Nothing is forgotten. Nothing is shared."
+        title="Nothing is forgotten. Nothing is shared"
         description="Every remembered detail lives in exactly one namespace. Retrieval is scoped at the storage layer, so a cross-context question returns nothing rather than the wrong thing."
         actions={
           <>

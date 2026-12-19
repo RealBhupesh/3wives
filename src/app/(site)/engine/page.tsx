@@ -19,7 +19,6 @@ export default function EnginePage() {
     <div className="pt-16">
       <section className="relative overflow-hidden border-b border-line pb-12 pt-16 md:pb-16 md:pt-20">
         <div aria-hidden className="absolute inset-0 grid-bg opacity-50" />
-        <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 top-0 h-[700px]" />
         <div className="container-page relative">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[700px]">

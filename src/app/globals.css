@@ -96,15 +96,15 @@ a:focus-visible {
 
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-weight: 700;
+    letter-spacing: -0.04em;
     line-height: 1;
   }
 
   .heading {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     line-height: 1.06;
   }
 
@@ -182,7 +182,7 @@ a:focus-visible {
 
   /* Triad: the three-lane brand mark used as a section marker */
   .triad {
-    display: inline-flex;
+    display: none;
     gap: 3px;
   }
   .triad > i {
@@ -202,59 +202,27 @@ a:focus-visible {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Soft three-colour wash built from the identity palette */
-  .aurora {
-    background:
-      radial-gradient(38% 46% at 18% 30%, rgba(242, 107, 29, 0.20), transparent 70%),
-      radial-gradient(40% 50% at 52% 12%, rgba(110, 86, 248, 0.22), transparent 70%),
-      radial-gradient(36% 46% at 84% 34%, rgba(15, 157, 138, 0.18), transparent 70%);
-    filter: saturate(1.1);
-  }
-
-  /* Coloured canvas that product mockups sit on */
+  /* Flat colour field that product mockups sit on. No glows, no blur. */
   .stage {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 28px;
-    padding: clamp(18px, 3.4vw, 44px);
-    background: var(--stage-bg, linear-gradient(140deg, #f1efff, #fbf7ff 55%, #eefbf8));
-    box-shadow: inset 0 0 0 1px rgba(9, 9, 11, 0.05);
+    border-radius: 20px;
+    padding: clamp(16px, 3vw, 40px);
+    background: var(--stage-bg, #efecff);
   }
-  .stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: radial-gradient(rgba(9, 9, 11, 0.07) 1px, transparent 1px);
-    background-size: 18px 18px;
-    mask-image: radial-gradient(70% 70% at 50% 40%, black, transparent);
-  }
-  .stage::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 60%;
-    aspect-ratio: 1;
-    right: -14%;
-    top: -26%;
-    border-radius: 999px;
-    background: var(--stage-glow, rgba(110, 86, 248, 0.28));
-    filter: blur(70px);
-  }
-  .stage-sophia { --stage-bg: linear-gradient(150deg, #fff3ea, #fffaf5 55%, #fff0e4); --stage-glow: rgba(242, 107, 29, 0.32); }
-  .stage-olivia { --stage-bg: linear-gradient(150deg, #f0edff, #faf8ff 55%, #ece8ff); --stage-glow: rgba(110, 86, 248, 0.32); }
-  .stage-isabella { --stage-bg: linear-gradient(150deg, #e9faf6, #f6fdfb 55%, #e3f7f2); --stage-glow: rgba(15, 157, 138, 0.30); }
-  .stage-danger { --stage-bg: linear-gradient(150deg, #fff0f0, #fffafa 55%, #ffeaea); --stage-glow: rgba(229, 56, 59, 0.26); }
-  .stage-ink { --stage-bg: linear-gradient(150deg, #13121f, #1d1a3a); --stage-glow: rgba(110, 86, 248, 0.55); }
+  .stage-sophia { --stage-bg: #ffe9da; }
+  .stage-olivia { --stage-bg: #ebe7ff; }
+  .stage-isabella { --stage-bg: #d9f2eb; }
+  .stage-danger { --stage-bg: #ffe5e3; }
+  .stage-ink { --stage-bg: #141318; }
 
-  .icon-tile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    color: #fff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -6px var(--tile-shadow, rgba(110, 86, 248, 0.6));
+  /* Hand-drawn style rule used under hero words and section markers */
+  .ink-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 0.09em;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
   }
 }
 
@@ -410,9 +378,3 @@ a:focus-visible {
 }
 .animate-marquee { animation: marquee 40s linear infinite; }
 
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -10px, 0); }
-}
-.animate-drift { animation: drift 7s ease-in-out infinite; }
-.animate-drift-slow { animation: drift 9s ease-in-out infinite; animation-delay: -3s; }

@@ -300,7 +300,7 @@ function RelationshipsView() {
     <div className="space-y-4">
       <PageHeader
         kicker="Relationship intelligence · 3 profiles"
-        title="Three people. Three separate truths."
+        title="Three people. Three separate truths"
         description="Every profile is an isolated context with its own voice model, memory namespace and commitment ledger. Edit one without touching the others."
         actions={
           <>

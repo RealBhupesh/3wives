@@ -75,7 +75,6 @@ export default function PricingPage() {
     <div className="pt-16">
       <section className="relative overflow-hidden border-b border-line pb-14 pt-16 md:pb-20 md:pt-20">
         <div aria-hidden className="absolute inset-0 grid-bg opacity-50" />
-        <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 top-0 h-[700px]" />
         <div className="container-page relative">
           <div className="max-w-[760px]">
             <div className="flex items-center gap-2">
@@ -117,7 +116,7 @@ export default function PricingPage() {
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="mono-label">Comparison</p>
-              <h2 className="heading mt-3 text-[clamp(28px,3.6vw,40px)]">Every difference, documented.</h2>
+              <h2 className="heading mt-3 text-[clamp(28px,3.6vw,40px)]">Every difference, documented</h2>
             </div>
             <p className="max-w-[320px] text-[12px] leading-relaxed text-muted">
               Enterprise adds custom identity routing, private deployment, and a dedicated operations team.

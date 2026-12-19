@@ -193,7 +193,7 @@ export default function GiftsPage() {
     <div className="space-y-4">
       <PageHeader
         kicker="Gift intelligence · 3 budgets"
-        title="Affection, with a ceiling."
+        title="Affection, with a ceiling"
         description="Every shortlist is scored for specificity, not price. The allocator proposes; the commander approves; no vendor is ever contacted in this environment."
         actions={
           <>

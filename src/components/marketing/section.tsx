@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
       <div className="max-w-[820px]">
-        {kicker && <p className="mono-label mb-5"><span className="triad" aria-hidden><i /><i /><i /></span>{kicker}</p>}
+        {kicker && <p className="mono-label mb-5">{kicker}</p>}
         <Tag className="heading text-[clamp(38px,5.4vw,72px)]">{title}</Tag>
         {description && (
           <p className="mt-6 max-w-[560px] text-[17px] leading-[1.6] text-muted">{description}</p>

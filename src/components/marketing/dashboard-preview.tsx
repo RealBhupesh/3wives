@@ -17,19 +17,14 @@ export function DashboardPreview() {
   ];
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
-      <div aria-hidden className="aurora absolute inset-x-0 bottom-0 h-[70%] opacity-80" />
+    <section className="relative overflow-hidden bg-surface-2 py-24 md:py-32">
       <div className="container-page relative">
         <SectionHeading
           kicker="Command center"
           title={
-            <>
-              One screen.
-              <br />
-              <span className="text-muted">Every version of your life.</span>
-            </>
+"Everything you need to know, on one screen."
           }
-          description="Relationship health, conversation coverage, emotional debt, gift spend, and collisions — resolved into a single operational picture."
+          description="Relationship health, conversation coverage, emotional debt, gift spend, and collisions, all in one place."
           action={
             <Link
               href="/dashboard"
