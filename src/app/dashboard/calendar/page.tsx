@@ -360,7 +360,7 @@ function CalendarView() {
     <div className="space-y-4">
       <PageHeader
         kicker="Calendar & collisions · single timeline, three contexts"
-        title="The calendar is the tell."
+        title="The calendar is the tell"
         description="Every commitment is indexed against the other two namespaces before it is confirmed. When two truths occupy the same hour, the system stops pretending."
         actions={
           <>

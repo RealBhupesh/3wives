@@ -636,7 +636,7 @@ function IncidentsView() {
   if (!selected) {
     return (
       <div className="space-y-4">
-        <PageHeader kicker="Incident center" title="No incidents on record." />
+        <PageHeader kicker="Incident center" title="No incidents on record" />
         <EmptyState
           icon={ShieldCheck}
           title="All contexts nominal"
@@ -650,7 +650,7 @@ function IncidentsView() {
     <div className="space-y-4">
       <PageHeader
         kicker="Incident center · severity ladder"
-        title="Manage the conversation before it manages you."
+        title="Manage the conversation before it manages you"
         description="Incidents are opened by the safety layer, not by the commander. Each console exposes evidence, analysis, candidate drafts and containment — in that order."
         actions={
           <>

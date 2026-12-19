@@ -19,7 +19,6 @@ export default function EnginePage() {
     <div className="pt-16">
       <section className="relative overflow-hidden border-b border-line pb-12 pt-16 md:pb-16 md:pt-20">
         <div aria-hidden className="absolute inset-0 grid-bg opacity-50" />
-        <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 top-0 h-[700px]" />
         <div className="container-page relative">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-[700px]">
@@ -28,14 +27,10 @@ export default function EnginePage() {
                 <span className="text-[11.5px] text-green">Engine operational</span>
                 <span className="text-[11.5px] text-faint">/ v2.4.1</span>
               </div>
-              <h1 className="heading mt-5 text-[clamp(40px,5.6vw,68px)]">
-                Eight stages.
-                <br />
-                One identity.
-                <br />
-                <span className="text-muted">Zero leakage.</span>
+              <h1 className="display mt-5 max-w-[720px] text-[clamp(40px,5.4vw,68px)]">
+                Eight checks before any reply reaches you
               </h1>
-              <p className="mt-5 max-w-[560px] text-[15px] leading-[1.7] text-muted">
+              <p className="mt-6 max-w-[560px] text-[18px] leading-[1.6] text-muted">
                 The inference engine is a deterministic pipeline, not a prompt. Every message is resolved to one
                 relationship, grounded in one namespace, and checked for cross-context exposure before you ever see a
                 draft.

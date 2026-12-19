@@ -292,7 +292,7 @@ export default function SettingsPage() {
     <div className="space-y-4">
       <PageHeader
         kicker="Settings · local workspace"
-        title="The commander's controls."
+        title="The commander's controls"
         description="Identity, inference posture and data ownership. Nothing here creates an account, contacts a server, or changes a real relationship."
         actions={
           <>

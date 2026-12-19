@@ -116,15 +116,3 @@ export function Portrait({
 }
 
 /** A small white card that floats over a mockup, used around hero and feature visuals. */
-export function FloatCard({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <div
-      className={cn(
-        "rounded-2xl border border-white/70 bg-white/90 p-3 shadow-[0_1px_2px_rgba(9,9,11,0.06),0_18px_40px_-18px_rgba(40,30,120,0.35)] backdrop-blur-md",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}

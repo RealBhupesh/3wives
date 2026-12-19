@@ -33,10 +33,8 @@ export function SecuritySection() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-20">
         <div>
           <p className="mono-label">Security architecture</p>
-          <h2 className="heading mt-4 text-[clamp(36px,4.6vw,56px)]">
-            Isolation is not a feature.
-            <br />
-            <span className="text-muted">It&apos;s the foundation.</span>
+          <h2 className="heading mt-4 text-[clamp(32px,4.2vw,52px)]">
+            Built so one conversation can never reach another
           </h2>
           <p className="mt-5 max-w-[480px] text-[16px] leading-[1.65] text-muted">
             Most assistants share one memory across every conversation. That is fine until the conversation is your
@@ -51,7 +49,7 @@ export function SecuritySection() {
               { icon: Fingerprint, title: "No training on your memories", detail: "Relationship data is used for inference only. Never for model training." },
             ].map((item) => (
               <li key={item.title} className="flex gap-3">
-                <span className="icon-tile mt-0.5 size-9 shrink-0 bg-gradient-to-br from-[#4fd1b5] to-[#0f9d8a]" style={{ ["--tile-shadow" as string]: "rgba(15,157,138,0.55)" }}>
+                <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-[#d9f2eb] text-[#0b7a6b]">
                   <item.icon className="size-4" />
                 </span>
                 <div>
@@ -69,7 +67,7 @@ export function SecuritySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_24px_60px_-28px_rgba(10,80,70,0.4)]"
+          className="relative overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(9,9,11,0.06)]"
         >
           <div className="flex h-10 items-center justify-between border-b border-line px-4">
             <div className="flex items-center gap-2">

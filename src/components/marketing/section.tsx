@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import { PillLink } from "./cta";
 
 export function SectionHeading({
   kicker,
@@ -19,10 +20,10 @@ export function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
       <div className="max-w-[820px]">
-        {kicker && <p className="mono-label mb-5"><span className="triad" aria-hidden><i /><i /><i /></span>{kicker}</p>}
-        <Tag className="heading text-[clamp(38px,5.4vw,72px)]">{title}</Tag>
+        {kicker && <p className="mono-label mb-5">{kicker}</p>}
+        <Tag className="heading text-[clamp(32px,4.2vw,52px)]">{title}</Tag>
         {description && (
-          <p className="mt-6 max-w-[560px] text-[17px] leading-[1.6] text-muted">{description}</p>
+          <p className="mt-5 max-w-[560px] text-[18px] leading-[1.6] text-muted">{description}</p>
         )}
       </div>
       {action && <div className="shrink-0">{action}</div>}
@@ -64,12 +65,12 @@ export function FeatureFrame({
         <div className={cn("lg:col-span-5", reverse && "lg:order-2")}>
           <p className="mono-label">{kicker}</p>
           <h3 className="heading mt-5 text-[clamp(32px,3.6vw,48px)]">{title}</h3>
-          <p className="mt-5 max-w-[460px] text-[16px] leading-[1.65] text-muted">{description}</p>
+          <p className="mt-5 max-w-[460px] text-[17px] leading-[1.6] text-muted">{description}</p>
           {bullets && (
             <ul className="mt-6 space-y-2.5">
               {bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-ink/80">
-                  <span className={cn("mt-[3px] flex size-5 shrink-0 items-center justify-center rounded-full text-white", TONE_DOT[tone])}>
+                <li key={bullet} className="flex items-start gap-3 text-[15px] leading-relaxed text-muted">
+                  <span className={cn("mt-[5px] flex size-4 shrink-0 items-center justify-center rounded-full text-white", TONE_DOT[tone])}>
                     <svg viewBox="0 0 12 12" className="size-3" aria-hidden><path d="M2.5 6.2 5 8.5 9.5 3.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </span>
                   {bullet}
@@ -78,18 +79,14 @@ export function FeatureFrame({
             </ul>
           )}
           {link && (
-            <a
-              href={link.href}
-              className="mt-7 inline-flex items-center gap-1.5 border-b border-ink/25 pb-0.5 text-[14px] font-medium text-ink transition-colors hover:border-ink"
-            >
+            <PillLink href={link.href} variant="ghost" className="mt-6 text-accent hover:text-ink">
               {link.label}
-              <span aria-hidden>↗</span>
-            </a>
+            </PillLink>
           )}
         </div>
         <div className={cn("lg:col-span-7", reverse && "lg:order-1")}>
           <div className={cn("stage", `stage-${tone}`)}>
-            <div className="relative shadow-[0_24px_60px_-28px_rgba(30,20,90,0.35)]">{children}</div>
+            <div className="shadow-card relative rounded-xl">{children}</div>
           </div>
         </div>
       </div>

@@ -531,7 +531,7 @@ function ConversationsView() {
     <div className="space-y-4">
       <PageHeader
         kicker="Conversation simulator · no external sends"
-        title="Say it here before you say it there."
+        title="Say it here before you say it there"
         description="Each thread is a sealed namespace. Write what you intend to say, inspect the predicted reply, then decide whether it goes anywhere. It does not."
         actions={
           <>
