@@ -49,7 +49,7 @@ export function TrustMetrics() {
     <section className="py-24 md:py-32">
       <div className="container-page">
         <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <h2 className="heading max-w-[640px] text-[clamp(34px,4.6vw,58px)]">
+          <h2 className="heading max-w-[640px] text-[clamp(32px,4.2vw,52px)]">
             Three people, each with their own world
           </h2>
           <p className="max-w-[400px] text-[16px] leading-[1.6] text-muted">
@@ -67,7 +67,7 @@ export function TrustMetrics() {
                 </span>
               </div>
               <div className="p-6">
-                <h3 className="text-[21px] font-bold tracking-[-0.02em]">{p.name}</h3>
+                <h3 className="text-[21px] font-semibold tracking-[-0.02em]">{p.name}</h3>
                 <p className="text-[13.5px] text-muted">{p.since}</p>
                 <ul className="mt-5 divide-y divide-line border-y border-line">
                   {p.memories.map((m) => (
@@ -93,7 +93,7 @@ export function TrustMetrics() {
               className={`py-7 pr-6 ${i % 2 === 1 ? "pl-6 border-l border-line" : ""} ${i === 2 ? "lg:pl-6 lg:border-l lg:border-line" : ""}`}
             >
               <dt className="sr-only">{label}</dt>
-              <dd className="text-[clamp(34px,4vw,48px)] font-bold leading-none tracking-[-0.04em]">{value}</dd>
+              <dd className="text-[clamp(34px,4vw,48px)] font-semibold leading-none tracking-[-0.04em]">{value}</dd>
               <dd className="mt-3 max-w-[220px] text-[14px] leading-snug text-muted">{label}</dd>
             </div>
           ))}

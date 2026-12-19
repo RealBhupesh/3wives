@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Circle, MoreHorizontal } from "lucide-react";
+import { Circle, MoreHorizontal } from "lucide-react";
 import { createInitialState, DEMO_NOW } from "@/lib/data";
 import { IdentityAvatar } from "@/components/brand/identity-avatar";
 import { LineChart, Ring, Sparkline } from "@/components/charts";
 import { SectionHeading } from "./section";
+import { PillLink } from "./cta";
 import { cn } from "@/lib/utils";
 
 const NAV = ["Command Center", "Relationship Intelligence", "Conversations", "Memory Vault", "Calendar & Collisions", "Gift Intelligence", "Incident Center"];
@@ -26,13 +27,9 @@ export function DashboardPreview() {
           }
           description="Relationship health, conversation coverage, emotional debt, gift spend, and collisions, all in one place."
           action={
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-[12.5px] font-medium text-ground transition-colors hover:bg-ink/85"
-            >
+            <PillLink href="/dashboard" variant="dark">
               Open the live demo
-              <ArrowUpRight className="size-3.5" />
-            </Link>
+            </PillLink>
           }
         />
 

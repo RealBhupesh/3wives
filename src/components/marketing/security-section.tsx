@@ -33,7 +33,7 @@ export function SecuritySection() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-20">
         <div>
           <p className="mono-label">Security architecture</p>
-          <h2 className="heading mt-4 text-[clamp(36px,4.6vw,56px)]">
+          <h2 className="heading mt-4 text-[clamp(32px,4.2vw,52px)]">
             Built so one conversation can never reach another
           </h2>
           <p className="mt-5 max-w-[480px] text-[16px] leading-[1.65] text-muted">

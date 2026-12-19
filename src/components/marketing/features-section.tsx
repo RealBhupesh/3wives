@@ -25,13 +25,13 @@ function CompactFeature({
   id?: string;
 }) {
   return (
-    <div id={id} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[20px] border border-line bg-white">
+    <div id={id} className="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-line bg-white">
       <div className={`stage stage-${tone} !rounded-none !p-5`}>
-        <div className="relative shadow-[0_18px_40px_-24px_rgba(30,20,90,0.35)]">{children}</div>
+        <div className="shadow-card relative rounded-xl">{children}</div>
       </div>
       <div className="flex-1 p-6">
         <p className="mono-label">{kicker}</p>
-        <h3 className="mt-2 text-[20px] font-bold leading-tight tracking-[-0.025em]">{title}</h3>
+        <h3 className="mt-2 text-[20px] font-semibold leading-tight tracking-[-0.025em]">{title}</h3>
         <p className="mt-2 text-[14px] leading-relaxed text-muted">{description}</p>
       </div>
     </div>

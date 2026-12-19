@@ -81,12 +81,10 @@ export default function PricingPage() {
               <span className="status-dot text-green" />
               <span className="text-[11.5px] text-green">Pricing · demonstration</span>
             </div>
-            <h1 className="heading mt-5 text-[clamp(42px,6vw,72px)]">
-              Relationship infrastructure.
-              <br />
-              <span className="text-muted">Priced per identity.</span>
+            <h1 className="display mt-5 max-w-[760px] text-[clamp(40px,5.4vw,68px)]">
+              Pricing that grows with your relationships
             </h1>
-            <p className="mt-6 max-w-[560px] text-[15px] leading-[1.7] text-muted">
+            <p className="mt-6 max-w-[560px] text-[18px] leading-[1.6] text-muted">
               Every version of your life gets its own namespace, memory store, and voice model. Choose the number of
               identities. Isolation is included on all of them.
             </p>

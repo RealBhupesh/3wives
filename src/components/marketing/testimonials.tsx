@@ -49,7 +49,7 @@ export function Testimonials() {
     <section id="customers" className="scroll-mt-24 border-t border-line bg-surface-2 py-24 md:py-32">
       <div className="container-page">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="heading max-w-[640px] text-[clamp(34px,4.6vw,58px)]">What members tell us</h2>
+          <h2 className="heading max-w-[640px] text-[clamp(32px,4.2vw,52px)]">What members tell us</h2>
           <p className="max-w-[360px] text-[15px] leading-relaxed text-muted">
             Surnames shortened at their request. We think that&apos;s the right default.
           </p>
@@ -61,7 +61,7 @@ export function Testimonials() {
               <blockquote
                 className={
                   q.feature
-                    ? "text-[30px] font-bold leading-[1.12] tracking-[-0.03em]"
+                    ? "text-[30px] font-semibold leading-[1.12] tracking-[-0.03em]"
                     : "text-[16px] leading-[1.65] text-ink"
                 }
               >

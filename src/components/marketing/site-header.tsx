@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { AnnouncementBar } from "./announcement-bar";
+import { PillLink } from "./cta";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -32,22 +32,20 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        scrolled && "-translate-y-9",
+        "fixed inset-x-0 top-0 z-40",
       )}
     >
-      <AnnouncementBar />
       <div
         className={cn(
           "transition-colors duration-300",
-          scrolled ? "border-b border-line bg-white/80 backdrop-blur-xl" : "border-b border-transparent",
+          scrolled ? "border-b border-line bg-white/85 backdrop-blur-xl" : "border-b border-transparent",
         )}
       >
       <div className="container-page grid h-16 grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center">
           <Logo />
         </div>
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 rounded-full border border-line bg-white/70 p-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {LINKS.map((link) => {
               const active = link.href === "/pricing" ? pathname === "/pricing" : link.href === "/engine" ? pathname === "/engine" : false;
               return (
@@ -55,8 +53,8 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-[13.5px] transition-colors",
-                    active ? "bg-ink text-white" : "text-muted hover:bg-ink/[0.05] hover:text-ink",
+                    "px-3.5 py-1.5 text-[15px] font-semibold tracking-[-0.01em] transition-colors",
+                    active ? "text-accent" : "text-ink hover:text-ink/60",
                   )}
                 >
                   {link.label}
@@ -66,15 +64,8 @@ export function SiteHeader() {
           </nav>
 
         <div className="hidden items-center justify-end gap-2 md:flex">
-          <Button asChild variant="ghost" size="sm" className="rounded-full text-[13.5px]">
-            <Link href="/dashboard">Sign in</Link>
-          </Button>
-          <Button asChild size="sm" className="h-9 rounded-full px-4 text-[13.5px]">
-            <Link href="/pricing">
-              Get 3Wives
-              <ArrowUpRight />
-            </Link>
-          </Button>
+          <PillLink href="/dashboard" variant="ghost">Sign in</PillLink>
+          <PillLink href="/pricing" className="h-9 px-4 text-[14.5px]">Start free</PillLink>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
