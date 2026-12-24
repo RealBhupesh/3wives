@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Pencil, RotateCcw, ShieldAlert } from "lucide-react";
+import { PenLine, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Leak } from "@/lib/inference";
 
@@ -11,7 +11,7 @@ function Marked({ text, term }: { text: string; term?: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="rounded-[3px] bg-[#fbe3e1] px-0.5 text-[#9f2226]">{text.slice(at, at + term.length)}</mark>
+      <mark className="bg-accent/20 text-accent-ink">{text.slice(at, at + term.length)}</mark>
       {text.slice(at + term.length)}
     </>
   );
@@ -20,6 +20,7 @@ function Marked({ text, term }: { text: string; term?: string }) {
 export function DraftCard({
   name,
   text,
+  version,
   leak,
   onApprove,
   onRewrite,
@@ -28,6 +29,8 @@ export function DraftCard({
 }: {
   name: string;
   text: string;
+  /** Which of the written alternatives this is, such as "1 of 2". */
+  version?: string;
   leak?: Leak | null;
   onApprove: () => void;
   onRewrite: () => void;
@@ -36,58 +39,59 @@ export function DraftCard({
 }) {
   const [editing, setEditing] = useState<string | null>(null);
 
-  if (editing !== null) {
-    return (
-      <div className="shadow-card rounded-[10px] border border-line-strong bg-white p-3">
+  return (
+    <div className="mt-2 max-w-[560px] rounded-md border border-line bg-shell">
+      <div className="flex items-center gap-2 px-3.5 pt-3 text-faint">
+        {leak ? <ShieldAlert className="size-3.5 text-accent-ink" strokeWidth={1.75} /> : <PenLine className="size-3.5" strokeWidth={1.75} />}
+        <span className={leak ? "text-accent-ink" : undefined}>{leak ? "Held" : `Draft for ${name}`}</span>
+        {version && !leak && <span className="meta ml-auto text-[11px]">{version}</span>}
+      </div>
+
+      {editing === null ? (
+        <p className="px-3.5 pt-2 text-[15px] leading-[1.5] [overflow-wrap:anywhere]">
+          <Marked text={text} term={leak?.term} />
+        </p>
+      ) : (
         <textarea
           autoFocus
           aria-label={`Edit the reply to ${name}`}
           value={editing}
           onChange={(event) => setEditing(event.target.value)}
           rows={3}
-          className="block w-full resize-none bg-transparent text-[14px] leading-[1.5] outline-none focus-visible:outline-none max-md:text-[16px]"
+          className="mx-2 mt-1.5 block w-[calc(100%-16px)] resize-none rounded-sm border border-line-strong bg-surface px-1.5 py-1 text-[15px] leading-[1.5] outline-none focus:border-ink focus-visible:outline-none max-md:text-[16px]"
         />
-        <div className="mt-2 flex gap-1.5">
-          <Button
-            size="xs"
-            disabled={!editing.trim()}
-            onClick={() => {
-              onEdit?.(editing.trim());
-              setEditing(null);
-            }}
-          >
-            Save
-          </Button>
-          <Button size="xs" variant="ghost" onClick={() => setEditing(null)}>
-            Cancel
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="shadow-card overflow-hidden rounded-[10px] border border-line-strong bg-white">
-      {leak && (
-        <div className="flex gap-2 border-b border-line bg-[#fdf6f5] px-3.5 py-2.5 text-[12.5px]">
-          <ShieldAlert className="mt-px size-4 shrink-0 text-red" />
-          <p>
-            <span className="font-medium">Held.</span> {name} doesn&apos;t know about {leak.term}. That comes from{" "}
-            {leak.owner}&apos;s side.
-          </p>
-        </div>
       )}
-      <p className="px-3.5 pb-1 pt-3 text-[14px] leading-[1.5] [overflow-wrap:anywhere]">
-        <Marked text={text} term={leak?.term} />
-      </p>
-      <div className="flex flex-wrap items-center gap-1.5 px-3 pb-3 pt-2">
-        {leak ? (
+
+      {leak && editing === null && (
+        <p className="px-3.5 pt-2 text-muted">
+          {name} doesn&apos;t know about {leak.term}. That comes from {leak.owner}&apos;s side.
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-1.5 p-3">
+        {editing !== null ? (
+          <>
+            <Button
+              size="xs"
+              disabled={!editing.trim()}
+              onClick={() => {
+                onEdit?.(editing.trim());
+                setEditing(null);
+              }}
+            >
+              Save
+            </Button>
+            <Button size="xs" variant="ghost" onClick={() => setEditing(null)}>
+              Cancel
+            </Button>
+          </>
+        ) : leak ? (
           <>
             <Button size="xs" onClick={onRewrite}>
               Rewrite without it
             </Button>
             {onAllow && (
-              <Button size="xs" variant="ghost" onClick={onAllow}>
+              <Button size="xs" variant="outline" onClick={onAllow}>
                 Keep it anyway
               </Button>
             )}
@@ -95,18 +99,15 @@ export function DraftCard({
         ) : (
           <>
             <Button size="xs" onClick={onApprove}>
-              <Check />
               Approve
             </Button>
-            <Button size="xs" variant="ghost" onClick={onRewrite}>
-              <RotateCcw />
+            <Button size="xs" variant="outline" onClick={onRewrite}>
               Rewrite
             </Button>
           </>
         )}
-        {onEdit && (
+        {onEdit && editing === null && (
           <Button size="xs" variant="ghost" onClick={() => setEditing(text)}>
-            <Pencil />
             Edit
           </Button>
         )}

@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "flex h-8 w-full rounded-[7px] border border-line-strong bg-white px-2.5 py-1 text-[13px] text-ink shadow-none transition-colors placeholder:text-faint focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-8 w-full rounded-sm border border-line-strong bg-surface px-2.5 py-1 text-[13px] text-ink shadow-none transition-colors placeholder:text-faint focus-visible:border-ink focus-visible:outline-none focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, type, ...props }, ref) => (
@@ -29,7 +29,7 @@ export const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttribute
 );
 Label.displayName = "Label";
 
-const CHEVRON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="#6c6f78" stroke-width="1.3"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')}")`;
+const CHEVRON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="#6f6863" stroke-width="1.3"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')}")`;
 
 export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(
   ({ className, children, style, ...props }, ref) => (

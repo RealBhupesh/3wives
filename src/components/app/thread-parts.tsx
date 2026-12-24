@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
-import { ArrowUp, ChevronRight } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowUp } from "lucide-react";
 import type { WifeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { AgentMark, Avatar } from "./ui";
@@ -11,78 +11,52 @@ import { AgentMark, Avatar } from "./ui";
  * website feeds them fixed examples, so the two can't drift apart.
  */
 
-export function HerMessages({ person, name, time, texts }: { person: WifeId; name: string; time: string; texts: string[] }) {
+function Turn({ mark, name, time, children }: { mark: ReactNode; name: string; time?: string; children: ReactNode }) {
   return (
-    <div className="flex gap-2.5">
-      <Avatar person={person} size={26} />
-      <div className="min-w-0 max-w-[85%]">
-        <p className="flex h-[18px] items-baseline gap-1.5">
-          <span className="font-semibold">{name}</span>
-          <span className="text-[12px] text-faint">{time}</span>
+    <div className="flex gap-3">
+      <span className="mt-px">{mark}</span>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-baseline gap-2">
+          <span className="font-medium">{name}</span>
+          {time && <span className="meta text-[11px] text-faint">{time}</span>}
         </p>
-        <div className="mt-1 flex flex-col items-start gap-1">
-          {texts.map((text, index) => (
-            <p key={index} className="rounded-[14px] bg-[#f1f1f2] px-3 py-[7px] leading-[1.45] [overflow-wrap:anywhere]">
-              {text}
-            </p>
-          ))}
-        </div>
+        <div className="mt-0.5 space-y-1.5">{children}</div>
       </div>
     </div>
   );
 }
 
-export function YourMessages({ texts }: { texts: string[] }) {
+const says = "max-w-[64ch] [overflow-wrap:anywhere]";
+
+export function HerMessages({ person, name, time, texts }: { person: WifeId; name: string; time?: string; texts: string[] }) {
   return (
-    <div className="flex flex-col items-end gap-1 pl-12">
+    <Turn mark={<Avatar person={person} size={24} />} name={name} time={time}>
       {texts.map((text, index) => (
-        <p key={index} className="rounded-[14px] bg-[#1f1f1f] px-3 py-[7px] leading-[1.45] text-white [overflow-wrap:anywhere]">
+        <p key={index} className={says}>
           {text}
         </p>
       ))}
-    </div>
+    </Turn>
   );
 }
 
-/** Collapsed record of what the assistant did, in the order it did it. */
-export function WorkLog({ label, steps, defaultOpen = false }: { label: string; steps: ReactNode[]; defaultOpen?: boolean }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const id = useId();
+export function YourMessages({ name = "Daniel", time, texts }: { name?: string; time?: string; texts: string[] }) {
   return (
-    <div className="text-faint">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-        className="-ml-0.5 flex items-center gap-1 rounded text-[12.5px] transition-colors hover:text-ink"
-      >
-        <ChevronRight className={cn("size-3.5 transition-transform", open && "rotate-90")} />
-        {label}
-      </button>
-      {open && (
-        <ol id={id} className="ml-[5px] mt-1.5 space-y-1.5 border-l border-line-strong pl-3.5 text-[12.5px]">
-          {steps.map((step, index) => (
-            <li key={index}>{step}</li>
-          ))}
-        </ol>
-      )}
-    </div>
-  );
-}
-
-export function AgentTurn({ time, children }: { time: string; children: ReactNode }) {
-  return (
-    <div className="flex gap-2.5">
-      <AgentMark size={26} />
-      <div className="min-w-0 flex-1">
-        <p className="flex h-[18px] items-baseline gap-1.5">
-          <span className="font-semibold">3Wives</span>
-          <span className="text-[12px] text-faint">{time}</span>
+    <Turn mark={<Avatar person="you" size={24} />} name={name} time={time}>
+      {texts.map((text, index) => (
+        <p key={index} className={says}>
+          {text}
         </p>
-        <div className="mt-1 space-y-2.5">{children}</div>
-      </div>
-    </div>
+      ))}
+    </Turn>
+  );
+}
+
+export function AgentTurn({ time, children }: { time?: string; children: ReactNode }) {
+  return (
+    <Turn mark={<AgentMark size={24} />} name="3Wives" time={time}>
+      {children}
+    </Turn>
   );
 }
 
@@ -90,16 +64,16 @@ export function Composer({
   placeholder,
   onSubmit,
   leading,
+  trailing,
   disabled,
-  large,
   label,
 }: {
   placeholder: string;
   label: string;
   onSubmit?: (text: string) => void;
   leading?: ReactNode;
+  trailing?: ReactNode;
   disabled?: boolean;
-  large?: boolean;
 }) {
   const [text, setText] = useState("");
   const ready = text.trim().length > 0 && !disabled;
@@ -109,7 +83,7 @@ export function Composer({
     setText("");
   };
   return (
-    <div className="shadow-card rounded-[14px] border border-line-strong bg-white transition-colors focus-within:border-ink/30">
+    <div className="rounded-md border border-[#a8a19c] bg-surface transition-colors focus-within:border-ink">
       <textarea
         aria-label={label}
         value={text}
@@ -121,24 +95,26 @@ export function Composer({
           }
         }}
         placeholder={placeholder}
-        rows={large ? 3 : 2}
-        className={cn(
-          "block w-full resize-none bg-transparent px-3.5 pt-3 leading-[1.45] outline-none placeholder:text-faint focus-visible:outline-none max-md:text-[16px]",
-          large && "text-[14px]",
-        )}
+        rows={2}
+        className="block w-full resize-none bg-transparent px-3 pt-2.5 outline-none placeholder:text-faint focus-visible:outline-none max-md:text-[16px]"
       />
-      <div className="flex items-center justify-between gap-2 px-2 pb-2">
-        <div className="flex min-w-0 items-center gap-1 text-[12.5px] text-faint">{leading}</div>
+      <div className="flex items-center gap-2 px-2 pb-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1">{leading}</div>
+        {trailing}
         <button
           type="button"
           aria-label="Send to 3Wives"
           onClick={submit}
           disabled={!ready}
-          className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#1f1f1f] text-white transition-colors hover:bg-ink/80 disabled:bg-ink/25"
+          className={cn("flex size-7 shrink-0 items-center justify-center rounded-sm transition-colors", ready ? "bg-ink text-white hover:bg-[#3a3633]" : "bg-stone-2 text-faint")}
         >
-          <ArrowUp className="size-4" />
+          <ArrowUp className="size-4" strokeWidth={1.75} />
         </button>
       </div>
     </div>
   );
 }
+
+/** A small control in the composer's bottom row. */
+export const composerControl = (on = false) =>
+  cn("flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm px-2 transition-colors", on ? "bg-accent-tint text-accent-ink" : "text-muted hover:bg-stone hover:text-ink");

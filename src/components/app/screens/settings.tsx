@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Bell, CreditCard, Database, MessageSquareText, User } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/controls";
@@ -11,16 +10,16 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Input } from "@/components/ui/input";
 import { useDemo } from "@/lib/store";
 import type { PlanId, Settings } from "@/lib/types";
-import { AppPage } from "../page";
+import { AppPage, PageTab } from "../page";
 import { exportFile } from "../shell";
-import { Card, rowClass } from "../ui";
+import { Card } from "../ui";
 
 const SECTIONS = [
-  { id: "account", label: "Account", icon: User },
-  { id: "drafting", label: "Drafting", icon: MessageSquareText },
-  { id: "alerts", label: "Alerts", icon: Bell },
-  { id: "plan", label: "Plan", icon: CreditCard },
-  { id: "data", label: "Your data", icon: Database },
+  { id: "account", label: "Account" },
+  { id: "drafting", label: "Drafting" },
+  { id: "alerts", label: "Alerts" },
+  { id: "plan", label: "Plan" },
+  { id: "data", label: "Your data" },
 ] as const;
 
 const PLAN_NAMES: Record<PlanId, string> = { monogamy: "Solo", dual: "Duo", triple: "Trio", enterprise: "Enterprise" };
@@ -31,24 +30,15 @@ export function SettingsScreen() {
 
   return (
     <AppPage
-      listTitle="Settings"
-      list={
-        <ul className="space-y-px">
-          {SECTIONS.map((item) => (
-            <li key={item.id}>
-              <Link href={`/dashboard/settings?section=${item.id}`} aria-current={item.id === section.id ? "page" : undefined} className={rowClass(item.id === section.id)}>
-                <item.icon className="size-4 text-faint" />
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      }
-      title={<span className="font-medium">Settings</span>}
+      title={SECTIONS.map((item) => (
+        <PageTab key={item.id} href={`/dashboard/settings?section=${item.id}`} active={item.id === section.id}>
+          <span className="whitespace-nowrap">{item.label}</span>
+        </PageTab>
+      ))}
     >
       <div className="slim-scroll flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[640px] px-4 pb-16 pt-8">
-          <h1 className="mb-5 font-[family-name:var(--font-display)] text-[22px] tracking-[-0.02em]">{section.label}</h1>
+          <h1 className="mb-5 text-[24px] tracking-[-0.03em]">{section.label}</h1>
           {section.id === "account" && <AccountSection />}
           {section.id === "drafting" && (
             <Card className="divide-y divide-line">
@@ -76,7 +66,7 @@ function SettingRow({ title, note, children }: { title: string; note?: string; c
     <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3">
       <div className="min-w-0 flex-1 basis-[200px]">
         <p className="font-medium">{title}</p>
-        {note && <p className="mt-0.5 text-[12.5px] text-faint">{note}</p>}
+        {note && <p className="mt-0.5 text-faint">{note}</p>}
       </div>
       {children}
     </div>
@@ -89,7 +79,7 @@ function Toggle({ name, title, note }: { name: keyof Settings; title: string; no
     <div className="flex items-center justify-between gap-8 px-4 py-3">
       <div>
         <p className="font-medium">{title}</p>
-        <p className="mt-0.5 text-[12.5px] text-faint">{note}</p>
+        <p className="mt-0.5 text-faint">{note}</p>
       </div>
       <Switch aria-label={title} checked={state.settings[name]} onCheckedChange={(checked) => updateSettings({ [name]: checked })} />
     </div>
@@ -144,14 +134,14 @@ function DataSection() {
           </Button>
         </SettingRow>
         <SettingRow title="Start the demo over" note="Puts back the original people, messages and plans. Your changes are lost.">
-          <Button size="xs" variant="outline" className="text-red" onClick={() => setConfirming(true)}>
+          <Button size="xs" variant="outline" onClick={() => setConfirming(true)}>
             Start over
           </Button>
         </SettingRow>
       </Card>
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent className="max-w-[380px] gap-3 p-5 text-[13px]">
-          <DialogTitle className="text-[15px] font-semibold">Start the demo over?</DialogTitle>
+          <DialogTitle className="text-[18px]">Start the demo over?</DialogTitle>
           <DialogDescription className="text-[13px]">Everything you changed in this browser will be replaced with the original sample data.</DialogDescription>
           <div className="mt-1 flex justify-end gap-1.5">
             <Button size="xs" variant="ghost" onClick={() => setConfirming(false)}>

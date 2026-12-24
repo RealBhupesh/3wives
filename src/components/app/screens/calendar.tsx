@@ -2,8 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addDays, addMonths, addWeeks, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameDay, isSameMonth, isToday, startOfMonth, startOfWeek } from "date-fns";
-import { CalendarX2, ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { addDays, addWeeks, eachDayOfInterval, endOfWeek, format, isSameDay, isSameMonth, isToday, startOfWeek } from "date-fns";
+import { CalendarX2, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -13,9 +13,9 @@ import { useDemo } from "@/lib/store";
 import type { CalendarEvent, Conflict, WifeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { openConflicts } from "../attention";
-import { AppPage, iconButton } from "../page";
-import { PeopleFilter, type PersonFilter } from "../people-filter";
-import { Avatar, Empty, ListLabel, personColor, rowClass } from "../ui";
+import { AppPage, iconButton, PageTitle } from "../page";
+import { PeopleFilter, type PersonFilter } from "../person-filter";
+import { Avatar, Empty, GroupBar, personColor, rowClass, StatusMark } from "../ui";
 
 const FIRST_HOUR = 8;
 const HOURS = 16;
@@ -76,61 +76,44 @@ function Calendar({ requested }: { requested: string | null }) {
     if (window.matchMedia("(max-width: 1279px)").matches) setMobileOpen(true);
   };
 
-  const details = event ? (
-    <EventDetails key={event.id} event={event} conflict={conflicts.find((item) => item.first.id === event.id || item.second.id === event.id)} onMoved={(date) => setAnchor(date)} onRemoved={() => { setSelected(null); setMobileOpen(false); }} />
-  ) : undefined;
+  const details = event && (
+    <EventDetails
+      key={event.id}
+      event={event}
+      conflict={conflicts.find((item) => item.first.id === event.id || item.second.id === event.id)}
+      onMoved={(date) => setAnchor(date)}
+      onClose={() => {
+        setSelected(null);
+        setMobileOpen(false);
+      }}
+    />
+  );
 
   const heading = isSameMonth(first, last) ? format(first, "MMMM yyyy") : `${format(first, "MMM")} – ${format(last, "MMM yyyy")}`;
 
   return (
     <AppPage
-      listTitle="Calendar"
-      listActions={
-        <button type="button" aria-label="Add a plan" onClick={() => setAdding(true)} className={iconButton}>
-          <Plus className="size-4" />
-        </button>
-      }
-      list={
-        <div className="space-y-5">
-          <MiniMonth anchor={anchor} events={visible} onPick={setAnchor} />
-          <PeopleFilter
-            value={person}
-            onChange={setPerson}
-            meta={(value) => state.events.filter((item) => new Date(item.start) > new Date() && (value === "all" || item.wifeId === value)).length}
-          />
-          {conflicts.length > 0 && (
-            <div>
-              <ListLabel count={conflicts.length}>Double bookings</ListLabel>
-              {conflicts.map((conflict) => (
-                <button key={conflict.id} type="button" onClick={() => select(conflict.second)} className={rowClass(selected === conflict.second.id)}>
-                  <CalendarX2 className="size-4 shrink-0 text-amber" />
-                  <span className="flex-1 truncate">{format(new Date(conflict.second.start), "EEEE, MMM d")}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      }
-      title={<h1 className="truncate font-medium">{heading}</h1>}
+      title={<PageTitle>{heading}</PageTitle>}
       actions={
         <>
           <button type="button" aria-label="Previous week" onClick={() => setAnchor(addWeeks(anchor, -1))} className={iconButton}>
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4" strokeWidth={1.75} />
           </button>
           <button type="button" aria-label="Next week" onClick={() => setAnchor(addWeeks(anchor, 1))} className={iconButton}>
-            <ChevronRight className="size-4" />
+            <ChevronRight className="size-4" strokeWidth={1.75} />
           </button>
           <Button size="xs" variant="outline" onClick={() => setAnchor(new Date())} className="max-sm:hidden">
             Today
           </Button>
           <Button size="xs" onClick={() => setAdding(true)}>
-            <Plus /> Add plan
+            Add plan
           </Button>
         </>
       }
-      details={details}
-      detailsTitle="Plan"
-      detailsInline
+      toolbar={<PeopleFilter value={person} onChange={setPerson} count={(value) => state.events.filter((item) => new Date(item.start) > new Date() && (value === "all" || item.wifeId === value)).length} />}
+      panel={details || <Upcoming conflicts={conflicts} events={visible} onSelect={select} />}
+      panelTitle="Plans"
+      panelInline
     >
       <WeekGrid days={days} events={inWeek} selected={selected} conflicted={conflicted} onSelect={select} />
       <Agenda days={days} events={inWeek} conflicted={conflicted} onSelect={select} />
@@ -145,50 +128,37 @@ function Calendar({ requested }: { requested: string | null }) {
   );
 }
 
-function MiniMonth({ anchor, events, onPick }: { anchor: Date; events: CalendarEvent[]; onPick: (date: Date) => void }) {
-  const days = eachDayOfInterval({ start: startOfWeek(startOfMonth(anchor), week), end: endOfWeek(endOfMonth(anchor), week) });
+function Upcoming({ conflicts, events, onSelect }: { conflicts: Conflict[]; events: CalendarEvent[]; onSelect: (event: CalendarEvent) => void }) {
+  const ahead = events.filter((event) => new Date(event.start) > new Date()).sort((a, b) => a.start.localeCompare(b.start));
+  const groups = [
+    { label: "Double booked", status: "waiting" as const, rows: conflicts.map((conflict) => conflict.second) },
+    { label: "Confirmed", status: "done" as const, rows: ahead.filter((event) => !event.tentative) },
+    { label: "Not confirmed", status: "soon" as const, rows: ahead.filter((event) => event.tentative) },
+  ].filter((group) => group.rows.length > 0);
   return (
-    <div className="px-2">
-      <div className="mb-1 flex items-center justify-between">
-        <span className="text-[12.5px] font-medium">{format(anchor, "MMMM yyyy")}</span>
-        <span className="-mr-1.5 flex">
-          <button type="button" aria-label="Previous month" className={iconButton} onClick={() => onPick(addMonths(anchor, -1))}>
-            <ChevronLeft className="size-3.5" />
-          </button>
-          <button type="button" aria-label="Next month" className={iconButton} onClick={() => onPick(addMonths(anchor, 1))}>
-            <ChevronRight className="size-3.5" />
-          </button>
-        </span>
-      </div>
-      <div className="grid grid-cols-7 text-center text-[11.5px]">
-        {days.slice(0, 7).map((day) => (
-          <span key={day.toISOString()} className="py-1 text-faint">
-            {format(day, "EEEEE")}
-          </span>
+    <>
+      <p className="flex h-11 items-center border-b border-line px-4 font-medium">Coming up</p>
+      <div className="space-y-4 p-2.5">
+        {groups.map((group) => (
+          <section key={group.label}>
+            <GroupBar mark={<StatusMark status={group.status} />} count={group.rows.length}>
+              {group.label}
+            </GroupBar>
+            <ul className="pt-1">
+              {group.rows.map((event) => (
+                <li key={event.id}>
+                  <button type="button" onClick={() => onSelect(event)} className={rowClass()}>
+                    <Avatar person={event.wifeId} size={18} />
+                    <span className="min-w-0 flex-1 truncate">{event.title}</span>
+                    <span className="meta shrink-0 text-faint">{format(new Date(event.start), "MMM d")}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-        {days.map((day) => {
-          const inView = isSameDay(startOfWeek(day, week), startOfWeek(anchor, week));
-          return (
-            <button
-              key={day.toISOString()}
-              type="button"
-              aria-label={format(day, "EEEE, MMMM d")}
-              onClick={() => onPick(day)}
-              className={cn(
-                "relative flex h-7 items-center justify-center first:rounded-l-[6px] hover:bg-ink/[0.07]",
-                inView && "bg-ink/[0.045]",
-                !isSameMonth(day, anchor) && "text-faint/60",
-              )}
-            >
-              <span className={cn("flex size-[22px] items-center justify-center rounded-full", isToday(day) && "bg-[#1f1f1f] text-white")}>{format(day, "d")}</span>
-              {!isToday(day) && events.some((event) => isSameDay(new Date(event.start), day)) && (
-                <span className="absolute bottom-[2px] size-[3px] rounded-full bg-ink/45" />
-              )}
-            </button>
-          );
-        })}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -201,12 +171,12 @@ function WeekGrid({ days, events, selected, conflicted, onSelect }: { days: Date
 
   return (
     <div ref={scroller} className="slim-scroll hidden flex-1 overflow-y-auto md:block">
-      <div className="sticky top-0 z-20 flex border-b border-line bg-ground">
+      <div className="sticky top-0 z-20 flex border-b border-line bg-surface">
         <span className="w-13 shrink-0" />
         {days.map((day) => (
-          <div key={day.toISOString()} className="flex flex-1 items-center justify-center gap-1.5 border-l border-line py-1.5 text-[12.5px] text-faint">
+          <div key={day.toISOString()} className="flex flex-1 items-center justify-center gap-1.5 border-l border-line py-1.5 text-faint">
             {format(day, "EEE")}
-            <span className={cn("flex h-[22px] min-w-[22px] items-center justify-center rounded-full font-medium text-ink", isToday(day) && "bg-[#1f1f1f] text-white")}>{format(day, "d")}</span>
+            <span className={cn("flex h-[22px] min-w-[22px] items-center justify-center rounded-xs px-1 font-medium text-ink", isToday(day) && "bg-accent-tint text-accent-ink")}>{format(day, "d")}</span>
           </div>
         ))}
       </div>
@@ -214,7 +184,7 @@ function WeekGrid({ days, events, selected, conflicted, onSelect }: { days: Date
         <div className="w-13 shrink-0">
           {Array.from({ length: HOURS }, (_, index) => (
             <div key={index} className="relative" style={{ height: HOUR_PX }}>
-              {index > 0 && <span className="absolute -top-[9px] right-2 text-[11px] text-faint">{format(new Date(2020, 0, 1, FIRST_HOUR + index), "h a")}</span>}
+              {index > 0 && <span className="meta absolute -top-[9px] right-2 text-[10.5px] text-faint">{format(new Date(2020, 0, 1, FIRST_HOUR + index), "h a")}</span>}
             </div>
           ))}
         </div>
@@ -236,14 +206,14 @@ function WeekGrid({ days, events, selected, conflicted, onSelect }: { days: Date
                   type="button"
                   onClick={() => onSelect(event)}
                   aria-pressed={selected === event.id}
-                  className={cn("absolute flex flex-col items-stretch justify-start overflow-hidden rounded-[5px] px-1.5 py-1 text-left text-[11.5px] leading-[1.3] transition-shadow", columns > 1 && "px-[3px] text-[11px] tracking-[-0.02em]", past && "opacity-55", selected === event.id && "shadow-[0_0_0_1.5px_#1f1f1f]")}
+                  className={cn("absolute flex flex-col items-stretch justify-start overflow-hidden rounded-xs px-1.5 py-1 text-left text-[12px] leading-[1.3] transition-shadow", columns > 1 && "px-[2px] text-[10.5px] tracking-[-0.03em]", past && "opacity-55", selected === event.id && "shadow-[0_0_0_1.5px_var(--color-ink)]")}
                   style={{
-                    borderLeft: conflicted.has(event.id) ? `2px solid ${color.solid}` : undefined,
+                    borderLeft: conflicted.has(event.id) ? `2px solid var(--color-accent)` : `2px solid ${color.solid}`,
                     top: top + 1,
                     height: Math.max(height - 3, 22),
                     left: `calc(${(column / columns) * 100}% + 2px)`,
                     width: `calc(${100 / columns}% - 4px)`,
-                    background: event.tentative ? "#fff" : color.tint,
+                    background: event.tentative ? "var(--color-surface)" : color.tint,
                     outline: event.tentative && selected !== event.id ? `1px dashed ${color.solid}` : undefined,
                     outlineOffset: -1,
                     color: color.text,
@@ -273,17 +243,17 @@ function Agenda({ days, events, conflicted, onSelect }: { days: Date[]; events: 
         if (today.length === 0) return null;
         return (
           <section key={day.toISOString()} className="border-b border-line px-2 py-2.5">
-            <h2 className="px-2 pb-1 text-[12px] font-medium text-faint">{isToday(day) ? "Today" : format(day, "EEEE, MMMM d")}</h2>
+            <h2 className="px-2 pb-1 font-medium">{isToday(day) ? "Today" : format(day, "EEEE, MMMM d")}</h2>
             {today.map((event) => (
               <button key={event.id} type="button" onClick={() => onSelect(event)} className={rowClass(false)}>
                 <Avatar person={event.wifeId} size={26} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{event.title}</span>
-                  <span className="block truncate text-[12.5px] text-faint">
+                  <span className="block truncate text-faint">
                     {format(new Date(event.start), "h:mm a")}, {event.location}
                   </span>
                 </span>
-                {conflicted.has(event.id) && <CalendarX2 className="size-4 text-amber" aria-label="Double booked" />}
+                {conflicted.has(event.id) && <CalendarX2 className="size-4 text-accent-ink" aria-label="Double booked" />}
               </button>
             ))}
           </section>
@@ -293,7 +263,7 @@ function Agenda({ days, events, conflicted, onSelect }: { days: Date[]; events: 
   );
 }
 
-function EventDetails({ event, conflict, onMoved, onRemoved }: { event: CalendarEvent; conflict?: Conflict; onMoved: (date: Date) => void; onRemoved: () => void }) {
+function EventDetails({ event, conflict, onMoved, onClose }: { event: CalendarEvent; conflict?: Conflict; onMoved: (date: Date) => void; onClose: () => void }) {
   const { state, addEvent, updateEvent, removeEvent, keepConflict } = useDemo();
   const person = state.wives.find((wife) => wife.id === event.wifeId)!;
   const start = new Date(event.start);
@@ -316,19 +286,26 @@ function EventDetails({ event, conflict, onMoved, onRemoved }: { event: Calendar
   };
 
   return (
-    <div className="p-4">
-      <h2 className="pr-6 text-[15px] font-semibold">{event.title}</h2>
-      <p className="mt-0.5 text-faint">{event.tentative ? "Not confirmed" : "Confirmed"}</p>
+    <div>
+      <div className="flex h-11 items-center gap-2.5 border-b border-line pl-4 pr-2.5">
+        <StatusMark status={event.tentative ? "soon" : "done"} />
+        <span className="text-muted">{event.tentative ? "Not confirmed" : "Confirmed"}</span>
+        <button type="button" aria-label="Close" onClick={onClose} className={cn(iconButton, "ml-auto max-xl:hidden")}>
+          <X className="size-4" strokeWidth={1.75} />
+        </button>
+      </div>
+      <div className="p-4">
+      <h2 className="text-[20px] leading-tight tracking-[-0.03em]">{event.title}</h2>
       {conflict && other && (
-        <div className="mt-3 rounded-[8px] border border-amber/25 bg-[#fdf8ee] p-3">
+        <div className="mt-4 rounded-md bg-accent-tint p-3.5">
           <p>
-            <span className="font-medium">Double booked.</span> This overlaps with {otherName}&apos;s “{other.title}” by {duration(conflict.overlapMins)}.
+            <span className="font-medium text-accent-ink">Double booked.</span> This overlaps with {otherName}&apos;s “{other.title}” by {duration(conflict.overlapMins)}.
           </p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             <Button size="xs" onClick={move}>
               Move to {format(next, "EEE, MMM d")}
             </Button>
-            <Button size="xs" variant="ghost" onClick={() => keepConflict(conflict.id)}>
+            <Button size="xs" variant="outline" onClick={() => keepConflict(conflict.id)}>
               Keep both
             </Button>
           </div>
@@ -347,7 +324,7 @@ function EventDetails({ event, conflict, onMoved, onRemoved }: { event: Calendar
         <Row label="Place">{event.location}</Row>
         {event.notes && <Row label="Note">{event.notes}</Row>}
       </dl>
-      <div className="mt-5 flex gap-1.5 border-t border-line pt-3.5">
+      <div className="mt-5 flex gap-1.5">
         <Button size="xs" variant="outline" onClick={() => updateEvent(event.id, { tentative: !event.tentative })}>
           {event.tentative ? "Confirm" : "Mark as not confirmed"}
         </Button>
@@ -357,12 +334,13 @@ function EventDetails({ event, conflict, onMoved, onRemoved }: { event: Calendar
           onClick={() => {
             const { id, ...copy } = event;
             removeEvent(id);
-            onRemoved();
+            onClose();
             toast("Plan removed", { action: { label: "Undo", onClick: () => addEvent(copy) } });
           }}
         >
-          <Trash2 /> Remove
+          Remove
         </Button>
+      </div>
       </div>
     </div>
   );
@@ -381,7 +359,7 @@ function AddPlan({ open, onOpenChange, person, day, onAdded }: { open: boolean; 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[420px] gap-3 p-5 text-[13px]" aria-describedby={undefined}>
-        <DialogTitle className="text-[15px] font-semibold">Add a plan</DialogTitle>
+        <DialogTitle className="text-[18px]">Add a plan</DialogTitle>
         <AddPlanForm person={person} day={day < new Date() ? addDays(new Date(), 1) : day} onAdded={(id, start) => { onOpenChange(false); onAdded(id, start); }} />
       </DialogContent>
     </Dialog>
@@ -445,7 +423,7 @@ function AddPlanForm({ person, day, onAdded }: { person: WifeId; day: Date; onAd
         </div>
       </div>
       {other && (
-        <p role="status" className="rounded-[7px] bg-[#fdf8ee] px-3 py-2 text-amber">
+        <p role="status" className="rounded-sm bg-accent-tint px-3 py-2 text-accent-ink">
           This overlaps with {state.wives.find((wife) => wife.id === other.wifeId)?.name}&apos;s “{other.title}”.
         </p>
       )}

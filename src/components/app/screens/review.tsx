@@ -1,19 +1,19 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import Link from "next/link";
 import { format } from "date-fns";
-import { CircleCheck } from "lucide-react";
+import { CircleHelp, Search, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/store";
 import type { Review } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { InboxList } from "../inbox-list";
-import { AppPage } from "../page";
+import { age } from "../attention";
+import { AppPage, PageTab } from "../page";
 import { AgentTurn } from "../thread-parts";
-import { Avatar, Card } from "../ui";
+import { Avatar, Did, GroupBar, rowClass, StatusMark } from "../ui";
 
 export function ReviewScreen() {
   const params = useSearchParams();
@@ -23,48 +23,84 @@ export function ReviewScreen() {
 
   return (
     <AppPage
-      list={<InboxList activeReview={review.id} />}
-      listTitle="Inbox"
       title={
         <>
-          <Avatar person={review.wifeId} size={20} />
-          <h1 className="truncate font-medium">{review.title}</h1>
+          <PageTab href="/dashboard">Today</PageTab>
+          <PageTab href={`/dashboard/incidents?id=${review.id}`} active>
+            <Avatar person={review.wifeId} size={16} />
+            <span className="truncate">{review.title}</span>
+          </PageTab>
         </>
       }
-      actions={
-        <Button asChild size="xs" variant="outline">
-          <Link href={`/dashboard/conversations?wife=${review.wifeId}`}>Open conversation</Link>
-        </Button>
-      }
+      panel={<ReviewPanel active={review.id} />}
+      panelTitle="All questions"
     >
       <div className="slim-scroll flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[680px] px-4 pb-16 pt-6">
+        <div className="mx-auto w-full max-w-[800px] px-4 pb-16 pt-8 md:px-8">
+          <h1 className="mb-6 text-[24px] leading-tight tracking-[-0.03em]">{review.title}</h1>
           <AgentTurn time={format(new Date(review.openedAt), "MMM d, h:mm a")}>
-            <p>{review.summary}</p>
-            <p className="pt-2 font-medium">What I know</p>
-            <ul className="list-disc space-y-1 pl-4 marker:text-faint">
+            <Did icon={ShieldAlert}>Stopped before writing anything</Did>
+            <p className="max-w-[64ch]">{review.summary}</p>
+            <div className="space-y-1.5 pt-3">
               {review.found.map((line) => (
-                <li key={line}>{line}</li>
+                <Did key={line} icon={Search}>
+                  {line}
+                </Did>
               ))}
-            </ul>
-            <p className="pt-2 font-medium">What I&apos;d do</p>
-            <p>{review.advice}</p>
-            <div className="pt-2">
-              {review.status === "open" ? (
-                <Choices key={review.id} review={review} />
-              ) : (
-                <Card className="flex items-start gap-2.5 px-3.5 py-3">
-                  <CircleCheck className="mt-px size-4 shrink-0 text-green" />
-                  <p>
-                    <span className="font-medium">Settled.</span> {review.resolution}
-                  </p>
-                </Card>
-              )}
             </div>
+            <p className="max-w-[64ch] pt-3">{review.advice}</p>
+            {review.status === "open" ? (
+              <Choices key={review.id} review={review} />
+            ) : (
+              <p className="flex items-center gap-2.5 pt-2">
+                <StatusMark status="done" />
+                <span>
+                  <span className="font-medium">Settled.</span> {review.resolution}
+                </span>
+              </p>
+            )}
           </AgentTurn>
+          <Button asChild size="xs" variant="ghost" className="ml-6 mt-4">
+            <Link href={`/dashboard/conversations?wife=${review.wifeId}`}>Open conversation</Link>
+          </Button>
         </div>
       </div>
     </AppPage>
+  );
+}
+
+function ReviewPanel({ active }: { active: string }) {
+  const { state } = useDemo();
+  const groups = [
+    { label: "Waiting on you", status: "waiting" as const, rows: state.reviews.filter((review) => review.status === "open") },
+    { label: "Settled", status: "done" as const, rows: state.reviews.filter((review) => review.status === "resolved") },
+  ].filter((group) => group.rows.length > 0);
+  return (
+    <>
+      <div className="flex h-11 items-center gap-1.5 border-b border-line px-4 font-medium">
+        <CircleHelp className="size-3.5 text-muted" strokeWidth={1.75} /> Questions <span className="meta text-faint">{state.reviews.length}</span>
+      </div>
+      <div className="space-y-4 p-2.5">
+        {groups.map((group) => (
+          <section key={group.label}>
+            <GroupBar mark={<StatusMark status={group.status} />} count={group.rows.length}>
+              {group.label}
+            </GroupBar>
+            <ul className="pt-1">
+              {group.rows.map((review) => (
+                <li key={review.id}>
+                  <Link href={`/dashboard/incidents?id=${review.id}`} aria-current={active === review.id ? "page" : undefined} className={rowClass(active === review.id)}>
+                    <Avatar person={review.wifeId} size={18} />
+                    <span className="min-w-0 flex-1 truncate">{review.title}</span>
+                    <span className="meta text-faint">{age(review.openedAt)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -74,29 +110,22 @@ function Choices({ review }: { review: Review }) {
   const [chosen, setChosen] = useState(review.options.find((option) => option.recommended)?.id ?? review.options[0].id);
 
   return (
-    <Card className="overflow-hidden">
-      <fieldset>
+    <div className="!mt-4 max-w-[600px] overflow-hidden rounded-md border border-line bg-shell">
+      <fieldset className="p-1.5">
         <legend className="sr-only">Choose what to do</legend>
-        <div className="divide-y divide-line">
-          {review.options.map((option) => (
-            <label key={option.id} className={cn("flex cursor-pointer gap-3 px-3.5 py-3 transition-colors", chosen === option.id ? "bg-ink/[0.03]" : "hover:bg-ink/[0.015]")}>
-              <input
-                type="radio"
-                name={review.id}
-                checked={chosen === option.id}
-                onChange={() => setChosen(option.id)}
-                className="mt-[3px] size-3.5 shrink-0 accent-[#1f1f1f]"
-              />
-              <span>
-                <span className="font-medium">{option.label}</span>
-                {option.recommended && <span className="ml-1.5 text-[12px] text-faint">Suggested</span>}
-                <span className="mt-0.5 block text-muted">{option.text}</span>
-              </span>
-            </label>
-          ))}
-        </div>
+        {review.options.map((option, index) => (
+          <label key={option.id} className={cn("flex cursor-pointer gap-3 rounded-sm px-2.5 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent", chosen === option.id ? "bg-surface shadow-[0_0_0_1px_var(--color-line-strong)]" : "hover:bg-stone/60")}>
+            <input type="radio" name={review.id} checked={chosen === option.id} onChange={() => setChosen(option.id)} className="sr-only" />
+            <span className={cn("meta mt-px flex size-[18px] shrink-0 items-center justify-center rounded-xs text-[11px]", chosen === option.id ? "bg-accent text-white" : "bg-stone-2 text-muted")}>{index + 1}</span>
+            <span className="min-w-0">
+              <span className="font-medium">{option.label}</span>
+              {option.recommended && <span className="ml-2 text-faint">Suggested</span>}
+              <span className="block text-muted">{option.text}</span>
+            </span>
+          </label>
+        ))}
       </fieldset>
-      <div className="border-t border-line px-3 py-2.5">
+      <div className="border-t border-line p-3">
         <Button
           size="xs"
           onClick={() => {
@@ -108,6 +137,6 @@ function Choices({ review }: { review: Review }) {
           {review.outcome === "reply" ? "Use this reply" : "Confirm"}
         </Button>
       </div>
-    </Card>
+    </div>
   );
 }

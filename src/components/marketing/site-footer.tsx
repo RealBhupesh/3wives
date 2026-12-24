@@ -14,7 +14,7 @@ const COLUMNS = [
   {
     title: "Demo",
     links: [
-      { label: "Inbox", href: "/dashboard" },
+      { label: "Today", href: "/dashboard" },
       { label: "Conversations", href: "/dashboard/conversations" },
       { label: "Memory", href: "/dashboard/memory" },
       { label: "Calendar", href: "/dashboard/calendar" },
@@ -34,18 +34,18 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer>
-      <div className="frame pb-10 pt-14">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <Logo className="h-fit w-fit" />
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+    <footer className="frame pb-4 pt-24 md:pb-6 md:pt-[120px]">
+      <div className="flex min-h-[400px] flex-col justify-between gap-16 rounded-xl bg-coal p-6 text-[14px] text-white md:p-9 lg:flex-row lg:items-end">
+        <Logo className="text-[28px] max-lg:order-2" />
+        <div>
+          <div className="flex flex-wrap gap-x-14 gap-y-10">
             {COLUMNS.map((column) => (
-              <div key={column.title}>
-                <p className="text-[15px] text-faint">{column.title}</p>
-                <ul className="mt-3">
+              <div key={column.title} className="min-w-[104px]">
+                <p>{column.title}</p>
+                <ul className="mt-2.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className="inline-block py-1.5 text-[15px] transition-colors hover:text-faint">
+                      <Link href={link.href} className="inline-block py-[3px] text-ash transition-colors hover:text-white">
                         {link.label}
                       </Link>
                     </li>
@@ -54,10 +54,10 @@ export function SiteFooter() {
               </div>
             ))}
           </div>
-        </div>
-        <div className="mt-20 flex flex-col gap-2 text-[14px] text-faint sm:flex-row sm:justify-between">
-          <p>© 2026 3Wives</p>
-          <p>A product demo with fictional people. No messages are ever sent.</p>
+          <p className="mt-14 text-ash">
+            A product demo with fictional people. No messages are ever sent.
+            <br />© 2026 3Wives
+          </p>
         </div>
       </div>
     </footer>

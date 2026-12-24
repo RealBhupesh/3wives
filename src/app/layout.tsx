@@ -1,20 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import { DemoProvider } from "@/lib/store";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const hostGrotesk = Host_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-host",
-  display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://3wives.ai"),
@@ -42,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcfcfc",
+  themeColor: "#f9f8f7",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -52,7 +43,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${hostGrotesk.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body className="min-h-screen bg-ground text-ink antialiased">
         <a
           href="#main"
@@ -66,10 +57,10 @@ export default function RootLayout({
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#1f1f1f",
+              background: "#151413",
               border: "none",
               color: "#fff",
-              borderRadius: "8px",
+              borderRadius: "4px", fontFamily: "inherit",
               fontSize: "13px",
               padding: "10px 14px",
             },

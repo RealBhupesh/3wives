@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 export default function EnginePage() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="frame pt-32 md:pt-40">
-          <h1 className="display max-w-[560px]">Follow one message from her phone to your draft</h1>
-          <p className="lede mt-4 max-w-[460px]">
+      <section className="frame pt-36 md:pt-[148px]">
+        <div className="flex flex-col items-center text-center">
+          <h1 className="display max-w-[15ch]">Follow one message to your draft</h1>
+          <p className="lede mt-6 max-w-[440px]">
             Eight steps, always in the same order. Pick a person, write something she might say, and watch.
           </p>
-          <div className="mt-14 md:mt-20">
-            <StepByStep />
-          </div>
+        </div>
+        <div className="mt-14 md:mt-20">
+          <StepByStep />
         </div>
       </section>
       <FinalCta />
