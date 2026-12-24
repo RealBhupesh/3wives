@@ -1,24 +1,23 @@
 import { HeroApp } from "./hero-app";
-import { PillLink } from "./section";
+import { ActionLink } from "./section";
 
 export function Hero() {
   return (
-    <section id="top" className="border-b border-line">
-      <div className="frame pt-32 md:pt-40">
-        <h1 className="display max-w-[620px]">One assistant for every relationship you keep</h1>
-        <p className="lede mt-4 max-w-[430px]">
-          3Wives remembers what each person told you, drafts replies in your voice, and never lets one conversation
-          leak into another.
+    <section id="top" className="frame pt-36 md:pt-[172px]">
+      <div className="flex flex-col items-center text-center">
+        <h1 className="display max-w-[13ch] sm:max-w-[16ch]">One assistant for every relationship you keep</h1>
+        <p className="mt-6 max-w-[34ch] font-mono text-[16px] leading-[1.35] tracking-[-0.03em] text-faint sm:max-w-none md:text-[18px]">
+          Drafts every reply. Sends nothing without you.
         </p>
-        <div className="mt-7 flex flex-wrap gap-2">
-          <PillLink href="/pricing">Get started</PillLink>
-          <PillLink href="/dashboard" variant="outline">
-            Open the demo
-          </PillLink>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <ActionLink href="/dashboard">Open the demo</ActionLink>
+          <ActionLink href="/pricing" variant="outline" arrow>
+            See pricing
+          </ActionLink>
         </div>
-        <div className="mt-14 md:mt-20">
-          <HeroApp />
-        </div>
+      </div>
+      <div className="mt-16 md:mt-24">
+        <HeroApp />
       </div>
     </section>
   );

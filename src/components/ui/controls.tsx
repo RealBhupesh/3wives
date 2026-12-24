@@ -11,7 +11,7 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitive.Root
     className={cn(
-      "peer inline-flex h-[18px] w-[32px] shrink-0 cursor-pointer items-center rounded-full bg-ink/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-accent",
+      "peer inline-flex h-[18px] w-[32px] shrink-0 cursor-pointer items-center rounded-full bg-ink/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-ink",
       className,
     )}
     {...props}
@@ -38,7 +38,7 @@ const TooltipContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 max-w-[260px] rounded-[6px] bg-[#1f1f1f] px-2 py-1 text-[12px] text-white",
+        "z-50 max-w-[260px] rounded-sm bg-ink px-2 py-1 text-[12px] text-white",
         className,
       )}
       {...props}

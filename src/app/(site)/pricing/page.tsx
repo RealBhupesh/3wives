@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check, Minus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PricingCards, PricingFinePrint } from "@/components/marketing/pricing-cards";
-import { Heading, Section } from "@/components/marketing/section";
+import { Section, SectionHead } from "@/components/marketing/section";
 import { FinalCta } from "@/components/marketing/final-cta";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ const COMPARISON: Array<{ label: string; values: [string, string, string, string
   { label: "Double-booking alerts", values: ["—", "Alerts", "Alerts and fixes", "Custom rules"] },
   { label: "Gift suggestions", values: ["—", "Included", "With budgets", "Custom"] },
   { label: "Mood notes", values: ["—", "Included", "Included", "Included"] },
-  { label: "Incident center", values: ["—", "—", "Included", "With an on-call team"] },
+  { label: "Awkward questions held for you", values: ["—", "—", "Included", "With an on-call team"] },
   { label: "Support", values: ["Community", "Email", "Priority", "Dedicated"] },
 ];
 
@@ -50,7 +50,7 @@ const FAQS = [
   {
     question: "What if someone asks about someone else?",
     answer:
-      "Drafting stops and the incident center opens with what was asked, what it might mean, and a few ways to answer. Nothing goes out without you.",
+      "Drafting stops and you get a question with what was asked, what it might mean, and a few ways to answer. Nothing goes out without you.",
   },
   {
     question: "Do I need to pay to try it?",
@@ -61,19 +61,17 @@ const FAQS = [
 export default function PricingPage() {
   return (
     <>
-      <section className="border-b border-line">
-        <div className="frame pb-16 pt-32 md:pb-24 md:pt-40">
-          <h1 className="display max-w-[560px]">Pay for the relationships you have</h1>
-          <p className="lede mt-4 max-w-[420px]">Start with one for free. Add another when life gets complicated.</p>
-          <div className="mt-14 md:mt-20" id="plans">
-            <PricingCards />
-            <PricingFinePrint />
-          </div>
+      <section className="frame pt-36 md:pt-[148px]">
+        <h1 className="display max-w-[17ch]">Pay for the relationships you have</h1>
+        <p className="lede mt-6 max-w-[420px]">Start with one for free. Add another when life gets complicated.</p>
+        <div className="mt-12 md:mt-16" id="plans">
+          <PricingCards />
+          <PricingFinePrint />
         </div>
       </section>
 
-      <Section>
-        <Heading lead="Compare plans" />
+      <Section className="pt-24">
+        <SectionHead title="Compare plans" />
         <div className="mt-10 overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
             <caption className="sr-only">Plan comparison</caption>
@@ -112,13 +110,13 @@ export default function PricingPage() {
         <p className="mt-4 text-[14px] text-faint">*Within fair use.</p>
       </Section>
 
-      <Section className="grid gap-x-2 gap-y-10 lg:grid-cols-2">
-        <Heading lead="Questions" />
-        <Accordion type="single" collapsible className="w-full border-t border-line">
+      <Section className="grid gap-x-12 gap-y-10 lg:grid-cols-[5fr_7fr]">
+        <SectionHead title="Questions" />
+        <Accordion type="single" collapsible className="w-full border-t border-line-strong">
           {FAQS.map((faq, index) => (
             <AccordionItem key={faq.question} value={`item-${index}`}>
               <AccordionTrigger className="text-[16px] font-normal">{faq.question}</AccordionTrigger>
-              <AccordionContent className="text-[16px]">{faq.answer}</AccordionContent>
+              <AccordionContent className="lede">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

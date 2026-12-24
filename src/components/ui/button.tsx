@@ -4,27 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[14px] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center whitespace-nowrap border transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-ink text-ground hover:bg-ink/85",
-        accent: "bg-accent text-white hover:bg-accent-dim",
-        outline: "border border-line-strong bg-surface text-ink hover:bg-surface-2",
-        ghost: "text-muted hover:bg-ink/[0.05] hover:text-ink",
-        subtle: "bg-surface-2 text-ink border border-line hover:bg-surface-3",
-        destructive: "bg-red text-white hover:bg-red/90",
-        dangerOutline: "border border-red/40 text-red bg-red/[0.06] hover:bg-red/[0.12]",
-        link: "text-ink underline-offset-4 hover:underline p-0 h-auto",
+        default: "border-ink bg-ink text-white hover:border-[#3a3633] hover:bg-[#3a3633]",
+        outline: "border-line-strong bg-surface text-ink hover:border-faint",
+        ghost: "border-transparent text-muted hover:bg-ink/[0.05] hover:text-ink",
+        inverse: "border-white bg-white text-ink hover:border-stone-2 hover:bg-stone-2",
+        outlineInverse: "border-white/30 text-white hover:border-white/70",
+        destructive: "border-red bg-red text-white hover:bg-red/90",
       },
       size: {
-        default: "h-9 px-4 [&_svg]:size-4",
-        sm: "h-8 px-3 text-[13px] [&_svg]:size-3.5",
-        xs: "h-7 gap-1.5 rounded-[6px] px-2.5 text-[12.5px] [&_svg]:size-3.5",
-        lg: "h-11 px-5 text-[15px] [&_svg]:size-4",
-        xl: "h-12 px-6 text-sm [&_svg]:size-4",
-        icon: "size-9 [&_svg]:size-4",
-        iconSm: "size-7 [&_svg]:size-3.5",
+        /** Inside the app. */
+        xs: "h-7 gap-1.5 rounded-sm px-2.5 text-[13px] font-medium [&_svg]:size-3.5",
+        /** On the website. */
+        sm: "caps h-[26px] gap-1.5 rounded-sm px-3 [&_svg]:size-3.5",
+        default: "caps h-8 gap-2 rounded-sm px-3.5 text-[14px] [&_svg]:size-4",
       },
     },
     defaultVariants: { variant: "default", size: "default" },
@@ -40,7 +36,7 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+    return <Comp className={cn(buttonVariants({ variant, size }), className)} ref={ref} {...props} />;
   },
 );
 Button.displayName = "Button";

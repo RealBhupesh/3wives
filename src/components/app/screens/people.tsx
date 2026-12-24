@@ -5,15 +5,15 @@ import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { format } from "date-fns";
 import { X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
 import { useDemo } from "@/lib/store";
 import type { Mood, Wife, WifeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { inDays } from "../attention";
 import { AppPage } from "../page";
-import { isWifeId } from "../people-filter";
+import { isWifeId } from "../person-filter";
 import { Avatar, Block, Card, rowClass } from "../ui";
+import { PersonTabs } from "./thread";
 
 const MOODS: Record<Mood, string> = { good: "Good", watch: "Keep an eye on it", tense: "Tense" };
 
@@ -25,30 +25,7 @@ export function PeopleScreen() {
   const person = state.wives.find((wife) => wife.id === id)!;
 
   return (
-    <AppPage
-      listTitle="People"
-      list={
-        <ul className="space-y-px">
-          {state.wives.map((wife) => (
-            <li key={wife.id}>
-              <Link href={`/dashboard/relationships?wife=${wife.id}`} aria-current={wife.id === id ? "page" : undefined} className={rowClass(wife.id === id)}>
-                <Avatar person={wife.id} size={28} />
-                <span className="min-w-0">
-                  <span className="block truncate font-medium">{wife.fullName}</span>
-                  <span className="block truncate text-[12.5px] text-faint">{wife.city}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      }
-      title={<span className="truncate font-medium">{person.fullName}</span>}
-      actions={
-        <Button asChild size="xs" variant="outline">
-          <Link href={`/dashboard/conversations?wife=${id}`}>Open conversation</Link>
-        </Button>
-      }
-    >
+    <AppPage title={<PersonTabs id={id} view="profile" />}>
       <Profile key={id} person={person} />
     </AppPage>
   );
@@ -66,16 +43,16 @@ function Profile({ person }: { person: Wife }) {
     <div className="slim-scroll flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[640px] space-y-8 px-4 pb-16 pt-8">
         <header className="flex items-center gap-4">
-          <Avatar person={person.id} size={52} />
+          <Avatar person={person.id} size={56} />
           <div className="min-w-0">
-            <h1 className="font-[family-name:var(--font-display)] text-[22px] leading-tight tracking-[-0.02em]">{person.fullName}</h1>
+            <h1 className="text-[24px] leading-tight tracking-[-0.03em]">{person.fullName}</h1>
             <p className="mt-0.5 text-faint">
               {person.occupation}, {person.city}
             </p>
           </div>
         </header>
 
-        <Block title="How things are" note="If things are tense, you'll see it in your inbox.">
+        <Block title="How things are" note="If things are tense, it shows up in Today.">
           <Card className="divide-y divide-line">
             <Row label="Mood">
               <NativeSelect aria-label="Mood" value={person.mood} onChange={(event) => patch({ mood: event.target.value as Mood })} className="w-[180px]">
@@ -137,12 +114,12 @@ function Profile({ person }: { person: Wife }) {
         </Block>
 
         <Block title="Next plans">
-          <Card className="divide-y divide-line overflow-hidden">
+          <Card className="p-1">
             {next.length === 0 && <p className="px-3.5 py-4 text-faint">Nothing planned yet.</p>}
             {next.map((event) => (
-              <Link key={event.id} href={`/dashboard/calendar?event=${event.id}`} className="flex items-center justify-between gap-4 px-3.5 py-2.5 transition-colors hover:bg-ink/[0.02]">
-                <span className="truncate font-medium">{event.title}</span>
-                <span className="shrink-0 text-faint">{format(new Date(event.start), "EEE, MMM d, h:mm a")}</span>
+              <Link key={event.id} href={`/dashboard/calendar?event=${event.id}`} className={cn(rowClass(), "justify-between")}>
+                <span className="truncate">{event.title}</span>
+                <span className="meta shrink-0 text-faint">{format(new Date(event.start), "EEE, MMM d")}</span>
               </Link>
             ))}
           </Card>
@@ -156,7 +133,7 @@ function Row({ label, stack, children }: { label: string; stack?: boolean; child
   return (
     <div className={cn("flex min-h-11 items-center justify-between gap-6 px-3.5 py-2", stack && "items-start gap-x-6 gap-y-1 max-sm:flex-col")}>
       <span className={cn("shrink-0", stack && "py-1")}>{label}</span>
-      <div className="flex min-w-0 flex-1 justify-end max-sm:w-full">{children}</div>
+      <div className="flex min-w-0 flex-1 justify-end max-sm:w-full max-sm:has-[textarea]:justify-start">{children}</div>
     </div>
   );
 }
@@ -170,7 +147,7 @@ function EditableText({ label, value, onSave }: { label: string; value: string; 
       rows={1}
       onChange={(event) => setText(event.target.value)}
       onBlur={() => (text.trim() ? onSave(text.trim()) : setText(value))}
-      className="field-sizing-content block w-full max-w-[400px] max-sm:-mx-2 max-sm:max-w-none resize-none rounded-[6px] bg-transparent px-2 py-1 text-muted outline-none hover:bg-ink/[0.03] focus:bg-ink/[0.03] focus:text-ink focus-visible:outline-none max-md:text-[16px]"
+      className="field-sizing-content block w-full max-w-[400px] max-sm:-mx-2 max-sm:max-w-none resize-none rounded-sm bg-transparent px-2 py-1 text-muted outline-none hover:bg-shell focus:bg-shell focus:text-ink focus-visible:outline-none max-md:text-[16px]"
     />
   );
 }

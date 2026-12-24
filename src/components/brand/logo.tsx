@@ -22,8 +22,8 @@ export function LogoMark({
     return `M ${c + r * Math.cos(a0)} ${c + r * Math.sin(a0)} A ${r} ${r} 0 0 1 ${c + r * Math.cos(a1)} ${c + r * Math.sin(a1)}`;
   };
   const colors =
-    tone === "color" ? ["#f26b1d", "#6e56f8", "#0f9d8a"] : tone === "white" ? ["#fff", "#fff", "#fff"] : ["#09090b", "#09090b", "#09090b"];
-  const dot = tone === "white" ? "#fff" : "#09090b";
+    tone === "color" ? ["#f26b1d", "#6e56f8", "#0f9d8a"] : tone === "white" ? ["#fff", "#fff", "#fff"] : ["currentColor", "currentColor", "currentColor"];
+  const dot = tone === "white" ? "#fff" : "currentColor";
   return (
     <svg viewBox="0 0 28 28" fill="none" aria-hidden="true" className={cn("size-7", className)}>
       {[0, 120, 240].map((s, i) => (
@@ -48,7 +48,7 @@ export function Logo({
       <LogoMark tone="ink" className={compact ? "size-5" : "size-6"} />
       <span
         className={cn(
-          "font-[family-name:var(--font-display)] font-medium tracking-[-0.03em] text-ink",
+          "font-medium tracking-[-0.04em]",
           compact ? "text-[17px]" : "text-[20px]",
         )}
       >

@@ -16,7 +16,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-[#0b0d12]/25 backdrop-blur-[3px] data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in",
+      "fixed inset-0 z-50 bg-ink/25 data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in",
       className,
     )}
     {...props}
@@ -33,7 +33,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-32px)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-line-strong bg-surface p-6 text-ink shadow-[0_30px_120px_-20px_rgba(15,23,42,0.16)] data-[state=closed]:animate-content-out data-[state=open]:animate-content-in",
+        "fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-32px)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-lg border border-line-strong bg-surface p-6 text-ink shadow-float data-[state=closed]:animate-content-out data-[state=open]:animate-content-in",
         className,
       )}
       {...props}
@@ -58,7 +58,7 @@ const DialogTitle = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <DialogPrimitive.Title ref={ref} className={cn("text-[17px] font-medium tracking-[-0.02em]", className)} {...props} />
+  <DialogPrimitive.Title ref={ref} className={cn("text-[20px] tracking-[-0.03em]", className)} {...props} />
 ));
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 

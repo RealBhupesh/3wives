@@ -1,4 +1,4 @@
-import { Heading, Section } from "./section";
+import { Section, SectionHead } from "./section";
 
 const RULES = [
   { title: "Three memories, not one", body: "Each relationship has its own store and its own key. There is no shared pool to search by accident." },
@@ -10,17 +10,12 @@ const RULES = [
 
 export function SecuritySection() {
   return (
-    <Section id="security" className="grid gap-x-2 gap-y-10 lg:grid-cols-2">
-      <div>
-        <Heading lead="Kept apart by design." rest="Not by asking the model nicely." />
-        <p className="lede mt-5 max-w-[400px]">
-          This describes how the product is designed. The demo runs on sample data stored in your browser.
-        </p>
-      </div>
+    <Section id="security" className="grid gap-x-12 gap-y-10 lg:grid-cols-[5fr_7fr]">
+      <SectionHead title="Kept apart by design" body="Separate stores and separate keys. This is how the product is designed. The demo runs on sample data in your browser." />
       <dl>
         {RULES.map((rule) => (
-          <div key={rule.title} className="grid gap-x-6 gap-y-1 border-t border-line py-5 last:border-b sm:grid-cols-[210px_1fr]">
-            <dt className="text-[16px] tracking-[-0.01em]">{rule.title}</dt>
+          <div key={rule.title} className="grid gap-x-8 gap-y-1 border-t border-line-strong py-5 last:border-b sm:grid-cols-[230px_1fr]">
+            <dt className="text-[16px] leading-[1.3]">{rule.title}</dt>
             <dd className="lede">{rule.body}</dd>
           </div>
         ))}
