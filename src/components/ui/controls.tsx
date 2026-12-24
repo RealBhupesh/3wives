@@ -2,8 +2,6 @@
 
 import * as React from "react";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
-import * as SliderPrimitive from "@radix-ui/react-slider";
-import * as ProgressPrimitive from "@radix-ui/react-progress";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +11,7 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitive.Root
     className={cn(
-      "peer inline-flex h-[20px] w-[36px] shrink-0 cursor-pointer items-center rounded-full border border-line-strong bg-surface-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:border-accent/50 data-[state=checked]:bg-accent",
+      "peer inline-flex h-[18px] w-[32px] shrink-0 cursor-pointer items-center rounded-full bg-ink/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-accent",
       className,
     )}
     {...props}
@@ -21,46 +19,12 @@ const Switch = React.forwardRef<
   >
     <SwitchPrimitive.Thumb
       className={cn(
-        "pointer-events-none block size-[14px] rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.25)] transition-transform data-[state=checked]:translate-x-[18px] data-[state=unchecked]:translate-x-[2px]",
+        "pointer-events-none block size-[14px] rounded-full bg-white shadow-[0_1px_2px_rgba(15,23,42,0.25)] transition-transform data-[state=checked]:translate-x-[16px] data-[state=unchecked]:translate-x-[2px]",
       )}
     />
   </SwitchPrimitive.Root>
 ));
 Switch.displayName = SwitchPrimitive.Root.displayName;
-
-const Slider = React.forwardRef<
-  React.ElementRef<typeof SliderPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <SliderPrimitive.Root
-    ref={ref}
-    className={cn("relative flex w-full touch-none select-none items-center", className)}
-    {...props}
-  >
-    <SliderPrimitive.Track className="relative h-[3px] w-full grow overflow-hidden rounded-full bg-ink/10">
-      <SliderPrimitive.Range className="absolute h-full bg-accent" />
-    </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block size-4 rounded-full border-2 border-accent bg-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:pointer-events-none disabled:opacity-50" />
-  </SliderPrimitive.Root>
-));
-Slider.displayName = SliderPrimitive.Root.displayName;
-
-const Progress = React.forwardRef<
-  React.ElementRef<typeof ProgressPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & { indicatorClassName?: string }
->(({ className, value, indicatorClassName, ...props }, ref) => (
-  <ProgressPrimitive.Root
-    ref={ref}
-    className={cn("relative h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.07]", className)}
-    {...props}
-  >
-    <ProgressPrimitive.Indicator
-      className={cn("h-full w-full flex-1 bg-accent transition-transform duration-700 ease-out", indicatorClassName)}
-      style={{ transform: `translateX(-${100 - (value ?? 0)}%)` }}
-    />
-  </ProgressPrimitive.Root>
-));
-Progress.displayName = ProgressPrimitive.Root.displayName;
 
 const TooltipProvider = TooltipPrimitive.Provider;
 const Tooltip = TooltipPrimitive.Root;
@@ -74,7 +38,7 @@ const TooltipContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 max-w-[260px] rounded-md border border-line-strong bg-surface-2 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink shadow-xl",
+        "z-50 max-w-[260px] rounded-[6px] bg-[#1f1f1f] px-2 py-1 text-[12px] text-white",
         className,
       )}
       {...props}
@@ -83,4 +47,4 @@ const TooltipContent = React.forwardRef<
 ));
 TooltipContent.displayName = TooltipPrimitive.Content.displayName;
 
-export { Switch, Slider, Progress, TooltipProvider, Tooltip, TooltipTrigger, TooltipContent };
+export { Switch, TooltipProvider, Tooltip, TooltipTrigger, TooltipContent };

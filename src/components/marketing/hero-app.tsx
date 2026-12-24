@@ -2,19 +2,26 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Calendar, Check, Gift, Inbox, Lock, RotateCcw, Search } from "lucide-react";
+import { CalendarX2, Check, Gift, Lock, ShieldAlert } from "lucide-react";
+import { DraftCard } from "@/components/app/draft-card";
+import { AgentTurn, Composer, HerMessages, WorkLog, YourMessages } from "@/components/app/thread-parts";
+import { Avatar, ListLabel, rowClass } from "@/components/app/ui";
+import { AppWindow } from "@/components/app/window";
 import { PAINTINGS } from "@/components/brand/paintings";
+import { DEMO_NOW, createInitialState } from "@/lib/data";
+import { createDraft } from "@/lib/inference";
 import type { WifeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { Swatch } from "./section";
 
 interface Thread {
   id: WifeId;
   name: string;
-  time: string;
-  messages: { from: "her" | "you"; text: string }[];
-  drafts: [string, string];
-  used: string;
+  fullName: string;
+  age: string;
+  turns: { from: "her" | "you"; time: string; texts: string[] }[];
+  draftTime: string;
+  drafts: string[];
+  others: string;
   memories: { title: string; detail: string }[];
 }
 
@@ -22,223 +29,187 @@ const THREADS: Thread[] = [
   {
     id: "sophia",
     name: "Sophia",
-    time: "8:04 PM",
-    messages: [
-      { from: "you", text: "I'll come by at 7. Bringing the good olive oil." },
-      { from: "her", text: "You always say that and then bring the one from the back of the cupboard." },
-      { from: "you", text: "That's the good one. It has history." },
-      { from: "her", text: "Come home before nine and I'll pretend I haven't been negotiating with a tile for two hours." },
+    fullName: "Sophia Marchetti",
+    age: "12m",
+    turns: [
+      { from: "her", time: "2:46 PM", texts: ["The tile samples arrived. I've narrowed it to two, which is progress, or a hostage situation."] },
+      { from: "you", time: "", texts: ["I'll come by at 7. Bringing the good olive oil."] },
+      { from: "her", time: "2:50 PM", texts: ["You always say that and then bring the one from the back of the cupboard.", "Come home before nine and I'll pretend I haven't been negotiating with a tile for two hours."] },
     ],
-    drafts: [
-      "Leaving at 8:15. I have the good olive oil. The tin this time.",
-      "Home by 8:40. I'm voting for whichever tile is losing.",
-    ],
-    used: "The olive oil rule",
+    draftTime: "8:04 PM",
+    drafts: ["Leaving at 8:15. I have the good olive oil. The tin this time.", "Home by 8:40. I'm voting for whichever tile is losing."],
+    others: "Olivia or Isabella",
     memories: [
       { title: "The olive oil rule", detail: "Single-estate Greek. The tin, not the bottle. She checks." },
-      { title: "Anniversary, December 2", detail: "First date was at a tile warehouse. She still brings it up as evidence." },
+      { title: "The Lisbon flights", detail: "Postponed twice. She has a theory about why." },
       { title: "No lilies", detail: "They were at her father's funeral. Not even as filler." },
     ],
   },
   {
     id: "olivia",
     name: "Olivia",
-    time: "6:16 PM",
-    messages: [
-      { from: "her", text: "dinner friday? i'm not doing the thing where we decide at 7pm again" },
-      { from: "you", text: "Booked. 8pm. I'll send the place." },
-      { from: "her", text: "you said that last time and we ended up at the place with the bad lighting" },
-      { from: "you", text: "This one has good lighting." },
-      { from: "her", text: "👀" },
+    fullName: "Olivia Chen-Reyes",
+    age: "2h",
+    turns: [
+      { from: "her", time: "12:41 PM", texts: ["genuinely though, dinner friday? i'm not doing the thing where we decide at 7pm again"] },
+      { from: "you", time: "", texts: ["Booked. 8pm. I'll send the place."] },
+      { from: "her", time: "12:58 PM", texts: ["you said that last time and we ended up at the place with the bad lighting"] },
     ],
-    drafts: [
-      "Window table. I asked them about the bulbs. They were concerned for me.",
-      "I checked. Candles. Actual candles.",
-    ],
-    used: "Lighting is a dealbreaker",
+    draftTime: "12:59 PM",
+    drafts: ["Window table. I asked them about the bulbs. They were concerned for me.", "I checked. Candles. Actual candles."],
+    others: "Sophia or Isabella",
     memories: [
-      { title: "Lighting is a dealbreaker", detail: "Will leave a restaurant over fluorescents. Window table or nothing." },
-      { title: "Birthday, November 26", detail: "Wants a surprise. Hates being surprised badly." },
-      { title: "Matcha, precise", detail: "Iced, oat, one extra scoop. Never hot after 11." },
+      { title: "Lighting is a dealbreaker", detail: "She'll leave a restaurant over fluorescents. Window table or nothing." },
+      { title: "Matcha, precisely", detail: "Iced, oat, one extra scoop. Never hot after 11." },
+      { title: "Sunday calls to her father", detail: "Call, don't text. He never answers texts." },
     ],
   },
   {
     id: "isabella",
     name: "Isabella",
-    time: "4:16 PM",
-    messages: [
-      { from: "her", text: "I made the reservation. Thursday, 9pm. Do not be late." },
-      { from: "you", text: "I'll be there at 8:50." },
-      { from: "her", text: "You say 8:50. You mean 9:10, smiling, with a story." },
-      { from: "her", text: "Thursday matters to me. I need to know it matters to you." },
+    fullName: "Isabella Duarte",
+    age: "4h",
+    turns: [
+      { from: "her", time: "9:56 AM", texts: ["I made the reservation. Thursday, 9pm. Do not be late."] },
+      { from: "you", time: "", texts: ["I'll be there at 8:50."] },
+      { from: "her", time: "10:12 AM", texts: ["You say 8:50. You mean 9:10, smiling, with a story.", "Thursday matters to me. I need to know it matters to you."] },
     ],
+    draftTime: "4:17 PM",
     drafts: ["It does. I'll be at the table at 8:50, and there won't be a story.", "Thursday is yours. 8:50, phone off."],
-    used: "Thursday, 9 PM, Il Fiorista",
+    others: "Sophia or Olivia",
     memories: [
+      { title: "Being late", detail: "She'd rather hear “I'm late” than a story about why." },
       { title: "Thursday, 9 PM, Il Fiorista", detail: "Under her name. The table by the kitchen is the good one." },
       { title: "Flamenco, carefully", detail: "She danced until she was 19. Never call it a hobby." },
-      { title: "Natural wine", detail: "No shortcuts. Bodega Garzón is always safe." },
     ],
   },
 ];
 
-const UPCOMING = [
-  { icon: Calendar, label: "Two dinners on Saturday" },
-  { icon: Gift, label: "Olivia's birthday, 8 days" },
+const NEEDS_YOU = [
+  { icon: ShieldAlert, className: "text-red", label: "Olivia asked who Jessica is" },
+  { icon: CalendarX2, className: "text-amber", label: "Two plans on Saturday" },
+  { icon: Gift, className: "text-faint", label: "Olivia's birthday is in 8 days" },
 ];
 
-/** Working miniature of the inbox: switch threads, rewrite the draft, approve it. */
+/** The inbox, working: switch people, rewrite, edit, write your own, approve. */
 export function HeroApp() {
   const [active, setActive] = useState<WifeId>("sophia");
-  const [variant, setVariant] = useState<Record<string, number>>({});
+  const [drafts, setDrafts] = useState<Record<string, { options: string[]; index: number }>>({});
   const [approved, setApproved] = useState<Record<string, boolean>>({});
 
-  const thread = THREADS.find((item) => item.id === active) ?? THREADS[0];
-  const draft = thread.drafts[(variant[active] ?? 0) % thread.drafts.length];
-  const isApproved = approved[active] ?? false;
+  const thread = THREADS.find((item) => item.id === active)!;
+  const { options, index } = drafts[active] ?? { options: thread.drafts, index: 0 };
+  const text = options[index];
+  const setDraft = (next: { options: string[]; index: number }) => {
+    setDrafts((prev) => ({ ...prev, [active]: next }));
+    setApproved((prev) => ({ ...prev, [active]: false }));
+  };
 
   return (
-    <div className="relative overflow-hidden px-3 pt-6 font-sans text-[14px] leading-[1.45] sm:px-8 sm:pt-12 lg:pl-14 lg:pr-0 lg:pt-16">
-      {THREADS.map((item) => (
-        <Image
-          key={item.id}
-          src={PAINTINGS[item.id]}
-          alt=""
-          fill
-          loading={item.id === "sophia" ? "eager" : "lazy"}
-          sizes="(min-width: 1280px) 1248px, 100vw"
-          className={cn("object-cover transition-opacity duration-700", item.id === active ? "opacity-100" : "opacity-0")}
-        />
-      ))}
+    <div className="relative overflow-hidden px-2.5 pt-8 font-sans sm:px-8 sm:pt-12 lg:px-10 lg:pt-14">
+      <Image src={PAINTINGS.cliff} alt="" fill preload sizes="(min-width: 1280px) 1248px, 100vw" className="object-cover object-top" />
 
-      <div className="relative lg:pr-[230px]">
-        <div className="shadow-float grid overflow-hidden rounded-t-xl bg-white md:h-[600px] md:grid-cols-[250px_minmax(0,1fr)]">
-          <aside className="border-b border-line bg-[#fafafa] p-2.5 md:border-b-0 md:border-r">
-            <div className="hidden items-center justify-between px-2 pb-3 pt-1.5 md:flex">
-              <span className="flex items-center gap-2 font-medium">
-                <Inbox className="size-4 text-faint" />
-                Inbox
-              </span>
-              <Search className="size-4 text-faint" />
-            </div>
-            <div className="flex gap-1 md:flex-col" role="group" aria-label="Choose a conversation">
+      <div className="relative lg:pr-[190px]">
+        <AppWindow className="rounded-b-none md:h-[640px]">
+          <div className="hidden w-[236px] shrink-0 flex-col border-r border-line px-2 md:flex">
+            <p className="flex h-11 items-center px-2 font-semibold">Inbox</p>
+            <div className="space-y-px" role="group" aria-label="Choose a conversation">
               {THREADS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={item.id === active}
-                  onClick={() => setActive(item.id)}
-                  className={cn(
-                    "flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-colors md:flex-none",
-                    item.id === active ? "bg-ink/[0.06]" : "hover:bg-ink/[0.03]",
-                  )}
-                >
-                  <Swatch person={item.id} className="size-6 md:size-8" />
+                <button key={item.id} type="button" aria-pressed={item.id === active} onClick={() => setActive(item.id)} className={rowClass(item.id === active)}>
+                  <Avatar person={item.id} size={28} />
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="truncate font-medium">{item.name}</span>
-                      <span className="hidden shrink-0 text-[12px] text-faint md:block">{item.time}</span>
+                    <span className="flex items-baseline justify-between">
+                      <span className="font-medium">{item.name}</span>
+                      <span className="text-[12px] text-faint">{item.age}</span>
                     </span>
-                    <span className="hidden truncate text-[13px] text-faint md:block">
-                      {approved[item.id] ? "Reply approved" : item.messages[item.messages.length - 1].text}
+                    <span className="flex items-center gap-1.5 text-[12.5px] text-faint">
+                      <span className="flex-1 truncate">{approved[item.id] ? "Reply approved" : item.turns.at(-1)!.texts.at(-1)}</span>
+                      {!approved[item.id] && <span className="size-[7px] rounded-full bg-accent" />}
                     </span>
                   </span>
                 </button>
               ))}
             </div>
-            <div className="hidden md:block">
-              <p className="px-2 pb-1 pt-6 text-[13px] text-faint">Coming up</p>
-              {UPCOMING.map((item) => (
+            <div className="mt-4">
+              <ListLabel count={NEEDS_YOU.length}>Needs you</ListLabel>
+              {NEEDS_YOU.map((item) => (
                 <p key={item.label} className="flex items-center gap-2.5 px-2 py-1.5">
-                  <item.icon className="size-4 shrink-0 text-faint" />
+                  <item.icon className={cn("size-4 shrink-0", item.className)} />
                   <span className="truncate">{item.label}</span>
                 </p>
               ))}
             </div>
-          </aside>
+          </div>
 
-          <div className="flex min-h-[470px] min-w-0 flex-col">
-            <div className="flex h-12 shrink-0 items-center justify-between border-b border-line px-4 lg:pr-[130px]">
-              <span className="font-medium">{thread.name}</span>
-              <span className="flex items-center gap-1.5 text-[13px] text-faint">
-                <Lock className="size-3.5" />
-                Private to this thread
-              </span>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line px-4 max-md:hidden">
+              <Avatar person={active} size={20} />
+              <span className="font-medium">{thread.fullName}</span>
             </div>
-
-            <div key={active} className="animate-page-in flex flex-1 flex-col justify-end gap-2.5 p-4 lg:pr-[130px]">
-              {thread.messages.map((message) => (
-                <p
-                  key={message.text}
-                  className={cn(
-                    "max-w-[82%] rounded-2xl px-3.5 py-2",
-                    message.from === "you" ? "self-end bg-ink text-white" : "self-start bg-ink/[0.05]",
-                  )}
-                >
-                  {message.text}
-                </p>
+            <div className="flex gap-1 border-b border-line p-1.5 md:hidden" role="group" aria-label="Choose a conversation">
+              {THREADS.map((item) => (
+                <button key={item.id} type="button" aria-pressed={item.id === active} onClick={() => setActive(item.id)} className={cn(rowClass(item.id === active), "justify-center gap-1.5 px-1")}>
+                  <Avatar person={item.id} size={18} /> {item.name}
+                </button>
               ))}
-              {isApproved && (
-                <p className="max-w-[82%] self-end rounded-2xl bg-ink px-3.5 py-2 text-white">{draft}</p>
-              )}
             </div>
 
-            <div className="p-4 pt-1 lg:pr-[130px]" aria-live="polite">
-              {isApproved ? (
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 text-faint">
-                  <span className="flex items-center gap-2">
-                    <Check className="size-4 text-green" />
-                    Approved. This is a demo, so nothing was sent.
-                  </span>
-                  <button
-                    type="button"
-                    className="shrink-0 text-ink underline-offset-4 hover:underline"
-                    onClick={() => setApproved((state) => ({ ...state, [active]: false }))}
-                  >
-                    Undo
-                  </button>
+            <div key={active} className="animate-page-in flex min-h-0 flex-1 flex-col justify-end gap-4 px-4 pb-4 pt-5 lg:pr-[140px]">
+              {thread.turns.map((turn, position) =>
+                turn.from === "her" ? (
+                  <HerMessages key={position} person={active} name={thread.name} time={turn.time} texts={turn.texts} />
+                ) : (
+                  <YourMessages key={position} texts={turn.texts} />
+                ),
+              )}
+              {approved[active] ? (
+                <div aria-live="polite">
+                  <YourMessages texts={[text]} />
+                  <p className="mt-1.5 flex items-center justify-end gap-1.5 text-[12px] text-faint">
+                    <Check className="size-3.5 text-green" /> Approved. It&apos;s a demo, so nothing was sent.
+                    <button type="button" className="text-ink underline underline-offset-2" onClick={() => setApproved((prev) => ({ ...prev, [active]: false }))}>
+                      Undo
+                    </button>
+                  </p>
                 </div>
               ) : (
-                <div className="rounded-xl border border-line-strong p-3.5">
-                  <p className="text-[13px] text-faint">Draft in your voice</p>
-                  <p className="mt-1 min-h-[42px] text-[15px]">{draft}</p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setApproved((state) => ({ ...state, [active]: true }))}
-                      className="h-8 rounded-lg bg-ink px-3 text-[13px] font-medium text-white transition-colors hover:bg-ink/80"
-                    >
-                      Approve
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVariant((state) => ({ ...state, [active]: (state[active] ?? 0) + 1 }))}
-                      className="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] text-muted transition-colors hover:bg-ink/[0.05]"
-                    >
-                      <RotateCcw className="size-3.5" />
-                      Rewrite
-                    </button>
-                  </div>
-                </div>
+                <AgentTurn time={thread.draftTime}>
+                  <WorkLog label="How I got here" steps={["Read the conversation", `Used a memory: ${thread.memories[0].title}`, `Checked the draft for anything from ${thread.others}`]} />
+                  <DraftCard
+                    name={thread.name}
+                    text={text}
+                    onApprove={() => setApproved((prev) => ({ ...prev, [active]: true }))}
+                    onRewrite={() => setDraft({ options, index: (index + 1) % options.length })}
+                    onEdit={(value) => setDraft({ options: options.map((option, position) => (position === index ? value : option)), index })}
+                  />
+                </AgentTurn>
               )}
             </div>
-          </div>
-        </div>
-
-        <div className="shadow-float absolute right-12 top-14 hidden w-[300px] rounded-xl bg-white p-5 lg:block">
-          <div className="flex items-center gap-3">
-            <Swatch person={active} className="size-10" />
-            <div>
-              <p className="text-[17px] font-medium leading-tight tracking-[-0.02em]">{thread.name}</p>
-              <p className="text-[13px] text-faint">What 3Wives remembers</p>
+            <div className="px-4 pb-3 lg:pr-[140px]">
+              <Composer
+                key={active}
+                label={`Tell 3Wives what to say to ${thread.name}`}
+                placeholder={`Tell 3Wives what to say to ${thread.name}`}
+                onSubmit={(instruction) => setDraft({ options: createDraft(createInitialState(DEMO_NOW), active, { instruction }).options, index: 0 })}
+                leading={
+                  <span className="flex items-center gap-1.5 pl-1.5">
+                    <Lock className="size-3.5" /> Only {thread.name}&apos;s memory is open
+                  </span>
+                }
+              />
             </div>
           </div>
-          <ul key={active} className="animate-page-in mt-4 divide-y divide-line border-t border-line">
+        </AppWindow>
+
+        <div className="shadow-float absolute right-0 top-20 hidden w-[310px] rounded-[12px] bg-ground text-[13px] lg:block">
+          <p className="flex h-11 items-center gap-2 border-b border-line px-4 font-medium">
+            <Avatar person={active} size={20} /> What it remembers
+          </p>
+          <ul key={active} className="animate-page-in space-y-2 p-3">
             {thread.memories.map((memory) => (
-              <li key={memory.title} className="py-3 last:pb-0">
+              <li key={memory.title} className="rounded-[10px] border border-line bg-white px-3 py-2.5">
                 <p className="font-medium">{memory.title}</p>
-                <p className="mt-0.5 text-[13px] text-faint">{memory.detail}</p>
-                {memory.title === thread.used && <p className="mt-1.5 text-[13px] text-green">Used in this draft</p>}
+                <p className="mt-0.5 text-faint">{memory.detail}</p>
               </li>
             ))}
           </ul>

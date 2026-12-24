@@ -1,82 +1,74 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
-import { Swatch } from "./section";
+import { CalendarX2, CircleCheck } from "lucide-react";
+import { personColor } from "@/components/app/ui";
+import { Button } from "@/components/ui/button";
 
-const HOURS = ["7 PM", "8 PM", "9 PM", "10 PM", "11 PM"];
-const HOUR = 64;
+const HOURS = ["6 PM", "7 PM", "8 PM", "9 PM", "10 PM", "11 PM"];
+const HOUR = 62;
 
 /** Saturday is double-booked. Accepting the suggestion slides one plan to Sunday. */
 export function CalendarDemo() {
   const [moved, setMoved] = useState(false);
+  const sophia = personColor("sophia");
+  const olivia = personColor("olivia");
+  const block = "absolute overflow-hidden rounded-[5px] px-1.5 py-1 text-[11.5px] leading-[1.3] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]";
 
   return (
-    <div className="absolute inset-x-4 top-6 sm:inset-x-8 sm:top-10">
-      <div className="shadow-float overflow-hidden rounded-xl bg-white">
-        <div className="grid grid-cols-[52px_1fr_1fr] border-b border-line text-[13px]">
+    <div className="absolute -right-6 left-4 top-10 sm:left-10 sm:top-14">
+      <div className="shadow-float h-[460px] overflow-hidden rounded-[10px] bg-ground">
+        <div className="grid grid-cols-[48px_1fr_1fr] border-b border-line text-[12.5px] text-faint">
           <span />
-          <span className="border-l border-line px-3 py-2.5 font-medium">Sat 21</span>
-          <span className="border-l border-line px-3 py-2.5 font-medium">Sun 22</span>
+          <span className="border-l border-line py-2 text-center">
+            Sat <span className="font-medium text-ink">21</span>
+          </span>
+          <span className="border-l border-line py-2 text-center">
+            Sun <span className="font-medium text-ink">22</span>
+          </span>
         </div>
-        <div className="relative grid grid-cols-[52px_1fr_1fr]" style={{ height: HOURS.length * HOUR + 60 }}>
+        <div className="relative grid grid-cols-[48px_1fr_1fr]" style={{ height: HOURS.length * HOUR + 60 }}>
           <div>
-            {HOURS.map((hour) => (
-              <p key={hour} className="pr-2 pt-1.5 text-right text-[12px] text-faint" style={{ height: HOUR }}>
-                {hour}
+            {HOURS.map((hour, index) => (
+              <p key={hour} className="relative -top-2 pr-2 text-right text-[11px] text-faint" style={{ height: HOUR }}>
+                {index > 0 && hour}
               </p>
             ))}
           </div>
           <div className="border-l border-line" />
           <div className="border-l border-line" />
-          {HOURS.map((hour, index) => (
-            <span key={hour} className="absolute left-[52px] right-0 h-px bg-line" style={{ top: index * HOUR }} />
-          ))}
-          <div className="absolute bottom-0 left-[52px] right-0 top-0">
-            <div
-              className="absolute left-1 rounded-lg bg-[#f7e6da] overflow-hidden px-1.5 py-1.5 text-[11px] sm:px-2.5 sm:py-2 sm:text-[13px] text-[#6b3315] transition-[width] duration-500"
-              style={{ top: HOUR + 2, height: HOUR * 3 - 4, width: moved ? "calc(50% - 8px)" : "calc(25% - 4px)" }}
-            >
-              <p className="font-medium leading-tight">Anniversary dinner</p>
-              <p className="mt-0.5 hidden sm:block">Le Fantôme</p>
+          {HOURS.map((hour, index) => index > 0 && <span key={hour} className="absolute left-[48px] right-0 h-px bg-line" style={{ top: index * HOUR }} />)}
+          <div className="absolute inset-y-0 left-[48px] right-0">
+            <div className={block} style={{ background: sophia.tint, color: sophia.text, top: HOUR * 2 + 1, height: HOUR * 3 - 3, left: 3, width: moved ? "calc(50% - 6px)" : "calc(25% - 5px)" }}>
+              <p className="flex gap-1 font-medium">
+                {!moved && <CalendarX2 className="mt-px size-3 shrink-0" />} Dinner at Le Fantôme
+              </p>
+              <p className="opacity-80">8:00 PM</p>
             </div>
             <div
-              className="absolute rounded-lg bg-[#e6e3f2] overflow-hidden px-1.5 py-1.5 text-[11px] sm:px-2.5 sm:py-2 sm:text-[13px] text-[#403a70] transition-[left,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{
-                top: HOUR * 1.5 + 2,
-                height: HOUR * 2 - 4,
-                left: moved ? "calc(50% + 4px)" : "calc(25% + 4px)",
-                width: moved ? "calc(50% - 8px)" : "calc(25% - 8px)",
-              }}
+              className={block}
+              style={{ background: olivia.tint, color: olivia.text, top: HOUR * 2.5 + 1, height: HOUR * 2 - 3, left: moved ? "calc(50% + 3px)" : "calc(25% + 1px)", width: moved ? "calc(50% - 30px)" : "calc(25% - 4px)" }}
             >
-              <p className="font-medium leading-tight">Drinks with Priya</p>
-              <p className="mt-0.5 hidden sm:block">Bar Part Time</p>
+              <p className="flex gap-1 font-medium">
+                {!moved && <CalendarX2 className="mt-px size-3 shrink-0" />} Drinks with Priya
+              </p>
+              <p className="opacity-80">8:30 PM</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="shadow-float absolute right-3 top-[250px] w-[270px] rounded-xl bg-white p-4 sm:-right-3" aria-live="polite">
-        <div className="flex items-center gap-2">
-          <Swatch person="sophia" className="size-5" />
-          <Swatch person="olivia" className="-ml-3.5 size-5 ring-2 ring-white" />
-          <p className="font-medium">{moved ? "Saturday is clear" : "Two plans, one Saturday"}</p>
-        </div>
-        <p className="mt-1.5 text-[13px] text-faint">
-          {moved
-            ? "Drinks are on Sunday at 8:30. Olivia gets a note that doesn't mention why."
-            : "They overlap by two hours. Drinks are easier to move."}
+      <div className="shadow-float absolute bottom-12 left-3 w-[270px] rounded-[10px] bg-white p-3.5 sm:-left-5" aria-live="polite">
+        <p className="flex items-center gap-2 font-medium">
+          {moved ? <CircleCheck className="size-4 text-green" /> : <CalendarX2 className="size-4 text-amber" />}
+          {moved ? "Saturday is clear" : "Double booked"}
         </p>
-        <button
-          type="button"
-          onClick={() => setMoved((value) => !value)}
-          className={cn(
-            "mt-3 h-8 rounded-lg px-3 text-[13px] font-medium transition-colors",
-            moved ? "border border-line-strong hover:bg-surface-2" : "bg-ink text-white hover:bg-ink/80",
-          )}
-        >
-          {moved ? "Put it back" : "Move drinks to Sunday"}
-        </button>
+        <p className="mt-1 text-faint">
+          {moved ? "Drinks are on Sunday at 8:30. Nobody else has plans that night." : "Olivia's “Drinks with Priya” overlaps with Sophia's dinner by 2 hr."}
+        </p>
+        <Button size="xs" variant={moved ? "outline" : "default"} className="mt-2.5" onClick={() => setMoved((value) => !value)}>
+          {moved ? "Undo" : "Move to Sun, 22"}
+        </Button>
       </div>
     </div>
   );

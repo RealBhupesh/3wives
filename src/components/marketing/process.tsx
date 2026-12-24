@@ -1,8 +1,11 @@
 import { Check, Lock, LockOpen } from "lucide-react";
 import type { ReactNode } from "react";
+import { HerMessages } from "@/components/app/thread-parts";
+import { Avatar } from "@/components/app/ui";
 import type { WifeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { ArrowLink, Canvas, Section, Swatch } from "./section";
+import { ArrowLink, Canvas, Pane, Section, Still } from "./section";
+import { SourcesStill } from "./stills";
 
 function Step({
   number,
@@ -40,6 +43,12 @@ const MEMORIES: { id: WifeId; name: string; open: boolean }[] = [
   { id: "isabella", name: "Isabella", open: true },
 ];
 
+const DRAFTS: { id: WifeId; text: string; state: string; time: string; waiting?: boolean }[] = [
+  { id: "isabella", text: "It does. I'll be at the table at 8:50.", state: "Waiting for you", time: "4:17 PM", waiting: true },
+  { id: "olivia", text: "I checked. Candles. Actual candles.", state: "Edited and approved", time: "1:02 PM" },
+  { id: "sophia", text: "Leaving at 8:15. The tin this time.", state: "Approved", time: "11:40 AM" },
+];
+
 export function Process() {
   return (
     <Section>
@@ -55,27 +64,27 @@ export function Process() {
           body="A message is matched to one person before anything else is read. Only then does her memory open."
           link={{ href: "/engine", label: "Watch it run" }}
         >
-          <Canvas painting="dawn" className="h-[380px] md:h-[440px]">
-            <div className="absolute inset-x-6 top-10 sm:inset-x-12 sm:top-14">
-              <p className="shadow-float w-fit rounded-2xl rounded-bl-md bg-white px-4 py-3 text-[15px]">
-                Thursday matters to me. I need to know it matters to you.
-              </p>
-              <ul className="shadow-float mt-5 divide-y divide-line rounded-xl bg-white">
-                {MEMORIES.map((memory) => (
-                  <li
-                    key={memory.id}
-                    className={cn("flex items-center gap-3 px-4 py-3.5", !memory.open && "text-faint")}
-                  >
-                    <Swatch person={memory.id} className={cn("size-7", !memory.open && "opacity-40 grayscale")} />
-                    <span className="font-medium">{memory.name}</span>
-                    <span className={cn("ml-auto flex items-center gap-1.5 text-[13px]", memory.open && "text-green")}>
-                      {memory.open ? <LockOpen className="size-3.5" /> : <Lock className="size-3.5" />}
-                      {memory.open ? "Open for this reply" : "Closed"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Canvas painting="wheat" className="h-[380px] md:h-[440px]">
+            <Still label="A message from Isabella. Her memory is open for the reply, and Sophia's and Olivia's stay closed." className="absolute -right-10 left-5 top-10 sm:-right-6 sm:left-12 sm:top-14">
+              <Pane title="New message" className="h-[420px]">
+                <div className="p-4 pr-14">
+                  <HerMessages person="isabella" name="Isabella" time="4:16 PM" texts={["Thursday matters to me. I need to know it matters to you."]} />
+                  <p className="mb-1.5 mt-6 text-[12px] font-medium text-faint">Memory</p>
+                  <ul className="shadow-card divide-y divide-line rounded-[10px] border border-line bg-white">
+                    {MEMORIES.map((memory) => (
+                      <li key={memory.id} className={cn("flex items-center gap-2.5 px-3 py-2.5", !memory.open && "text-faint")}>
+                        <Avatar person={memory.id} size={22} className={cn(!memory.open && "opacity-35")} />
+                        <span className="font-medium">{memory.name}</span>
+                        <span className={cn("ml-auto flex items-center gap-1.5", memory.open && "text-green")}>
+                          {memory.open ? <LockOpen className="size-3.5" /> : <Lock className="size-3.5" />}
+                          {memory.open ? "Open for this reply" : "Closed"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Pane>
+            </Still>
           </Canvas>
         </Step>
 
@@ -86,30 +95,8 @@ export function Process() {
           link={{ href: "/dashboard/memory", label: "Browse the memories" }}
           flip
         >
-          <Canvas painting="isabella" className="h-[380px] md:h-[440px]">
-            <div className="shadow-float absolute -left-4 right-10 top-14 rounded-xl bg-white py-5 pl-9 pr-5 sm:right-24">
-              <p className="text-[13px] text-faint">Draft for Isabella</p>
-              <p className="mt-2 text-[17px] leading-[1.5]">
-                It does. I&apos;ll be at the table <span className="bg-[#dcebe5]">at 8:50</span>, and{" "}
-                <span className="bg-[#f7e6da]">there won&apos;t be a story</span>.
-              </p>
-            </div>
-            <div className="shadow-float absolute bottom-10 left-8 right-4 space-y-3 rounded-xl bg-white p-4 sm:left-24 sm:right-8">
-              <p className="flex gap-3">
-                <span className="mt-1 size-2.5 shrink-0 rounded-sm bg-[#8fb8b0]" />
-                <span>
-                  &ldquo;Thursday, 9pm. Do not be late.&rdquo;
-                  <span className="block text-[13px] text-faint">Isabella, this morning</span>
-                </span>
-              </p>
-              <p className="flex gap-3">
-                <span className="mt-1 size-2.5 shrink-0 rounded-sm bg-[#d99c72]" />
-                <span>
-                  &ldquo;You mean 9:10, smiling, with a story.&rdquo;
-                  <span className="block text-[13px] text-faint">Isabella, this morning</span>
-                </span>
-              </p>
-            </div>
+          <Canvas painting="storm" className="h-[380px] md:h-[440px]">
+            <SourcesStill />
           </Canvas>
         </Step>
 
@@ -119,29 +106,26 @@ export function Process() {
           body="Approve it, rewrite it or bin it. 3Wives has no way to send a message by itself."
           link={{ href: "/dashboard/conversations", label: "Try a conversation" }}
         >
-          <Canvas painting="dusk" className="h-[380px] md:h-[440px]">
-            <div className="shadow-float absolute -right-4 left-6 top-14 rounded-xl bg-white py-2 sm:left-14 sm:top-20">
-              {[
-                { id: "sophia" as const, text: "Leaving at 8:15. I have the good olive oil.", state: "Approved" },
-                { id: "olivia" as const, text: "I checked. Candles. Actual candles.", state: "Rewritten by you" },
-                { id: "isabella" as const, text: "It does. I'll be at the table at 8:50.", state: "Waiting for you" },
-              ].map((row) => (
-                <div key={row.id} className="flex items-center gap-3 border-b border-line py-4 pl-4 pr-9 last:border-0">
-                  <Swatch person={row.id} />
-                  <div className="min-w-0">
-                    <p className="truncate">{row.text}</p>
-                    <p className="flex items-center gap-1.5 text-[13px] text-faint">
-                      {row.state === "Waiting for you" ? (
-                        <span className="size-1.5 rounded-full bg-amber" />
-                      ) : (
-                        <Check className="size-3.5 text-green" />
-                      )}
-                      {row.state}
-                    </p>
-                  </div>
+          <Canvas painting="lilies" className="h-[380px] md:h-[440px]">
+            <Still label="Three drafts. One approved, one edited by you, and one still waiting for you." className="absolute -right-10 left-5 top-14 sm:-right-6 sm:left-12 sm:top-24">
+              <Pane title="Drafts" aside={<span className="pr-10 sm:pr-6">Today</span>}>
+                <div className="divide-y divide-line">
+                  {DRAFTS.map((row) => (
+                    <div key={row.id} className="flex items-center gap-3 py-3 pl-3.5 pr-14">
+                      <Avatar person={row.id} size={28} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium">{row.text}</p>
+                        <p className="flex items-center gap-1.5 text-faint">
+                          {row.waiting ? <span className="mx-[3px] size-[7px] rounded-full bg-accent" /> : <Check className="size-3.5 text-green" />}
+                          {row.state}
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-faint">{row.time}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </Pane>
+            </Still>
           </Canvas>
         </Step>
       </ol>
