@@ -40,12 +40,12 @@ export function AnniversaryDemo() {
   const gift = data.gifts.find((item) => item.wifeId === selected && item.status === "idea");
 
   return (
-    <DemoShell label="Occasion intelligence" meta="3 TRACKED · 0 MISSED">
+    <DemoShell label="Occasion intelligence" meta="3 tracked, 0 missed">
       <div className="grid md:grid-cols-[1fr_1.1fr]">
         <div className="border-b border-line p-3.5 md:border-b-0 md:border-r">
           <div className="flex items-center justify-between">
             <p className="mono-label">Upcoming</p>
-            <span className="text-[11.5px] text-green">synced</span>
+            <span className="text-[12px] text-green">synced</span>
           </div>
           <div className="mt-3 space-y-1.5">
             {data.wives.map((item) => {
@@ -66,14 +66,14 @@ export function AnniversaryDemo() {
                 >
                   <IdentityAvatar wife={item} size={28} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] font-medium">{item.nextDate.label}</p>
-                    <p className="text-[11.5px] text-faint">
+                    <p className="truncate text-[12px] font-medium">{item.nextDate.label}</p>
+                    <p className="text-[12px] text-faint">
                       {format(new Date(item.nextDate.date), "MMM d")} · {item.name}
                     </p>
                   </div>
                   <span
                     className={cn(
-                      "font-mono text-[9px] tabular-nums",
+                      "text-[11px] tabular-nums",
                       itemDays <= 7 ? "text-accent" : "text-muted",
                     )}
                   >
@@ -85,7 +85,7 @@ export function AnniversaryDemo() {
           </div>
           <div className="mt-3 flex items-center gap-1.5 rounded border border-dashed border-line px-2 py-1.5">
             <CalendarHeart className="size-3 text-faint" />
-            <p className="font-mono text-[7.5px] leading-relaxed text-faint">
+            <p className="tabular-nums text-[11px] leading-relaxed text-faint">
               reminders armed at T-14 / T-7 / T-1
             </p>
           </div>
@@ -93,8 +93,8 @@ export function AnniversaryDemo() {
 
         <div className="p-3.5">
           <div className="flex items-center justify-between">
-            <p className="text-[11.5px] text-faint">{wife.code} · {wife.nextDate.label}</p>
-            <span className="rounded-full border border-accent/25 bg-accent/[0.07] px-1.5 py-0.5 font-mono text-[8px] tabular-nums text-accent">
+            <p className="text-[12px] text-faint">{wife.code} · {wife.nextDate.label}</p>
+            <span className="rounded-full border border-accent/25 bg-accent/[0.07] px-1.5 py-0.5 text-[11px] tabular-nums text-accent">
               {days} days
             </span>
           </div>
@@ -102,31 +102,31 @@ export function AnniversaryDemo() {
           <div className="mt-3 rounded-md border border-line bg-ground/60 p-2.5">
             <div className="flex items-center gap-1.5">
               <Gift className="size-3 text-accent" />
-              <p className="font-mono text-[7.5px] text-faint">Recommended</p>
-              <span className="ml-auto font-mono text-[8px] text-green">{gift?.match ?? 0}% match</span>
+              <p className="tabular-nums text-[11px] text-faint">Recommended</p>
+              <span className="ml-auto tabular-nums text-[11px] text-green">{gift?.match ?? 0}% match</span>
             </div>
-            <p className="mt-1.5 text-[11.5px] text-ink">{gift?.name}</p>
-            <p className="mt-0.5 text-[9.5px] leading-snug text-muted">{gift?.rationale}</p>
-            <p className="mt-1.5 font-mono text-[9px] tabular-nums text-muted">
+            <p className="mt-1.5 text-[12px] text-ink">{gift?.name}</p>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted">{gift?.rationale}</p>
+            <p className="mt-1.5 text-[11px] tabular-nums text-muted">
               {formatCurrency(gift?.price ?? 0)} · {gift?.category}
             </p>
           </div>
 
           <div className="mt-2.5 rounded-md border border-line bg-ink/[0.02] p-2.5">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-mono text-[7.5px] text-faint">
+              <span className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
                 <Sparkles className="size-2.5 text-violet" />
                 Drafted note
               </span>
               <button
                 onClick={() => setVariant((value) => (value + 1) % 3)}
-                className="flex items-center gap-1 text-[11.5px] text-faint transition-colors hover:text-ink"
+                className="flex items-center gap-1 text-[12px] text-faint transition-colors hover:text-ink"
               >
                 <RefreshCw className="size-2.5" />
                 Rewrite
               </button>
             </div>
-            <p className="mt-1.5 min-h-[52px] text-[10.5px] leading-[1.6] text-ink/85">
+            <p className="mt-1.5 min-h-[52px] text-[12px] leading-[1.6] text-ink/85">
               {NOTES[selected][variant]}
             </p>
           </div>
@@ -134,7 +134,7 @@ export function AnniversaryDemo() {
           <button
             onClick={() => setArmed((prev) => ({ ...prev, [wife.id]: !prev[wife.id] }))}
             className={cn(
-              "mt-2.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border font-mono text-[8.5px] uppercase tracking-[0.1em] transition-colors",
+              "mt-2.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border tabular-nums text-[11px] transition-colors",
               armed[wife.id]
                 ? "border-green/30 bg-green/[0.06] text-green"
                 : "border-line text-muted hover:border-line-strong hover:text-ink",

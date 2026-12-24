@@ -72,8 +72,8 @@ function WifeSelector({
             <IdentityAvatar wife={wife} size={38} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="truncate text-[13px] text-ink">{wife.name}</span>
-                <span className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">{wife.code}</span>
+                <span className="truncate text-[14px] text-ink">{wife.name}</span>
+                <span className="tabular-nums text-[11px] text-faint">{wife.code}</span>
               </div>
               <div className="mt-1 flex items-center gap-2">
                 <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/[0.06]">
@@ -85,7 +85,7 @@ function WifeSelector({
                     }}
                   />
                 </span>
-                <span className="font-mono text-[9px] tabular-nums" style={{ color: STATUS_META[wife.status].color }}>
+                <span className="text-[11px] tabular-nums" style={{ color: STATUS_META[wife.status].color }}>
                   {wife.health}%
                 </span>
               </div>
@@ -243,7 +243,7 @@ function ProfileEditor({ wife }: { wife: Wife }) {
           />
         </div>
       </div>
-      <p className="mt-3 border-t border-line pt-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+      <p className="mt-3 border-t border-line pt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
         Edits persist locally · they never leave this browser · no external systems are updated
       </p>
     </SectionCard>
@@ -329,15 +329,15 @@ function RelationshipsView() {
               <IdentityAvatar wife={wife} size={86} />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">{wife.code}</span>
+                  <span className="tabular-nums text-[11px] text-faint">{wife.code}</span>
                   <StatusPill status={wife.status} />
-                  <span className="rounded border border-line px-1.5 py-px font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+                  <span className="rounded border border-line px-1.5 py-px tabular-nums text-[11px] text-faint">
                     ns.{wife.id}.v2
                   </span>
                 </div>
                 <h2 className="mt-2 text-[26px] font-medium leading-none tracking-[-0.04em] text-ink">{wife.name}</h2>
-                <p className="mt-1 text-[12.5px] text-muted">{wife.fullName}</p>
-                <p className="mt-2 flex items-center gap-3 text-[11px] text-faint">
+                <p className="mt-1 text-[13px] text-muted">{wife.fullName}</p>
+                <p className="mt-2 flex items-center gap-3 text-[12px] text-faint">
                   <span className="flex items-center gap-1">
                     <MapPin className="size-3" />
                     {wife.city}
@@ -347,7 +347,7 @@ function RelationshipsView() {
                     {wife.occupation}
                   </span>
                 </p>
-                <p className="mt-3 border-l border-line-strong pl-3 text-[13px] italic leading-relaxed text-ink/85">
+                <p className="mt-3 border-l border-line-strong pl-3 text-[14px] italic leading-relaxed text-ink/85">
                   “{wife.tagline}”
                 </p>
               </div>
@@ -358,9 +358,9 @@ function RelationshipsView() {
                   { label: "Attention", value: `${attention}%`, color: "#6e56f8" },
                   { label: "Debt", value: `${debt?.value ?? 0}`, color: (debt?.value ?? 0) >= 50 ? "#e5383b" : "#d98a00" },
                 ].map((metric) => (
-                  <div key={metric.label} className="bg-[#ffffff] px-3 py-2">
-                    <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{metric.label}</p>
-                    <p className="mt-0.5 font-mono text-[15px] tabular-nums" style={{ color: metric.color }}>
+                  <div key={metric.label} className="bg-surface px-3 py-2">
+                    <p className="tabular-nums text-[11px] text-faint">{metric.label}</p>
+                    <p className="mt-0.5 text-[15px] tabular-nums" style={{ color: metric.color }}>
                       {metric.value}
                     </p>
                   </div>
@@ -378,11 +378,11 @@ function RelationshipsView() {
                   value: openCollisions ? String(openCollisions) : "None",
                 },
               ].map((item) => (
-                <div key={item.label} className="flex items-center gap-2.5 bg-[#ffffff] px-3 py-2.5">
+                <div key={item.label} className="flex items-center gap-2.5 bg-surface px-3 py-2.5">
                   <item.icon className={cn("size-3.5", openCollisions && item.label === "Open collisions" ? "text-red" : "text-faint")} />
                   <div>
-                    <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{item.label}</p>
-                    <p className="font-mono text-[12px] tabular-nums text-ink">{item.value}</p>
+                    <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+                    <p className="font-mono text-[13px] tabular-nums text-ink">{item.value}</p>
                   </div>
                 </div>
               ))}
@@ -399,7 +399,7 @@ function RelationshipsView() {
             kicker="Memory highlights"
             title="What the model holds"
             action={
-              <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.08em] text-green">
+              <span className="flex items-center gap-1 tabular-nums text-[11px] text-green">
                 <Lock className="size-2.5" />
                 isolated
               </span>
@@ -407,7 +407,7 @@ function RelationshipsView() {
             bodyClassName="p-0"
           >
             {memories.length === 0 ? (
-              <p className="px-4 py-8 text-center text-[12px] text-faint">No memories recorded for this profile.</p>
+              <p className="px-4 py-8 text-center text-[13px] text-faint">No memories recorded for this profile.</p>
             ) : (
               <ul className="divide-y divide-line">
                 {memories.map((memory) => (
@@ -419,10 +419,10 @@ function RelationshipsView() {
                           memory.importance >= 5 ? "bg-accent" : memory.importance >= 4 ? "bg-violet" : "bg-faint",
                         )}
                       />
-                      <p className="truncate text-[11.5px] text-ink">{memory.title}</p>
-                      {memory.pinned && <span className="ml-auto font-mono text-[7px] uppercase text-accent">pinned</span>}
+                      <p className="truncate text-[12px] text-ink">{memory.title}</p>
+                      {memory.pinned && <span className="ml-auto tabular-nums text-[11px] text-accent">pinned</span>}
                     </div>
-                    <p className="mt-0.5 line-clamp-2 pl-3.5 text-[10px] leading-relaxed text-faint">{memory.detail}</p>
+                    <p className="mt-0.5 line-clamp-2 pl-3.5 text-[12px] leading-relaxed text-faint">{memory.detail}</p>
                   </li>
                 ))}
               </ul>
@@ -430,7 +430,7 @@ function RelationshipsView() {
             <div className="border-t border-line px-4 py-2.5">
               <a
                 href={`/dashboard/memory?wife=${wife.id}`}
-                className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+                className="flex items-center justify-between tabular-nums text-[11px] text-muted transition-colors hover:text-ink"
               >
                 Open full vault
                 <ArrowUpRight className="size-3" />
@@ -444,7 +444,7 @@ function RelationshipsView() {
             action={
               <a
                 href={`/dashboard/calendar?wife=${wife.id}`}
-                className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+                className="tabular-nums text-[11px] text-muted transition-colors hover:text-ink"
               >
                 Calendar →
               </a>
@@ -452,20 +452,20 @@ function RelationshipsView() {
             bodyClassName="p-0"
           >
             {obligations.length === 0 ? (
-              <p className="px-4 py-8 text-center text-[12px] text-faint">Nothing upcoming. That will not last.</p>
+              <p className="px-4 py-8 text-center text-[13px] text-faint">Nothing upcoming. That will not last.</p>
             ) : (
               <ul className="divide-y divide-line">
                 {obligations.map((event) => (
                   <li key={event.id} className="flex items-center gap-2.5 px-4 py-2.5">
                     <span className="flex w-8 shrink-0 flex-col items-center rounded border border-line bg-ink/[0.02] py-1">
-                      <span className="font-mono text-[7px] uppercase text-faint">{format(new Date(event.start), "MMM")}</span>
-                      <span className="font-mono text-[11px] leading-none tabular-nums text-ink">
+                      <span className="tabular-nums text-[11px] text-faint">{format(new Date(event.start), "MMM")}</span>
+                      <span className="font-mono text-[12px] leading-none tabular-nums text-ink">
                         {format(new Date(event.start), "d")}
                       </span>
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] text-ink">{event.title}</p>
-                      <p className="truncate font-mono text-[8px] uppercase tracking-[0.05em] text-faint">
+                      <p className="truncate text-[12px] text-ink">{event.title}</p>
+                      <p className="truncate tabular-nums text-[11px] text-faint">
                         {format(new Date(event.start), "HH:mm")} · {event.location}
                       </p>
                     </div>
@@ -478,18 +478,18 @@ function RelationshipsView() {
           <SectionCard kicker="Voice twin · v6" title="Tone & delivery" action={<Fingerprint className="size-3.5 text-violet" />}>
             <div className="rounded border border-line bg-ink/[0.018] p-3">
               <Quote className="size-3 text-faint" />
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{wife.voice}</p>
+              <p className="mt-1.5 text-[12px] leading-relaxed text-muted">{wife.voice}</p>
             </div>
             <dl className="mt-3 space-y-2">
               <div>
-                <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.06em]">
+                <div className="flex items-center justify-between tabular-nums text-[11px]">
                   <dt className="text-faint">Tone mirroring</dt>
                   <dd className="text-muted">{state.settings.toneMirroring}%</dd>
                 </div>
                 <Progress className="mt-1 h-[3px]" value={state.settings.toneMirroring} />
               </div>
               <div>
-                <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.06em]">
+                <div className="flex items-center justify-between tabular-nums text-[11px]">
                   <dt className="text-faint">Emoji fidelity</dt>
                   <dd className="text-muted">{state.settings.emojiFidelity}%</dd>
                 </div>
@@ -498,23 +498,23 @@ function RelationshipsView() {
             </dl>
             <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">
               {wife.interests.slice(0, 6).map((interest) => (
-                <span key={interest} className="rounded-full border border-line px-2 py-0.5 text-[9.5px] text-muted">
+                <span key={interest} className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
                   {interest}
                 </span>
               ))}
             </div>
             <div className="mt-3 flex items-center justify-between rounded border border-line bg-ink/[0.015] px-2.5 py-1.5">
-              <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+              <span className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
                 <Wallet className="size-2.5" />
                 gift budget
               </span>
-              <span className="font-mono text-[9.5px] tabular-nums text-ink">{formatCurrency(wife.budget)} / mo</span>
+              <span className="text-[11px] tabular-nums text-ink">{formatCurrency(wife.budget)} / mo</span>
             </div>
-            <div className="mt-2 flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+            <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
               <Sparkles className="size-2.5 text-violet" />
               generated text requires commander approval
             </div>
-            <div className="mt-2 flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-green">
+            <div className="mt-2 flex items-center gap-1.5 tabular-nums text-[11px] text-green">
               <Check className="size-2.5" />
               0 cross-namespace reads · audit sealed
             </div>
@@ -522,7 +522,7 @@ function RelationshipsView() {
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Fictional profiles · changes persist in local storage only · no external integrations
       </p>
     </div>

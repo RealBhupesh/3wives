@@ -32,7 +32,7 @@ function LiveTime() {
     const id = window.setInterval(update, 1000);
     return () => window.clearInterval(id);
   }, []);
-  return <span className="font-mono text-[9.5px] tabular-nums tracking-[0.12em] text-faint">{time ?? "--:--:--"} PST</span>;
+  return <span className="text-[11px] tabular-nums text-faint">{time ?? "--:--:--"} PST</span>;
 }
 
 export function RelationshipMesh({ className }: { className?: string }) {
@@ -57,15 +57,15 @@ export function RelationshipMesh({ className }: { className?: string }) {
       initial={reduce ? false : { opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-      className={cn("relative overflow-hidden rounded-xl border border-line-strong bg-[#ffffff]/90", className)}
+      className={cn("relative overflow-hidden rounded-xl border border-line-strong bg-surface/90", className)}
     >
       <div className="flex h-11 items-center justify-between border-b border-line px-4">
         <div className="flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(17,118,110,0.5)]" />
-          <span className="text-[11.5px] text-muted">Relationship Mesh</span>
+          <span className="text-[12px] text-muted">Relationship Mesh</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-1.5 text-[11.5px] text-faint sm:flex">
+          <span className="hidden items-center gap-1.5 text-[12px] text-faint sm:flex">
             <ShieldCheck className="size-3 text-green" />
             3 isolated namespaces
           </span>
@@ -134,10 +134,10 @@ export function RelationshipMesh({ className }: { className?: string }) {
               />
               <div className="absolute inset-[16px] rounded-full border border-ink/[0.08]" />
               <div className="absolute inset-[30px] rounded-full border border-accent/25" />
-              <div className="relative flex size-[62px] items-center justify-center rounded-full border border-ink/15 bg-[#ffffff] shadow-[inset_0_1px_0_rgba(11,13,18,0.08)]">
+              <div className="relative flex size-[62px] items-center justify-center rounded-full border border-ink/15 bg-surface shadow-[inset_0_1px_0_rgba(11,13,18,0.08)]">
                 <LogoMark className="size-8" animated />
               </div>
-              <span className="absolute -bottom-3 rounded-full border border-line bg-ground px-2 py-0.5 text-[11.5px] text-faint">
+              <span className="absolute -bottom-3 rounded-full border border-line bg-ground px-2 py-0.5 text-[12px] text-faint">
                 Core inference
               </span>
             </div>
@@ -150,9 +150,9 @@ export function RelationshipMesh({ className }: { className?: string }) {
               className="absolute w-[186px] -translate-x-1/2 -translate-y-1/2"
               style={nodePositions[index]}
             >
-              <div className="rounded-md border border-line bg-[#ffffff]/95 p-3 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.16)]">
+              <div className="rounded-md border border-line bg-surface/95 p-3 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.16)]">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11.5px] text-faint">{wife.code}</span>
+                  <span className="text-[12px] text-faint">{wife.code}</span>
                   <span
                     className="size-1.5 rounded-full"
                     style={{ background: wife.status === "critical" ? "#e5383b" : wife.status === "attention" ? "#d98a00" : "#12a26b" }}
@@ -161,13 +161,13 @@ export function RelationshipMesh({ className }: { className?: string }) {
                 <div className="mt-2 flex items-center gap-2.5">
                   <IdentityAvatar wife={wife} size={34} />
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-medium tracking-[-0.01em]">{wife.name}</p>
-                    <p className="truncate text-[10px] text-faint">{wife.tone.split(" · ")[0]}</p>
+                    <p className="truncate text-[14px] font-medium tracking-[-0.01em]">{wife.name}</p>
+                    <p className="truncate text-[12px] text-faint">{wife.tone.split(" · ")[0]}</p>
                   </div>
                 </div>
                 <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2">
-                  <span className="truncate text-[9.5px] text-muted">{wife.activity}</span>
-                  <span className="ml-2 font-mono text-[9px] tabular-nums text-green">{wife.health}%</span>
+                  <span className="truncate text-[11px] text-muted">{wife.activity}</span>
+                  <span className="ml-2 text-[11px] tabular-nums text-green">{wife.health}%</span>
                 </div>
               </div>
             </div>
@@ -175,9 +175,9 @@ export function RelationshipMesh({ className }: { className?: string }) {
 
           <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-line bg-ground/70 px-2.5 py-1">
             <span className="status-dot text-green" />
-            <span className="text-[11.5px] text-green">All systems synchronized</span>
+            <span className="text-[12px] text-green">All systems synchronized</span>
           </div>
-          <div className="absolute bottom-4 right-4 text-[11.5px] text-faint">
+          <div className="absolute bottom-4 right-4 text-[12px] text-faint">
             mesh.v2.4.1
           </div>
         </div>
@@ -190,11 +190,11 @@ export function RelationshipMesh({ className }: { className?: string }) {
                 <LogoMark className="size-5" />
               </div>
               <div>
-                <p className="text-[11.5px] text-faint">Core inference</p>
-                <p className="text-[12px]">All systems synchronized</p>
+                <p className="text-[12px] text-faint">Core inference</p>
+                <p className="text-[13px]">All systems synchronized</p>
               </div>
             </div>
-            <span className="flex items-center gap-1.5 text-[11.5px] text-green">
+            <span className="flex items-center gap-1.5 text-[12px] text-green">
               <span className="status-dot" />
               Live
             </span>
@@ -204,7 +204,7 @@ export function RelationshipMesh({ className }: { className?: string }) {
             <div className="absolute left-[19px] top-4 bottom-4 w-px bg-gradient-to-b from-accent/40 via-violet/30 to-accent/20" />
             <div className="flex h-full flex-col justify-between gap-2">
               {wives.map((wife, index) => (
-                <div key={wife.id} className="relative flex items-center gap-3 rounded-md border border-line bg-[#ffffff]/90 p-2.5">
+                <div key={wife.id} className="relative flex items-center gap-3 rounded-md border border-line bg-surface/90 p-2.5">
                   <span
                     className="absolute -left-[2px] size-1.5 rounded-full"
                     style={{ background: ["#f26b1d", "#6e56f8", "#0f9d8a"][index] }}
@@ -212,14 +212,14 @@ export function RelationshipMesh({ className }: { className?: string }) {
                   <IdentityAvatar wife={wife} size={36} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[12px] font-medium">{wife.name}</p>
-                      <span className="text-[11.5px] text-faint">{wife.code}</span>
+                      <p className="text-[13px] font-medium">{wife.name}</p>
+                      <span className="text-[12px] text-faint">{wife.code}</span>
                     </div>
-                    <p className="mt-0.5 truncate text-[10px] text-muted">
+                    <p className="mt-0.5 truncate text-[12px] text-muted">
                       {FEED[index].text}
                     </p>
                   </div>
-                  <span className="font-mono text-[9.5px] tabular-nums text-green">{wife.health}%</span>
+                  <span className="text-[11px] tabular-nums text-green">{wife.health}%</span>
                 </div>
               ))}
             </div>
@@ -227,10 +227,10 @@ export function RelationshipMesh({ className }: { className?: string }) {
 
           <div className="rounded-md border border-line bg-ink/[0.02] p-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11.5px] text-faint">Engine</span>
-              <span className="text-[11.5px] text-green">Healthy</span>
+              <span className="text-[12px] text-faint">Engine</span>
+              <span className="text-[12px] text-green">Healthy</span>
             </div>
-            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+            <p className="mt-1 text-[12px] leading-relaxed text-muted">
               3 contexts isolated · 2,418 vectors · 0 cross-reads
             </p>
           </div>
@@ -260,10 +260,10 @@ export function RelationshipMesh({ className }: { className?: string }) {
               />
             )}
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11.5px] text-faint">{item.code === "ENGINE" ? "CORE" : item.code}</span>
-              <span className="text-[11.5px] text-green">{item.state}</span>
+              <span className="text-[12px] text-faint">{item.code === "ENGINE" ? "CORE" : item.code}</span>
+              <span className="text-[12px] text-green">{item.state}</span>
             </div>
-            <p className="mt-1 truncate text-[11px] text-ink/90">{item.text}</p>
+            <p className="mt-1 truncate text-[12px] text-ink/90">{item.text}</p>
           </button>
         ))}
       </div>
@@ -279,14 +279,14 @@ export function MeshLegend() {
         { icon: ShieldCheck, label: "Zero cross-context reads" },
         { icon: Activity, label: "Live memory indexing" },
       ].map(({ icon: Icon, label }) => (
-        <span key={label} className="flex items-center gap-1.5 text-[11.5px] text-faint">
+        <span key={label} className="flex items-center gap-1.5 text-[12px] text-faint">
           <Icon className="size-3 text-muted" />
           {label}
         </span>
       ))}
       <a
         href="/engine"
-        className="ml-auto flex items-center gap-1 text-[11.5px] text-accent transition-colors hover:text-ink"
+        className="ml-auto flex items-center gap-1 text-[12px] text-accent transition-colors hover:text-ink"
       >
         Inspect engine
         <ArrowUpRight className="size-3" />

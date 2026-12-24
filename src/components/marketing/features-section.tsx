@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionHeading, FeatureFrame } from "./section";
+import { ArrowLink, SectionHeading, FeatureFrame } from "./section";
 import { TwinDemo } from "./feature-twin";
 import { IsolationDemo } from "./feature-isolation";
 import { CollisionDemo } from "./feature-collision";
@@ -10,63 +8,39 @@ import { GiftDemo } from "./feature-gift";
 import { IncidentDemo } from "./feature-incident";
 
 function CompactFeature({
-  kicker,
   title,
   description,
   children,
   id,
-  tone,
 }: {
-  tone: "sophia" | "olivia" | "isabella";
-  kicker: string;
   title: string;
   description: string;
   children: React.ReactNode;
   id?: string;
 }) {
   return (
-    <div id={id} className="flex scroll-mt-24 flex-col overflow-hidden rounded-[28px] border border-line bg-white">
-      <div className={`stage stage-${tone} !rounded-none !p-5`}>
-        <div className="relative shadow-[0_18px_40px_-24px_rgba(30,20,90,0.35)]">{children}</div>
+    <div id={id} className="flex min-w-0 scroll-mt-24 flex-col">
+      <div className="stage flex flex-1 items-center">
+        <div className="w-full min-w-0">{children}</div>
       </div>
-      <div className="flex-1 p-6">
-        <p className="mono-label">{kicker}</p>
-        <h3 className="mt-2 text-[20px] font-bold leading-tight tracking-[-0.025em]">{title}</h3>
-        <p className="mt-2 text-[14px] leading-relaxed text-muted">{description}</p>
-      </div>
+      <h3 className="heading mt-6 text-[24px]">{title}</h3>
+      <p className="mt-2 max-w-[480px] text-[16px] leading-relaxed text-muted">{description}</p>
     </div>
   );
 }
 
 export function FeaturesSection() {
   return (
-    <section id="product" className="container-page scroll-mt-20 py-20 md:py-28">
+    <section id="product" className="container-page scroll-mt-20 py-16 md:py-24">
       <SectionHeading
-        kicker="The platform"
-        title={
-          <>
-            Seven systems.
-            <br />
-            <span className="text-muted">One identity.</span>
-          </>
-        }
+        title="Seven systems. One identity."
         description="Every layer of the stack exists for the same reason: three relationships must feel like three complete lives, while remaining one coherent operation."
-        action={
-          <Link
-            href="/engine"
-            className="group inline-flex items-center gap-2 rounded-md border border-line px-3.5 py-2 text-[11.5px] text-muted transition-colors hover:border-line-strong hover:text-ink"
-          >
-            Inspect the engine
-            <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        }
+        action={<ArrowLink href="/engine">Inspect the engine</ArrowLink>}
       />
 
-      <div className="mt-14 md:mt-20">
+      <div className="mt-8 md:mt-10">
         <FeatureFrame
           id="twin"
-          tone="olivia"
-          kicker="Identity"
           title="Replies that sound like you, because they learn from you."
           description="The conversational twin learns vocabulary, rhythm, humor, emoji habits, and tone from your own messages. Drafts arrive in your voice, never a generic one, and nothing is sent without you."
           bullets={[
@@ -81,8 +55,6 @@ export function FeaturesSection() {
 
         <FeatureFrame
           id="isolation"
-          tone="isabella"
-          kicker="Isolation"
           title="Each relationship is its own private world."
           description="Each relationship owns a separate vector memory namespace with its own retrieval key. The router resolves identity before it touches memory. There is no shared buffer to leak."
           bullets={[
@@ -98,8 +70,6 @@ export function FeaturesSection() {
 
         <FeatureFrame
           id="collision"
-          tone="sophia"
-          kicker="Coordination"
           title="Conflicts resolved before they reach your calendar."
           description="The collision engine reads three calendars, travel buffers, and conversational commitments. When two plans overlap, it proposes a considerate change before the conflict ever reaches you."
           bullets={[
@@ -113,21 +83,20 @@ export function FeaturesSection() {
         </FeatureFrame>
       </div>
 
-      <div className="mt-10 md:mt-14">
-        <div className="grid gap-5 lg:grid-cols-3">
-          <CompactFeature
-            id="anniversary"
-          tone="sophia"
-            kicker="Memory"
-            title="Every date remembered. Every gift considered."
-            description="Occasions are resolved once, then armed across redundant reminders. Gift history is checked before any recommendation reaches you."
-          >
-            <AnniversaryDemo />
-          </CompactFeature>
+      <FeatureFrame
+        id="anniversary"
+        title="Every date remembered. Every gift considered."
+        description="Occasions are resolved once, then armed across redundant reminders. Gift history is checked before any recommendation reaches you."
+        reverse
+        link={{ href: "/dashboard/gifts", label: "Open gift intelligence" }}
+      >
+        <AnniversaryDemo />
+      </FeatureFrame>
+
+      <div className="py-10 md:py-14">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-8">
           <CompactFeature
             id="emotional"
-          tone="olivia"
-            kicker="Emotion"
             title="Understand how each person is really feeling."
             description="An independent emotional context model per relationship. The recommendation changes before the conversation does."
           >
@@ -135,8 +104,6 @@ export function FeaturesSection() {
           </CompactFeature>
           <CompactFeature
             id="gift"
-          tone="isabella"
-            kicker="Gifts"
             title="Thoughtful gifts, chosen for who they are."
             description="Every suggestion is weighed against her interests, the occasion, and what you have already given."
           >
@@ -145,11 +112,9 @@ export function FeaturesSection() {
         </div>
       </div>
 
-      <div className="mt-16 md:mt-20">
+      <div>
         <FeatureFrame
           id="incident"
-          tone="danger"
-          kicker="Response"
           title="When something goes wrong, a calm plan in seconds."
           description="When a difficult question arrives, 3Wives pauses all drafting, gathers the relevant context, and prepares three considered responses for you to choose from. Nothing is sent without you."
           bullets={[

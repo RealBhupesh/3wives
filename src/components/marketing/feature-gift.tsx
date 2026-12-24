@@ -23,18 +23,18 @@ export function GiftDemo() {
   const spend = recommendations.reduce((sum, item) => sum + (item.gift?.price ?? 0), 0);
 
   return (
-    <DemoShell label="Gift recommendation agent" meta="BUDGET OPTIMIZER">
+    <DemoShell label="Gift recommendation agent" meta="Budget optimizer">
       <div className="p-3.5">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-mono text-[7.5px] text-faint">Monthly allocation</p>
-            <p className="mt-0.5 font-mono text-[17px] tabular-nums tracking-[-0.04em] text-ink">
+            <p className="tabular-nums text-[11px] text-faint">Monthly allocation</p>
+            <p className="mt-0.5 text-[17px] tabular-nums tracking-[-0.04em] text-ink">
               {formatCurrency(budget)}
             </p>
           </div>
           <div className="text-right">
-            <p className="font-mono text-[7.5px] text-faint">Optimized spend</p>
-            <p className="mt-0.5 font-mono text-[13px] tabular-nums text-green">{formatCurrency(spend)}</p>
+            <p className="tabular-nums text-[11px] text-faint">Optimized spend</p>
+            <p className="mt-0.5 text-[14px] tabular-nums text-green">{formatCurrency(spend)}</p>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ export function GiftDemo() {
           className="mt-3"
           aria-label="Monthly gift budget"
         />
-        <div className="mt-1.5 flex justify-between font-mono text-[7.5px] text-faint">
+        <div className="mt-1.5 flex justify-between tabular-nums text-[11px] text-faint">
           <span>$150</span>
           <span>{formatCurrency(allocation)} per relationship</span>
           <span>$1,800</span>
@@ -61,23 +61,23 @@ export function GiftDemo() {
             >
               <span className="size-1.5 shrink-0 rounded-full" style={{ background: wife.palette.from }} />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[7.5px] text-faint">
+                <p className="tabular-nums text-[11px] text-faint">
                   {wife.code} · {wife.name}
                 </p>
                 {gift ? (
-                  <p className="truncate text-[10.5px] text-ink/85">{gift.name}</p>
+                  <p className="truncate text-[12px] text-ink/85">{gift.name}</p>
                 ) : (
-                  <p className="flex items-center gap-1 text-[10px] text-amber">
+                  <p className="flex items-center gap-1 text-[12px] text-amber">
                     <TriangleAlert className="size-2.5" />
                     No allocation — lowest option {formatCurrency(all[all.length - 1]?.price ?? 0)}
                   </p>
                 )}
               </div>
               <div className="text-right">
-                <p className="font-mono text-[10px] tabular-nums text-ink">
+                <p className="text-[12px] tabular-nums text-ink">
                   {gift ? formatCurrency(gift.price) : "—"}
                 </p>
-                <p className="font-mono text-[7.5px] text-green">
+                <p className="tabular-nums text-[11px] text-green">
                   {gift ? `${gift.match}% match` : "deferred"}
                 </p>
               </div>
@@ -87,17 +87,17 @@ export function GiftDemo() {
 
         <div className="mt-3 flex items-start gap-1.5 rounded border border-line bg-ground/50 px-2 py-1.5">
           <Sparkles className="mt-[1px] size-2.5 shrink-0 text-violet" />
-          <p className="font-mono text-[7.5px] leading-relaxed tracking-[0.04em] text-faint">
+          <p className="tabular-nums text-[11px] leading-relaxed text-faint">
             Three wishlists evaluated against one budget. Duplicate silhouettes removed before procurement.
           </p>
         </div>
 
         <div className="mt-2 flex items-center justify-between border-t border-line pt-2">
-          <span className="flex items-center gap-1 text-[11.5px] text-faint">
+          <span className="flex items-center gap-1 text-[12px] text-faint">
             <Gauge className="size-3" />
             remaining {formatCurrency(Math.max(budget - spend, 0))}
           </span>
-          <span className="text-[11.5px] text-green">0 duplicates</span>
+          <span className="text-[12px] text-green">0 duplicates</span>
         </div>
       </div>
     </DemoShell>

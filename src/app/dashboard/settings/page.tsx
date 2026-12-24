@@ -117,7 +117,7 @@ function CommanderForm({ commander, greeting }: { commander: Commander; greeting
           />
         </div>
       </div>
-      <p className="mt-3 border-t border-line pt-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+      <p className="mt-3 border-t border-line pt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
         Profile changes persist locally · no account is created · no email is sent
       </p>
     </SectionCard>
@@ -173,10 +173,10 @@ function EngineTuning() {
           <div key={row.key}>
             <div className="flex items-baseline justify-between gap-3">
               <div>
-                <p className="text-[11.5px] text-ink">{row.label}</p>
-                <p className="mt-0.5 text-[9.5px] leading-relaxed text-faint">{row.description}</p>
+                <p className="text-[12px] text-ink">{row.label}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-faint">{row.description}</p>
               </div>
-              <span className="shrink-0 font-mono text-[10px] tabular-nums text-muted">{row.format(settings[row.key])}</span>
+              <span className="shrink-0 text-[12px] tabular-nums text-muted">{row.format(settings[row.key])}</span>
             </div>
             <Slider
               className="mt-2"
@@ -190,7 +190,7 @@ function EngineTuning() {
           </div>
         ))}
       </div>
-      <p className="mt-3 border-t border-line pt-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+      <p className="mt-3 border-t border-line pt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
         Adjustments apply immediately and are stored locally
       </p>
     </SectionCard>
@@ -234,8 +234,8 @@ function BehaviorToggles() {
         {toggles.map((toggle) => (
           <li key={toggle.key} className="flex items-start justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
             <div className="min-w-0">
-              <p className="text-[11.5px] text-ink">{toggle.label}</p>
-              <p className="mt-0.5 text-[9.5px] leading-relaxed text-faint">{toggle.description}</p>
+              <p className="text-[12px] text-ink">{toggle.label}</p>
+              <p className="mt-0.5 text-[11px] leading-relaxed text-faint">{toggle.description}</p>
             </div>
             <Switch
               checked={settings[toggle.key]}
@@ -246,16 +246,16 @@ function BehaviorToggles() {
         ))}
         <li className="flex items-start justify-between gap-4 py-2.5">
           <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[11.5px] text-ink">
+            <p className="flex items-center gap-1.5 text-[12px] text-ink">
               Strict context isolation
               <Lock className="size-2.5 text-green" />
             </p>
-            <p className="mt-0.5 text-[9.5px] leading-relaxed text-faint">
+            <p className="mt-0.5 text-[11px] leading-relaxed text-faint">
               Cross-namespace reads are blocked below the model. This control is not optional in any plan.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="rounded border border-green/20 bg-green/[0.04] px-1.5 py-0.5 font-mono text-[7px] uppercase tracking-[0.06em] text-green">
+            <span className="rounded border border-green/20 bg-green/[0.04] px-1.5 py-0.5 tabular-nums text-[11px] text-green">
               enforced
             </span>
             <Switch checked disabled aria-label="Strict context isolation is enforced" />
@@ -309,7 +309,7 @@ export default function SettingsPage() {
         }
       />
 
-      <div className="grid gap-3 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
         <div className="space-y-3 xl:col-span-8">
           <CommanderForm key={state.startedAt} commander={state.commander} greeting={state.settings.greeting} />
           <EngineTuning />
@@ -319,12 +319,12 @@ export default function SettingsPage() {
         <div className="space-y-3 xl:col-span-4">
           <SectionCard kicker="Workspace" title="What is actually running" action={<UserRound className="size-3.5 text-faint" />}>
             <div className="flex items-center gap-2.5 rounded border border-line bg-ink/[0.02] p-2.5">
-              <span className="flex size-9 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] font-mono text-[11px] text-accent">
+              <span className="flex size-9 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] font-mono text-[12px] text-accent">
                 CM
               </span>
               <div className="min-w-0">
-                <p className="truncate text-[11.5px] text-ink">{state.commander.name}</p>
-                <p className="truncate font-mono text-[8px] uppercase tracking-[0.06em] text-faint">{state.commander.email}</p>
+                <p className="truncate text-[12px] text-ink">{state.commander.name}</p>
+                <p className="truncate tabular-nums text-[11px] text-faint">{state.commander.email}</p>
               </div>
             </div>
             <dl className="mt-2.5 space-y-1.5">
@@ -336,7 +336,7 @@ export default function SettingsPage() {
                 ["Model", "voice.twin.v6"],
                 ["Demo version", `v2.4.1 · state ${state.version}`],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between gap-3 font-mono text-[8px] uppercase tracking-[0.05em]">
+                <div key={label} className="flex items-center justify-between gap-3 tabular-nums text-[11px]">
                   <dt className="text-faint">{label}</dt>
                   <dd className="truncate text-right text-muted">{value}</dd>
                 </div>
@@ -346,8 +346,8 @@ export default function SettingsPage() {
 
           <SectionCard kicker="Data ownership" title="Local, portable, disposable" action={<HardDrive className="size-3.5 text-faint" />}>
             <div className="flex items-baseline justify-between">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">browser storage used</p>
-              <p className="font-mono text-[10px] tabular-nums text-ink">{storage.kb} KB</p>
+              <p className="tabular-nums text-[11px] text-faint">browser storage used</p>
+              <p className="text-[12px] tabular-nums text-ink">{storage.kb} KB</p>
             </div>
             <div className="mt-1.5 h-[4px] overflow-hidden rounded-full bg-ink/[0.06]">
               <div
@@ -355,7 +355,7 @@ export default function SettingsPage() {
                 style={{ width: `${Math.max(storage.percent, 1.5)}%` }}
               />
             </div>
-            <p className="mt-1.5 font-mono text-[7px] uppercase tracking-[0.05em] text-faint">
+            <p className="mt-1.5 tabular-nums text-[11px] text-faint">
               {storage.percent.toFixed(1)}% of a nominal 5 MB budget · no server copy exists
             </p>
             <div className="mt-3 grid gap-1.5">
@@ -377,30 +377,30 @@ export default function SettingsPage() {
                 "No external messaging, calendar, payment or gift service is connected.",
                 "No message is sent anywhere. Approvals only change local state.",
                 "The inference model is deterministic and runs in this browser.",
-                "The portraits are code-drawn identity prints, not photographs.",
+                "The avatars are monograms, not photographs.",
                 "No account, subscription or payment method is created.",
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2">
                   <span className="mt-1 size-1 shrink-0 rounded-full bg-green/70" />
-                  <span className="text-[9.5px] leading-relaxed text-muted">{line}</span>
+                  <span className="text-[11px] leading-relaxed text-muted">{line}</span>
                 </li>
               ))}
             </ul>
-            <div className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5 font-mono text-[7px] uppercase leading-relaxed tracking-[0.05em] text-faint">
+            <div className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
               <Sparkles className="size-2.5 text-violet" />
               a demonstration of relationship infrastructure, not a service
             </div>
           </SectionCard>
 
           <div className="rounded-md border border-line bg-ink/[0.015] p-3">
-            <p className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+            <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
               <Fingerprint className="size-3" />
               isolation attestation
             </p>
-            <p className="mt-1.5 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.05em] text-muted">
+            <p className="mt-1.5 tabular-nums text-[11px] leading-relaxed text-muted">
               3 namespaces · 0 cross-reads · 0 external writes · audit ledger sealed
             </p>
-            <p className="mt-1 flex items-center gap-1 font-mono text-[7px] uppercase tracking-[0.05em] text-green">
+            <p className="mt-1 flex items-center gap-1 tabular-nums text-[11px] text-green">
               <Database className="size-2.5" />
               last local write on every change
             </p>
@@ -408,7 +408,7 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Demonstration environment · fictional profiles · local persistence · no external integrations
       </p>
 
@@ -422,7 +422,7 @@ export default function SettingsPage() {
             Profiles, threads, memories, calendar edits, gift approvals and incident timelines return to their seeded
             state. The data in this browser is deleted. Nothing outside this browser is affected.
           </DialogDescription>
-          <div className="rounded-md border border-amber/20 bg-amber/[0.04] p-2.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-amber">
+          <div className="rounded-md border border-amber/20 bg-amber/[0.04] p-2.5 tabular-nums text-[11px] leading-relaxed text-amber">
             This cannot be undone · export first if you want a copy
           </div>
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">

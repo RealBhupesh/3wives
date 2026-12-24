@@ -1,24 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 export default function SiteTemplate({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
   const pathname = usePathname();
 
   useEffect(() => {
+    // Leave in-page links such as /#security to the browser.
+    if (window.location.hash) return;
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className="animate-page-in">{children}</div>;
 }

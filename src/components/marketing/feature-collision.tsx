@@ -40,7 +40,7 @@ export function CollisionDemo() {
   };
 
   return (
-    <DemoShell label="Collision prevention engine" meta="SEV 1 · ACTION REQUIRED" tone="danger" className="relative">
+    <DemoShell label="Collision prevention engine" meta="Severity 1, action required" tone="danger" className="relative">
       <div
         aria-hidden
         className={cn(
@@ -57,17 +57,17 @@ export function CollisionDemo() {
               <AlertTriangle className="size-3.5 text-red" />
             </span>
             <div>
-              <p className="text-[11.5px] font-medium text-red">
+              <p className="text-[12px] font-medium text-red">
                 {phase === "resolved" ? "Collision resolved" : "Collision detected"}
               </p>
-              <p className="mt-0.5 text-[11px] text-muted">
+              <p className="mt-0.5 text-[12px] text-muted">
                 {phase === "resolved"
                   ? "Calendar normalized. Both relationships remain isolated."
                   : "Two dinner commitments overlap by 150 minutes."}
               </p>
             </div>
           </div>
-          <span className="rounded border border-red/25 bg-red/[0.07] px-1.5 py-0.5 text-[11.5px] text-red">
+          <span className="rounded border border-red/25 bg-red/[0.07] px-1.5 py-0.5 text-[12px] text-red">
             {phase === "resolved" ? "Contained" : "Severity 1"}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function CollisionDemo() {
           />
           <div className={cn("flex items-center justify-center gap-2 py-1 sm:flex-col", phase === "resolved" ? "text-green" : "text-red")}>
             <span className="hidden h-px w-6 bg-current opacity-40 sm:block" />
-            <span className="text-[11.5px]">
+            <span className="text-[12px]">
               {phase === "resolved" ? "0m" : "150m"}
             </span>
             <ArrowRight className="size-3 sm:rotate-90" />
@@ -108,16 +108,16 @@ export function CollisionDemo() {
             { label: "Overlap", value: phase === "resolved" ? "0 min" : "150 min", danger: phase !== "resolved" },
             { label: "Social cost", value: phase === "resolved" ? "low" : "high", danger: phase !== "resolved" },
           ].map((stat) => (
-            <div key={stat.label} className="bg-[#ffffff] px-3 py-2">
+            <div key={stat.label} className="bg-surface px-3 py-2">
               <p
                 className={cn(
-                  "font-mono text-[13px] tabular-nums",
+                  "text-[14px] tabular-nums",
                   stat.danger ? "text-red" : "text-green",
                 )}
               >
                 {stat.value}
               </p>
-              <p className="font-mono text-[7.5px] text-faint">{stat.label}</p>
+              <p className="tabular-nums text-[11px] text-faint">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -137,16 +137,16 @@ export function CollisionDemo() {
                     key={line}
                     initial={reduce ? false : { opacity: 0, x: -4 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 font-mono text-[9px] text-muted"
+                    className="flex items-center gap-2 tabular-nums text-[11px] text-muted"
                   >
                     <Check className="size-2.5 text-green" />
                     {line}
-                    <span className="ml-auto text-[7.5px] text-faint">
+                    <span className="ml-auto text-[11px] text-faint">
                       {index === STEPS.length - 1 && step === STEPS.length ? "done" : "ok"}
                     </span>
                   </motion.div>
                 ))}
-                {step === 0 && <p className="font-mono text-[9px] text-amber">Computing social cost surface…</p>}
+                {step === 0 && <p className="tabular-nums text-[11px] text-amber">Computing social cost surface…</p>}
               </div>
             </motion.div>
           )}
@@ -160,9 +160,9 @@ export function CollisionDemo() {
             >
               <div className="flex items-center gap-2">
                 <Check className="size-3.5 text-green" />
-                <p className="text-[11px] text-ink">Zero collisions. Both contexts remain isolated.</p>
+                <p className="text-[12px] text-ink">Zero collisions. Both contexts remain isolated.</p>
               </div>
-              <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
+              <p className="mt-1 text-[12px] leading-relaxed text-faint">
                 Olivia received a reschedule note · Sophia&apos;s reservation untouched · no cross-context reference
               </p>
             </motion.div>
@@ -174,7 +174,7 @@ export function CollisionDemo() {
             onClick={phase === "resolved" ? () => setPhase("idle") : resolve}
             disabled={phase === "resolving"}
             className={cn(
-              "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md text-[11.5px] font-medium transition-colors disabled:opacity-60",
+              "flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md text-[12px] font-medium transition-colors disabled:opacity-60",
               phase === "resolved"
                 ? "border border-line text-muted hover:text-ink"
                 : "bg-ink text-ground hover:bg-ink/85",
@@ -191,7 +191,7 @@ export function CollisionDemo() {
               "Run autonomous resolution"
             )}
           </button>
-          <span className="hidden text-[11.5px] text-faint sm:block">
+          <span className="hidden text-[12px] text-faint sm:block">
             no messages sent
           </span>
         </div>
@@ -222,24 +222,24 @@ function EventCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-md border bg-[#ffffff] p-3 transition-colors duration-500",
+        "relative overflow-hidden rounded-md border bg-surface p-3 transition-colors duration-500",
         resolved ? "border-green/25" : "border-red/20",
       )}
     >
       <span className="absolute inset-y-0 left-0 w-[2px]" style={{ background: resolved ? "#12a26b" : color }} />
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[7.5px] text-faint">{code}</span>
-        <span className={cn("font-mono text-[7.5px]", resolved ? "text-green" : "text-red")}>
+        <span className="tabular-nums text-[11px] text-faint">{code}</span>
+        <span className={cn("tabular-nums text-[11px]", resolved ? "text-green" : "text-red")}>
           {resolved ? "rescheduled" : "locked"}
         </span>
       </div>
-      <p className="mt-1.5 text-[12px] font-medium">{title}</p>
-      <p className={cn("mt-0.5 font-mono text-[9.5px] tabular-nums", moved ? "text-green" : "text-muted")}>{time}</p>
-      <p className="mt-1.5 flex items-center gap-1 text-[9px] text-faint">
+      <p className="mt-1.5 text-[13px] font-medium">{title}</p>
+      <p className={cn("mt-0.5 text-[11px] tabular-nums", moved ? "text-green" : "text-muted")}>{time}</p>
+      <p className="mt-1.5 flex items-center gap-1 text-[11px] text-faint">
         <MapPin className="size-2.5" />
         {where}
       </p>
-      <p className="mt-2 font-mono text-[7.5px] text-faint">{name}</p>
+      <p className="mt-2 tabular-nums text-[11px] text-faint">{name}</p>
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Check, Minus, ShieldCheck } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PricingCards, PricingFinePrint } from "@/components/marketing/pricing-cards";
 import { FinalCta } from "@/components/marketing/final-cta";
@@ -73,70 +72,47 @@ const INCLUDED = [
 export default function PricingPage() {
   return (
     <div className="pt-16">
-      <section className="relative overflow-hidden border-b border-line pb-14 pt-16 md:pb-20 md:pt-20">
-        <div aria-hidden className="absolute inset-0 grid-bg opacity-50" />
-        <div aria-hidden className="aurora pointer-events-none absolute inset-x-0 top-0 h-[700px]" />
-        <div className="container-page relative">
-          <div className="max-w-[760px]">
-            <div className="flex items-center gap-2">
-              <span className="status-dot text-green" />
-              <span className="text-[11.5px] text-green">Pricing · demonstration</span>
-            </div>
-            <h1 className="heading mt-5 text-[clamp(42px,6vw,72px)]">
-              Relationship infrastructure.
-              <br />
-              <span className="text-muted">Priced per identity.</span>
-            </h1>
-            <p className="mt-6 max-w-[560px] text-[15px] leading-[1.7] text-muted">
-              Every version of your life gets its own namespace, memory store, and voice model. Choose the number of
-              identities. Isolation is included on all of them.
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-            {INCLUDED.map((item) => (
-              <span key={item} className="flex items-center gap-1.5 text-[11.5px] text-faint">
-                <ShieldCheck className="size-3 text-green" />
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
+      <section className="container-page pb-10 pt-20 md:pt-28">
+        <h1 className="display max-w-[820px] text-[clamp(40px,5.6vw,68px)]">Relationship infrastructure, priced per identity.</h1>
+        <p className="mt-5 max-w-[580px] text-[17px] leading-[1.6] text-muted">
+          Every version of your life gets its own namespace, memory store, and voice model. Choose the number of
+          identities. These come with every plan:
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+          {INCLUDED.map((item) => (
+            <li key={item} className="flex items-center gap-2 text-[15px]">
+              <Check className="size-4 text-green" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="container-page py-12 md:py-16" id="plans">
+      <section className="container-page pb-16 md:pb-24" id="plans">
         <PricingCards />
         <PricingFinePrint />
-        <p className="mt-2 text-[11.5px] text-faint">
+        <p className="mt-2 text-[14px] text-faint">
           *Unlimited vectors subject to fair use. An average three-relationship deployment holds 2,400–4,000 vectors.
         </p>
       </section>
 
-      <section className="border-y border-line bg-[#ffffff] py-16 md:py-20">
+      <section className="border-t border-line py-16 md:py-24">
         <div className="container-page">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="mono-label">Comparison</p>
-              <h2 className="heading mt-3 text-[clamp(28px,3.6vw,40px)]">Every difference, documented.</h2>
-            </div>
-            <p className="max-w-[320px] text-[12px] leading-relaxed text-muted">
-              Enterprise adds custom identity routing, private deployment, and a dedicated operations team.
-            </p>
-          </div>
+          <h2 className="heading text-[clamp(28px,3.6vw,44px)]">Compare every plan</h2>
 
           <div className="mt-8 overflow-x-auto rounded-lg border border-line">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <caption className="sr-only">Plan comparison</caption>
               <thead>
-                <tr className="border-b border-line bg-ink/[0.02]">
-                  <th scope="col" className="px-4 py-3 text-[11.5px] text-faint">
+                <tr className="border-b border-line">
+                  <th scope="col" className="px-5 py-4 text-[14px] font-medium text-muted">
                     Capability
                   </th>
                   {["Solo", "Duo", "Trio", "Enterprise"].map((plan, index) => (
                     <th
                       key={plan}
                       scope="col"
-                      className={`px-4 py-3 text-[11px] font-medium ${index === 2 ? "text-accent" : "text-ink"}`}
+                      className={`px-5 py-4 text-[15px] font-semibold ${index === 2 ? "bg-surface-2" : ""}`}
                     >
                       {plan}
                     </th>
@@ -146,20 +122,20 @@ export default function PricingPage() {
               <tbody>
                 {COMPARISON.map((row) => (
                   <tr key={row.label} className="border-b border-line last:border-0 hover:bg-ink/[0.015]">
-                    <th scope="row" className="px-4 py-3 text-[11.5px] font-normal text-muted">
+                    <th scope="row" className="px-5 py-4 text-[15px] font-normal">
                       {row.label}
                     </th>
                     {row.values.map((value, index) => (
-                      <td key={`${row.label}-${index}`} className="px-4 py-3">
+                      <td key={`${row.label}-${index}`} className={`px-5 py-4 ${index === 2 ? "bg-surface-2" : ""}`}>
                         {value === "—" ? (
-                          <Minus className="size-3 text-faint/60" aria-label="Not included" />
+                          <Minus className="size-4 text-faint/60" aria-label="Not included" />
                         ) : value === "Included" || value === "Detect" ? (
-                          <span className="flex items-center gap-1.5 text-[11px] text-muted">
-                            <Check className="size-3 text-green" />
+                          <span className="flex items-center gap-1.5 text-[15px] text-muted">
+                            <Check className="size-4 text-green" />
                             {value}
                           </span>
                         ) : (
-                          <span className={`text-[11px] ${index === 2 ? "text-ink" : "text-muted"}`}>{value}</span>
+                          <span className={`text-[15px] ${index === 2 ? "text-ink" : "text-muted"}`}>{value}</span>
                         )}
                       </td>
                     ))}
@@ -171,25 +147,17 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="container-page py-16 md:py-20">
+      <section className="container-page pb-16 md:pb-24">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.4fr]">
           <div>
-            <p className="mono-label">Questions</p>
-            <h2 className="heading mt-3 text-[clamp(28px,3.6vw,40px)]">
-              Reasonable concerns,
-              <br />
-              <span className="text-muted">answered plainly.</span>
-            </h2>
-            <p className="mt-4 max-w-[360px] text-[13px] leading-relaxed text-muted">
-              If your question is not here, the incident center has a form for that too.
+            <h2 className="heading text-[clamp(28px,3.6vw,44px)]">Questions, answered plainly</h2>
+            <p className="mt-4 max-w-[340px] text-[16px] leading-relaxed text-muted">
+              If yours is not here, write to{" "}
+              <a href="mailto:sales@3wives.ai" className="text-accent hover:text-accent-dim">
+                sales@3wives.ai
+              </a>
+              .
             </p>
-            <Link
-              href="/dashboard/incidents"
-              className="mt-5 inline-flex items-center gap-1.5 border-b border-line pb-1 text-[11.5px] text-muted transition-colors hover:border-line-strong hover:text-ink"
-            >
-              Open incident center
-              <ArrowRight className="size-3" />
-            </Link>
           </div>
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, index) => (

@@ -41,7 +41,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 tabular-nums text-[11px] font-medium",
         meta.border,
         meta.bg,
         meta.text,
@@ -56,7 +56,7 @@ export function StatusPill({
 
 export function OperationalDot({ label = "All systems operational" }: { label?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-green">
+    <span className="inline-flex items-center gap-2 tabular-nums text-[12px] text-green">
       <span className="status-dot" />
       {label}
     </span>
@@ -65,7 +65,7 @@ export function OperationalDot({ label = "All systems operational" }: { label?: 
 
 export function LiveClock({ className }: { className?: string }) {
   return (
-    <span className={cn("font-mono text-[10px] tabular-nums tracking-[0.08em] text-faint", className)}>
+    <span className={cn("text-[12px] tabular-nums text-faint", className)}>
       LIVE
     </span>
   );

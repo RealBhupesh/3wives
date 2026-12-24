@@ -87,7 +87,7 @@ export function EmotionalDemo() {
   const advice = ADVICE[wifeId][mood];
 
   return (
-    <DemoShell label="Emotional intelligence" meta="STATE MODEL v2">
+    <DemoShell label="Emotional intelligence" meta="State model v2">
       <div className="p-3.5">
         <div className="flex gap-1">
           {WIVES.map((item) => (
@@ -96,7 +96,7 @@ export function EmotionalDemo() {
               onClick={() => setWifeId(item.id)}
               aria-pressed={wifeId === item.id}
               className={cn(
-                "flex flex-1 items-center justify-center gap-1.5 rounded border py-1.5 text-[10px] transition-colors",
+                "flex flex-1 items-center justify-center gap-1.5 rounded border py-1.5 text-[12px] transition-colors",
                 wifeId === item.id
                   ? "border-line-strong bg-ink/[0.05] text-ink"
                   : "border-transparent text-faint hover:text-ink",
@@ -109,7 +109,7 @@ export function EmotionalDemo() {
         </div>
 
         <div className="mt-3 flex items-center justify-between">
-          <span className="font-mono text-[7.5px] text-faint">Simulated state</span>
+          <span className="tabular-nums text-[11px] text-faint">Simulated state</span>
           <div className="flex gap-1">
             {(["guarded", "neutral", "open"] as Mood[]).map((item) => (
               <button
@@ -117,7 +117,7 @@ export function EmotionalDemo() {
                 onClick={() => setMood(item)}
                 aria-pressed={mood === item}
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.08em] transition-colors",
+                  "rounded-full px-1.5 py-0.5 tabular-nums text-[11px] transition-colors",
                   mood === item ? "bg-ink/[0.08] text-ink" : "text-faint hover:text-muted",
                 )}
               >
@@ -134,7 +134,7 @@ export function EmotionalDemo() {
             { label: "Openness", value: vector.openness },
           ].map((bar) => (
             <div key={bar.label}>
-              <div className="flex items-center justify-between text-[11.5px]">
+              <div className="flex items-center justify-between text-[12px]">
                 <span className="text-faint">{bar.label}</span>
                 <span className="tabular-nums text-muted">{bar.value}</span>
               </div>
@@ -153,16 +153,16 @@ export function EmotionalDemo() {
         <div className="mt-3 rounded-md border border-line bg-ground/60 p-2.5">
           <div className="flex items-center gap-1.5">
             <Brain className="size-3 text-violet" />
-            <p className="font-mono text-[7.5px] text-faint">Recommended approach</p>
+            <p className="tabular-nums text-[11px] text-faint">Recommended approach</p>
           </div>
-          <p className="mt-1.5 text-[10.5px] leading-[1.6] text-ink/85">{advice.do}</p>
-          <p className="mt-1.5 flex items-start gap-1.5 text-[9.5px] leading-snug text-red/80">
+          <p className="mt-1.5 text-[12px] leading-[1.6] text-ink/85">{advice.do}</p>
+          <p className="mt-1.5 flex items-start gap-1.5 text-[11px] leading-snug text-red/80">
             <TriangleAlert className="mt-[1px] size-2.5 shrink-0" />
             {advice.avoid}
           </p>
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2 font-mono text-[7.5px] text-faint">
+        <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2 tabular-nums text-[11px] text-faint">
           <span>namespace ns.{wife.id}.v2</span>
           <span className="text-green">no bleed</span>
         </div>

@@ -82,7 +82,7 @@ function BadgeCount({ value, tone = "muted" }: { value: number; tone?: "muted" |
   return (
     <span
       className={cn(
-        "ml-auto min-w-[17px] rounded-[4px] px-1 py-px text-center font-mono text-[9px] tabular-nums leading-[13px]",
+        "ml-auto min-w-[17px] rounded-[4px] px-1 py-px text-center text-[11px] tabular-nums leading-[13px]",
         tone === "danger" ? "bg-red/15 text-red" : "bg-ink/[0.07] text-muted",
       )}
     >
@@ -99,7 +99,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Dashboard" className="flex flex-col gap-0.5">
-      <p className="px-2.5 pb-2 pt-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-faint">Operations</p>
+      <p className="px-2.5 pb-2 pt-1 tabular-nums text-[11px] text-faint">Operations</p>
       {NAV.slice(0, 7).map((item) => {
         const active = item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
         const count = item.badge ? badges[item.badge] : 0;
@@ -110,7 +110,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[12px] transition-colors",
+              "group relative flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] transition-colors",
               active ? "bg-ink/[0.055] text-ink" : "text-muted hover:bg-ink/[0.025] hover:text-ink",
             )}
           >
@@ -123,13 +123,13 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       })}
 
       <div className="my-2 h-px bg-line" />
-      <p className="px-2.5 pb-2 font-mono text-[8.5px] uppercase tracking-[0.16em] text-faint">Workspace</p>
+      <p className="px-2.5 pb-2 tabular-nums text-[11px] text-faint">Workspace</p>
       <Link
         href="/dashboard/settings"
         onClick={onNavigate}
         aria-current={pathname === "/dashboard/settings" ? "page" : undefined}
         className={cn(
-          "group relative flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[12px] transition-colors",
+          "group relative flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] transition-colors",
           pathname === "/dashboard/settings" ? "bg-ink/[0.055] text-ink" : "text-muted hover:bg-ink/[0.025] hover:text-ink",
         )}
       >
@@ -139,7 +139,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         href="/"
         onClick={onNavigate}
-        className="group flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[12px] text-muted transition-colors hover:bg-ink/[0.025] hover:text-ink"
+        className="group flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] text-muted transition-colors hover:bg-ink/[0.025] hover:text-ink"
       >
         <ArrowUpRight className="size-[14px] shrink-0 text-faint group-hover:text-muted" />
         Marketing site
@@ -148,9 +148,9 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       <div className="mt-4 rounded-md border border-green/15 bg-green/[0.03] p-2.5">
         <div className="flex items-center gap-1.5">
           <span className="status-dot text-green" />
-          <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-green">All contexts isolated</span>
+          <span className="tabular-nums text-[11px] text-green">All contexts isolated</span>
         </div>
-        <div className="mt-2 space-y-1 font-mono text-[8px] uppercase tracking-[0.07em] text-faint">
+        <div className="mt-2 space-y-1 tabular-nums text-[11px] text-faint">
           <p className="flex justify-between">
             <span>Namespaces</span>
             <span className="text-muted">3 / 3</span>
@@ -205,25 +205,25 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-ground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col border-r border-line bg-[#ffffff] px-3 py-4 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col border-r border-line bg-surface px-3 py-4 lg:flex">
         <Link href="/dashboard" className="flex items-center gap-2.5 px-2" aria-label="3Wives AI command center">
           <LogoMark />
           <span className="flex flex-col">
             <span className="flex items-baseline gap-1.5">
               <span className="text-[14px] font-semibold tracking-[-0.03em] text-ink">3Wives</span>
-              <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-accent">AI</span>
+              <span className="tabular-nums text-[11px] text-accent">AI</span>
             </span>
-            <span className="font-mono text-[7.5px] uppercase tracking-[0.14em] text-faint">Command center</span>
+            <span className="tabular-nums text-[11px] text-faint">Command center</span>
           </span>
         </Link>
 
         <div className="mt-4 flex items-center gap-2 rounded-md border border-line bg-ink/[0.02] px-2.5 py-2">
-          <span className="flex size-6 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] font-mono text-[9px] text-accent">
+          <span className="flex size-6 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] tabular-nums text-[11px] text-accent">
             CM
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[11px] text-ink">Commander&apos;s workspace</p>
-            <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">Triple namespace</p>
+            <p className="truncate text-[12px] text-ink">Commander&apos;s workspace</p>
+            <p className="tabular-nums text-[11px] text-faint">Triple namespace</p>
           </div>
           <ChevronDown className="size-3 text-faint" />
         </div>
@@ -233,14 +233,14 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="mt-3 border-t border-line pt-3">
-          <Link href="/pricing" className="flex items-center justify-between rounded-md px-2.5 py-2 text-[11.5px] text-muted transition-colors hover:bg-ink/[0.03] hover:text-ink">
+          <Link href="/pricing" className="flex items-center justify-between rounded-md px-2.5 py-2 text-[12px] text-muted transition-colors hover:bg-ink/[0.03] hover:text-ink">
             <span className="flex items-center gap-2">
               <Sparkles className="size-3.5 text-accent" />
               Upgrade infrastructure
             </span>
             <ArrowUpRight className="size-3" />
           </Link>
-          <p className="px-2.5 pt-2 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+          <p className="px-2.5 pt-2 tabular-nums text-[11px] leading-relaxed text-faint">
             v2.4.1 · demo environment
             <br />
             No external integrations
@@ -256,7 +256,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[286px] bg-[#ffffff] px-3 py-4">
+            <SheetContent side="left" className="w-[286px] bg-surface px-3 py-4">
               <SheetTitle>Dashboard navigation</SheetTitle>
               <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-2">
                 <LogoMark />
@@ -268,8 +268,8 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
             </SheetContent>
           </Sheet>
 
-          <div className="hidden items-center gap-2 text-[12px] md:flex">
-            <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">Workspace</span>
+          <div className="hidden items-center gap-2 text-[13px] md:flex">
+            <span className="tabular-nums text-[11px] text-faint">Workspace</span>
             <span className="text-faint">/</span>
             <span className="text-ink">{current?.label ?? "Command Center"}</span>
           </div>
@@ -277,17 +277,17 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="ml-auto flex h-8 min-w-0 items-center gap-2 rounded-md border border-line bg-ink/[0.02] px-2.5 text-[11.5px] text-faint transition-colors hover:border-line-strong hover:text-muted md:w-[260px]"
+            className="ml-auto flex h-8 min-w-0 items-center gap-2 rounded-md border border-line bg-ink/[0.02] px-2.5 text-[12px] text-faint transition-colors hover:border-line-strong hover:text-muted md:w-[260px]"
           >
             <Search className="size-3.5 shrink-0" />
             <span className="truncate">Search or jump to…</span>
-            <span className="ml-auto hidden items-center gap-0.5 rounded border border-line px-1 py-px font-mono text-[8px] text-faint sm:flex">
+            <span className="ml-auto hidden items-center gap-0.5 rounded border border-line px-1 py-px tabular-nums text-[11px] text-faint sm:flex">
               <Command className="size-2.5" />K
             </span>
           </button>
 
           <div className="flex items-center gap-1">
-            <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-green/20 bg-green/[0.04] px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em] text-green sm:flex">
+            <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-green/20 bg-green/[0.04] px-2 py-0.5 tabular-nums text-[11px] text-green sm:flex">
               <span className="size-1 rounded-full bg-green" />
               Operational
             </span>
@@ -307,8 +307,8 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-[300px]">
                 <div className="flex items-center justify-between px-2.5 py-1.5">
-                  <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">Notifications</p>
-                  <span className="font-mono text-[8px] text-red">{badges.incidents} open</span>
+                  <p className="tabular-nums text-[11px] text-faint">Notifications</p>
+                  <span className="tabular-nums text-[11px] text-red">{badges.incidents} open</span>
                 </div>
                 <DropdownMenuSeparator />
                 {state.activity.slice(0, 6).map((event) => (
@@ -321,8 +321,8 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
                         )}
                       />
                       <span className="min-w-0">
-                        <span className="block truncate text-[11.5px] text-ink">{event.title}</span>
-                        <span className="mt-0.5 block truncate font-mono text-[8px] uppercase tracking-[0.06em] text-faint">
+                        <span className="block truncate text-[12px] text-ink">{event.title}</span>
+                        <span className="mt-0.5 block truncate tabular-nums text-[11px] text-faint">
                           {event.detail}
                         </span>
                       </span>
@@ -331,7 +331,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
                 ))}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
-                  <Link href="/dashboard/incidents" className="justify-center font-mono text-[8.5px] uppercase tracking-[0.12em] text-accent">
+                  <Link href="/dashboard/incidents" className="justify-center tabular-nums text-[11px] text-accent">
                     Open incident center
                   </Link>
                 </DropdownMenuItem>
@@ -345,7 +345,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
                   className="flex items-center gap-2 rounded-md py-1 pl-1 pr-1.5 transition-colors hover:bg-ink/[0.05]"
                   aria-label="Commander menu"
                 >
-                  <span className="flex size-7 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] font-mono text-[9px] text-accent">
+                  <span className="flex size-7 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] tabular-nums text-[11px] text-accent">
                     CM
                   </span>
                   <ChevronDown className="hidden size-3 text-faint sm:block" />
@@ -354,7 +354,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
               <DropdownMenuContent align="end" className="w-[230px]">
                 <DropdownMenuLabel>Commander</DropdownMenuLabel>
                 <div className="px-2.5 pb-2">
-                  <p className="truncate text-[11.5px] text-ink">{state.commander.email}</p>
+                  <p className="truncate text-[12px] text-ink">{state.commander.email}</p>
                   <Badge variant="accent" className="mt-1.5">
                     {PLAN_NAME[state.commander.plan]}
                   </Badge>
@@ -498,13 +498,13 @@ function CommandPalette({
             }}
             placeholder="Search modules and actions…"
             aria-label="Search modules and actions"
-            className="h-7 flex-1 bg-transparent text-[13px] text-ink placeholder:text-faint focus:outline-none"
+            className="h-7 flex-1 bg-transparent text-[14px] text-ink placeholder:text-faint focus:outline-none"
           />
-          <span className="rounded border border-line px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">esc</span>
+          <span className="rounded border border-line px-1.5 py-0.5 tabular-nums text-[11px] text-faint">esc</span>
         </div>
         <div className="max-h-[360px] overflow-y-auto p-1.5 slim-scroll">
           {filtered.length === 0 ? (
-            <p className="px-3 py-8 text-center text-[12px] text-faint">No matching module or action.</p>
+            <p className="px-3 py-8 text-center text-[13px] text-faint">No matching module or action.</p>
           ) : (
             filtered.map((command, index) => (
               <button
@@ -518,14 +518,14 @@ function CommandPalette({
                 )}
               >
                 <command.icon className="size-3.5 shrink-0 text-faint" />
-                <span className="flex-1 truncate text-[12px]">{command.label}</span>
-                <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">{command.hint}</span>
-                {index === active && <span className="font-mono text-[8px] text-accent">↵</span>}
+                <span className="flex-1 truncate text-[13px]">{command.label}</span>
+                <span className="tabular-nums text-[11px] text-faint">{command.hint}</span>
+                {index === active && <span className="tabular-nums text-[11px] text-accent">↵</span>}
               </button>
             ))
           )}
         </div>
-        <div className="flex items-center justify-between border-t border-line px-3.5 py-2 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+        <div className="flex items-center justify-between border-t border-line px-3.5 py-2 tabular-nums text-[11px] text-faint">
           <span>↑↓ navigate · ↵ select</span>
           <span className="flex items-center gap-1">
             <ShieldCheck className="size-2.5 text-green" />
@@ -550,11 +550,11 @@ function ResetDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogTitle>Reset demonstration data</DialogTitle>
-        <p className="text-[13px] leading-relaxed text-muted">
+        <p className="text-[14px] leading-relaxed text-muted">
           This restores the seeded profiles, conversations, memories, calendar, gifts and incidents. Any edits made in
           this browser will be discarded.
         </p>
-        <div className="rounded-md border border-amber/20 bg-amber/[0.04] p-2.5 font-mono text-[9px] uppercase leading-relaxed tracking-[0.06em] text-amber">
+        <div className="rounded-md border border-amber/20 bg-amber/[0.04] p-2.5 tabular-nums text-[11px] leading-relaxed text-amber">
           Local storage only · no external systems affected
         </div>
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -594,7 +594,7 @@ export function PageHeader({
       <div className="min-w-0">
         {kicker && <p className="mono-label">{kicker}</p>}
         <h1 className="mt-2 text-[clamp(24px,3vw,32px)] font-medium leading-tight tracking-[-0.03em] text-ink">{title}</h1>
-        {description && <p className="mt-2 max-w-[620px] text-[12.5px] leading-relaxed text-muted">{description}</p>}
+        {description && <p className="mt-2 max-w-[620px] text-[13px] leading-relaxed text-muted">{description}</p>}
       </div>
       {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -605,7 +605,7 @@ export function StatusChip({ label, tone = "ok" }: { label: string; tone?: "ok" 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em]",
+        "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 tabular-nums text-[11px]",
         tone === "ok" && "border-green/20 bg-green/[0.05] text-green",
         tone === "warn" && "border-amber/25 bg-amber/[0.06] text-amber",
         tone === "danger" && "border-red/30 bg-red/[0.07] text-red",

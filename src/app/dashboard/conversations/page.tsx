@@ -51,7 +51,7 @@ function MessageBubble({ message, wifeName }: { message: Message; wifeName: stri
   if (message.role === "system") {
     return (
       <div className="flex justify-center py-1">
-        <span className="rounded-full border border-line bg-ink/[0.02] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+        <span className="rounded-full border border-line bg-ink/[0.02] px-2.5 py-1 tabular-nums text-[11px] text-faint">
           {message.text}
         </span>
       </div>
@@ -63,7 +63,7 @@ function MessageBubble({ message, wifeName }: { message: Message; wifeName: stri
     <div className={cn("flex items-end gap-2", mine && "flex-row-reverse")}>
       {!mine && (
         <span
-          className="mb-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] font-mono text-[7px] text-ink"
+          className="mb-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-ink/[0.06] tabular-nums text-[11px] text-ink"
           aria-hidden
         >
           {wifeName.slice(0, 1)}
@@ -72,15 +72,15 @@ function MessageBubble({ message, wifeName }: { message: Message; wifeName: stri
       <div className={cn("max-w-[86%] sm:max-w-[76%]", mine && "text-right")}>
         <div
           className={cn(
-            "rounded-lg border px-3 py-2 text-left text-[12px] leading-relaxed",
+            "rounded-lg border px-3 py-2 text-left text-[13px] leading-relaxed",
             mine
               ? "rounded-br-sm border-accent/20 bg-accent/[0.08] text-ink"
-              : "rounded-bl-sm border-line bg-[#ffffff] text-ink/90",
+              : "rounded-bl-sm border-line bg-surface text-ink/90",
           )}
         >
           {message.text}
         </div>
-        <div className={cn("mt-1 flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint", mine && "justify-end")}>
+        <div className={cn("mt-1 flex items-center gap-1.5 tabular-nums text-[11px] text-faint", mine && "justify-end")}>
           <span>{format(new Date(message.at), "HH:mm")}</span>
           {message.source === "ai" && (
             <span className="flex items-center gap-1 text-violet">
@@ -99,7 +99,7 @@ function ThreadRail({ selected, onSelect }: { selected: WifeId; onSelect: (id: W
   const { state } = useDemo();
 
   return (
-    <SectionCard kicker="Active contexts" title="Threads" action={<span className="font-mono text-[8px] tabular-nums text-faint">3</span>} bodyClassName="p-1.5">
+    <SectionCard kicker="Active contexts" title="Threads" action={<span className="text-[11px] tabular-nums text-faint">3</span>} bodyClassName="p-1.5">
       <div className="space-y-1">
         {state.wives.map((wife) => {
           const thread = state.messages.filter((message) => message.wifeId === wife.id);
@@ -119,16 +119,16 @@ function ThreadRail({ selected, onSelect }: { selected: WifeId; onSelect: (id: W
               <IdentityAvatar wife={wife} size={32} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-[11.5px] text-ink">{wife.name}</span>
+                  <span className="truncate text-[12px] text-ink">{wife.name}</span>
                   <span className="size-1 shrink-0 rounded-full" style={{ background: STATUS_META[wife.status].color }} />
-                  <span className="ml-auto shrink-0 font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+                  <span className="ml-auto shrink-0 tabular-nums text-[11px] text-faint">
                     {last ? formatDistanceToNowStrict(new Date(last.at), { addSuffix: false }) : "quiet"}
                   </span>
                 </div>
-                <p className="mt-0.5 line-clamp-2 text-[9.5px] leading-relaxed text-faint">
+                <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-faint">
                   {last ? (
                     <>
-                      <span className="font-mono text-[8px] uppercase tracking-[0.05em] text-muted">
+                      <span className="tabular-nums text-[11px] text-muted">
                         {last.role === "wife" ? wife.name : last.role === "user" ? "You" : "System"}:
                       </span>{" "}
                       {last.text}
@@ -142,7 +142,7 @@ function ThreadRail({ selected, onSelect }: { selected: WifeId; onSelect: (id: W
           );
         })}
       </div>
-      <div className="mt-1.5 border-t border-line px-2 pb-1 pt-2 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+      <div className="mt-1.5 border-t border-line px-2 pb-1 pt-2 tabular-nums text-[11px] leading-relaxed text-faint">
         Each thread reads only its own namespace. The model never sees the other two.
       </div>
     </SectionCard>
@@ -185,7 +185,7 @@ function SimulatorPanel({
       action={
         <span
           className={cn(
-            "flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em]",
+            "flex items-center gap-1.5 tabular-nums text-[11px]",
             phase === "running" ? "text-amber" : phase === "ready" ? "text-green" : "text-faint",
           )}
         >
@@ -203,25 +203,25 @@ function SimulatorPanel({
       {phase === "idle" && (
         <>
           <div className="rounded border border-line bg-ink/[0.018] p-3">
-            <p className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-violet">
+            <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-violet">
               <Wand2 className="size-3" />
               voice.twin.v6
             </p>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">
               Write what you plan to say. The engine predicts how {wife.name} would respond, using only her memory
               namespace and her existing thread.
             </p>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-faint">{EMOJI_HABITS[wife.id]}</p>
+            <p className="mt-2 text-[12px] leading-relaxed text-faint">{EMOJI_HABITS[wife.id]}</p>
           </div>
           <div>
-            <p className="mb-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">Try a scenario</p>
+            <p className="mb-1.5 tabular-nums text-[11px] text-faint">Try a scenario</p>
             <div className="space-y-1.5">
               {STARTER_PROMPTS[wife.id].map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => onUsePrompt(prompt)}
-                  className="flex w-full items-center justify-between gap-2 rounded border border-line bg-ink/[0.015] px-2.5 py-1.5 text-left text-[10.5px] text-muted transition-colors hover:border-line-strong hover:text-ink"
+                  className="flex w-full items-center justify-between gap-2 rounded border border-line bg-ink/[0.015] px-2.5 py-1.5 text-left text-[12px] text-muted transition-colors hover:border-line-strong hover:text-ink"
                 >
                   <span className="truncate">“{prompt}”</span>
                   <ArrowUpRight className="size-3 shrink-0 text-faint" />
@@ -229,7 +229,7 @@ function SimulatorPanel({
               ))}
             </div>
           </div>
-          <div className="mt-auto flex items-center gap-1.5 border-t border-line pt-2.5 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+          <div className="mt-auto flex items-center gap-1.5 border-t border-line pt-2.5 tabular-nums text-[11px] text-faint">
             <ShieldAlert className="size-2.5 text-green" />
             memory read · {memoryCount} vectors · isolated
           </div>
@@ -238,7 +238,7 @@ function SimulatorPanel({
 
       {phase === "running" && (
         <div className="space-y-3 py-2">
-          <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-amber">
+          <div className="flex items-center gap-2 tabular-nums text-[11px] text-amber">
             <Loader2 className="size-3.5 animate-spin" />
             Running local inference
           </div>
@@ -264,8 +264,8 @@ function SimulatorPanel({
                   )}
                 </span>
                 <div>
-                  <p className={cn("text-[10.5px]", index <= stage ? "text-ink" : "text-faint")}>{item.label}</p>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.05em] text-faint">{item.detail}</p>
+                  <p className={cn("text-[12px]", index <= stage ? "text-ink" : "text-faint")}>{item.label}</p>
+                  <p className="tabular-nums text-[11px] text-faint">{item.detail}</p>
                 </div>
               </li>
             ))}
@@ -277,21 +277,21 @@ function SimulatorPanel({
         <>
           <div className="rounded-md border border-accent/20 bg-accent/[0.04] p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-accent">
+              <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-accent">
                 <Sparkles className="size-3" />
                 simulated reply · {result.intent}
               </p>
-              <span className="flex shrink-0 items-center gap-1 font-mono text-[8px] tabular-nums text-faint">
+              <span className="flex shrink-0 items-center gap-1 text-[11px] tabular-nums text-faint">
                 <Timer className="size-2.5" />
                 {result.latencyMs}ms
               </span>
             </div>
-            <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink">“{selectedText || result.text}”</p>
+            <p className="mt-2.5 text-[14px] leading-relaxed text-ink">“{selectedText || result.text}”</p>
           </div>
 
           <div className="flex items-center gap-3 rounded border border-line bg-ink/[0.015] p-2.5">
             <Ring value={result.confidence} size={58} stroke={5} color="#0f9d8a" label={`Confidence ${result.confidence} percent`}>
-              <span className="font-mono text-[13px] tabular-nums text-ink">{result.confidence}%</span>
+              <span className="text-[14px] tabular-nums text-ink">{result.confidence}%</span>
             </Ring>
             <dl className="grid flex-1 grid-cols-2 gap-x-3 gap-y-1.5">
               {[
@@ -301,10 +301,10 @@ function SimulatorPanel({
                 { label: "Intent", value: result.intent },
               ].map((item) => (
                 <div key={item.label} className="flex items-baseline justify-between gap-2">
-                  <dt className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">{item.label}</dt>
+                  <dt className="tabular-nums text-[11px] text-faint">{item.label}</dt>
                   <dd
                     className={cn(
-                      "truncate font-mono text-[9px] capitalize",
+                      "truncate tabular-nums text-[11px] capitalize",
                       item.label === "Risk" && result.risk >= 50 ? "text-red" : "text-muted",
                     )}
                   >
@@ -316,19 +316,19 @@ function SimulatorPanel({
           </div>
 
           <div>
-            <p className="mb-1.5 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+            <p className="mb-1.5 flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
               <Database className="size-2.5" />
               Memory references
             </p>
             {result.memories.length === 0 ? (
-              <p className="text-[10px] text-faint">No memory crossed the relevance threshold.</p>
+              <p className="text-[12px] text-faint">No memory crossed the relevance threshold.</p>
             ) : (
               <ul className="space-y-1">
                 {result.memories.map((memory) => (
-                  <li key={memory.id} className="flex items-center gap-1.5 text-[10px] text-muted">
+                  <li key={memory.id} className="flex items-center gap-1.5 text-[12px] text-muted">
                     <span className="size-1 shrink-0 rounded-full bg-violet" />
                     <span className="truncate">{memory.title}</span>
-                    <span className="ml-auto shrink-0 font-mono text-[7.5px] text-faint">imp {memory.importance}</span>
+                    <span className="ml-auto shrink-0 tabular-nums text-[11px] text-faint">imp {memory.importance}</span>
                   </li>
                 ))}
               </ul>
@@ -337,11 +337,11 @@ function SimulatorPanel({
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <p className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">Alternatives</p>
+              <p className="tabular-nums text-[11px] text-faint">Alternatives</p>
               <button
                 type="button"
                 onClick={onGenerate}
-                className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+                className="flex items-center gap-1 tabular-nums text-[11px] text-muted transition-colors hover:text-ink"
               >
                 <RefreshCcw className="size-2.5" />
                 Regenerate
@@ -361,10 +361,10 @@ function SimulatorPanel({
                       active ? "border-accent/30 bg-accent/[0.05]" : "border-line bg-ink/[0.015] hover:border-line-strong",
                     )}
                   >
-                    <span className={cn("font-mono text-[7.5px] uppercase tracking-[0.08em]", active ? "text-accent" : "text-faint")}>
+                    <span className={cn("tabular-nums text-[11px]", active ? "text-accent" : "text-faint")}>
                       {alternative.label}
                     </span>
-                    <span className="mt-0.5 block text-[10.5px] leading-relaxed text-muted">{alternative.text}</span>
+                    <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{alternative.text}</span>
                   </button>
                 );
               })}
@@ -386,7 +386,7 @@ function SimulatorPanel({
                 Discard
               </Button>
             </div>
-            <p className="pt-0.5 text-center font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+            <p className="pt-0.5 text-center tabular-nums text-[11px] text-faint">
               Approving writes to this demo thread only. No message is sent.
             </p>
           </div>
@@ -555,14 +555,14 @@ function ConversationsView() {
               <IdentityAvatar wife={wife} size={32} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <p className="truncate text-[12px] text-ink">{wife.name}</p>
-                  <StatusPill status={wife.status} className="px-1.5 py-px text-[7.5px]" showDot={false} />
+                  <p className="truncate text-[13px] text-ink">{wife.name}</p>
+                  <StatusPill status={wife.status} className="px-1.5 py-px text-[11px]" showDot={false} />
                 </div>
-                <p className="truncate font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+                <p className="truncate tabular-nums text-[11px] text-faint">
                   ns.{wife.id}.v2 · {thread.length} messages
                 </p>
               </div>
-              <span className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-green">
+              <span className="flex items-center gap-1 tabular-nums text-[11px] text-green">
                 <span className="status-dot" />
                 isolated
               </span>
@@ -585,7 +585,7 @@ function ConversationsView() {
               )}
             </div>
 
-            <div className="border-t border-line bg-[#ffffff] p-2.5">
+            <div className="border-t border-line bg-surface p-2.5">
               <div className="rounded-md border border-line bg-ink/[0.02] focus-within:border-line-strong">
                 <Textarea
                   ref={textareaRef}
@@ -602,7 +602,7 @@ function ConversationsView() {
                   className="min-h-[64px] border-0 bg-transparent focus-visible:ring-0"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-2 py-1.5">
-                  <span className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+                  <span className="flex items-center gap-1 tabular-nums text-[11px] text-faint">
                     <CornerDownLeft className="size-2.5" />⌘ + enter to simulate
                   </span>
                   <Button variant="accent" size="sm" disabled={!input.trim()} onClick={generate} className="h-7">
@@ -611,7 +611,7 @@ function ConversationsView() {
                   </Button>
                 </div>
               </div>
-              <p className="mt-1.5 text-center font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+              <p className="mt-1.5 text-center tabular-nums text-[11px] text-faint">
                 Generated text is a prediction, not a message from a real person
               </p>
             </div>
@@ -651,20 +651,20 @@ function ConversationsView() {
                   value: `${state.analytics.coverage.find((item) => item.wifeId === wife.id)?.value ?? 0}%`,
                 },
               ].map((item) => (
-                <div key={item.label} className="bg-[#ffffff] px-2.5 py-2">
-                  <p className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">{item.label}</p>
-                  <p className="font-mono text-[11px] tabular-nums text-ink">{item.value}</p>
+                <div key={item.label} className="bg-surface px-2.5 py-2">
+                  <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+                  <p className="font-mono text-[12px] tabular-nums text-ink">{item.value}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-2.5 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+            <p className="mt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
               {wife.code} · emotional state {wife.status} · latency target 400ms
             </p>
           </SectionCard>
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Fictional profiles · deterministic local model · no external integrations · nothing is sent
       </p>
 
