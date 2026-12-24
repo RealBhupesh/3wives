@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Host_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
 import { DemoProvider } from "@/lib/store";
 import "./globals.css";
@@ -7,6 +7,12 @@ import "./globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
+  display: "swap",
+});
+
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-host",
   display: "swap",
 });
 
@@ -19,11 +25,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://3wives.ai"),
   title: {
-    default: "3Wives — Relationship intelligence for complex lives",
-    template: "%s — 3Wives AI",
+    default: "3Wives: one assistant for every relationship you keep",
+    template: "%s | 3Wives",
   },
   description:
-    "The world's first multi-relationship inference engine. One AI that remembers everything, says the right things, and keeps every version of your life running perfectly.",
+    "3Wives remembers what each person told you, drafts replies in your voice, and catches double bookings before anyone else does.",
   applicationName: "3Wives AI",
   keywords: [
     "relationship orchestration",
@@ -33,23 +39,23 @@ export const metadata: Metadata = {
     "relationship infrastructure",
   ],
   openGraph: {
-    title: "3Wives AI — Three wives. One you. Zero collisions.",
+    title: "3Wives: one assistant for every relationship you keep",
     description:
-      "Multi-relationship orchestration with 99.9% context isolation, 24/7 emotional availability, and zero forgotten anniversaries.",
+      "3Wives remembers what each person told you, drafts replies in your voice, and catches double bookings before anyone else does.",
     siteName: "3Wives AI",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "3Wives AI — Three wives. One you. Zero collisions.",
+    title: "3Wives: one assistant for every relationship you keep",
     description:
-      "The world's first multi-relationship inference engine. Enterprise-grade emotional infrastructure.",
+      "3Wives remembers what each person told you, drafts replies in your voice, and catches double bookings before anyone else does.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fcfcfc",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -59,7 +65,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geist.variable} ${hostGrotesk.variable} ${geistMono.variable}`}>
       <body className="min-h-screen bg-ground text-ink antialiased">
         <a
           href="#main"

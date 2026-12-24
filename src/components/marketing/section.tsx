@@ -1,125 +1,88 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { PAINTINGS } from "@/components/brand/paintings";
+import type { WifeId } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-/** The one text-link style used across the marketing site. */
-export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+/** A band between the page's two vertical rules, closed off by a full-width rule. */
+export function Section({ id, children, className }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group inline-flex items-center gap-1.5 text-[15px] font-medium text-accent transition-colors hover:text-accent-dim",
-        className,
-      )}
-    >
-      {children}
-      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-    </Link>
-  );
-}
-
-export function SectionHeading({
-  title,
-  description,
-  className,
-  action,
-}: {
-  title: ReactNode;
-  description?: ReactNode;
-  className?: string;
-  action?: ReactNode;
-}) {
-  return (
-    <div className={cn("max-w-[680px]", className)}>
-      <h2 className="heading text-[clamp(32px,4.2vw,52px)]">{title}</h2>
-      {description && <p className="mt-4 max-w-[600px] text-[17px] leading-[1.6] text-muted">{description}</p>}
-      {action && <div className="mt-5">{action}</div>}
-    </div>
-  );
-}
-
-export function FeatureFrame({
-  id,
-  title,
-  description,
-  bullets,
-  children,
-  reverse = false,
-  link,
-}: {
-  id?: string;
-  title: string;
-  description: string;
-  bullets?: string[];
-  children: ReactNode;
-  reverse?: boolean;
-  link?: { href: string; label: string };
-}) {
-  return (
-    <section id={id} className="scroll-mt-24 py-10 md:py-14">
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        <div className={cn("lg:col-span-5", reverse && "lg:order-2")}>
-          <h3 className="heading text-[clamp(26px,2.8vw,36px)]">{title}</h3>
-          <p className="mt-4 max-w-[460px] text-[16px] leading-[1.65] text-muted">{description}</p>
-          {bullets && (
-            <ul className="mt-6 max-w-[460px] divide-y divide-line border-y border-line">
-              {bullets.map((bullet) => (
-                <li key={bullet} className="flex items-start gap-3 py-3 text-[15px] leading-snug">
-                  <Check className="mt-0.5 size-4 shrink-0 text-green" />
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-          )}
-          {link && (
-            <ArrowLink href={link.href} className="mt-6">
-              {link.label}
-            </ArrowLink>
-          )}
-        </div>
-        <div className={cn("min-w-0 lg:col-span-7", reverse && "lg:order-1")}>
-          <div className="stage">{children}</div>
-        </div>
-      </div>
+    <section id={id} className="scroll-mt-16 border-b border-line">
+      <div className={cn("frame py-16 md:py-24", className)}>{children}</div>
     </section>
   );
 }
 
-export function DemoShell({
-  label,
-  meta,
+/** Two sentences, one heading: the point in ink, the qualifier in grey. */
+export function Heading({ lead, rest, className }: { lead: string; rest?: string; className?: string }) {
+  return (
+    <h2 className={cn("heading max-w-[640px]", className)}>
+      {lead}
+      {rest && <span className="block text-faint">{rest}</span>}
+    </h2>
+  );
+}
+
+export function PillLink({
+  href,
+  children,
+  variant = "solid",
+}: {
+  href: string;
+  children: ReactNode;
+  variant?: "solid" | "outline";
+}) {
+  const className = cn(
+    "inline-flex h-10 items-center whitespace-nowrap rounded-full px-[18px] text-[15px] tracking-[-0.01em] transition-colors",
+    variant === "solid" ? "bg-ink text-white hover:bg-ink/80" : "border border-line-strong bg-white hover:bg-surface-2",
+  );
+  return href.startsWith("mailto:") ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
+export function ArrowLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
+  return (
+    <Link
+      href={href}
+      className={cn("group inline-flex items-center gap-1 text-[16px] tracking-[-0.01em] text-accent hover:text-accent-dim", className)}
+    >
+      {children}
+      <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+/** Painted ground that a product fragment sits on. Fragments run off its edges on purpose. */
+export function Canvas({
+  painting,
   children,
   className,
-  tone = "default",
+  sizes = "(min-width: 1024px) 640px, 100vw",
 }: {
-  label: string;
-  meta?: ReactNode;
+  painting: keyof typeof PAINTINGS;
   children: ReactNode;
   className?: string;
-  tone?: "default" | "danger" | "accent";
+  sizes?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "shadow-float relative overflow-hidden rounded-lg border bg-surface",
-        tone === "danger" ? "border-red/25" : tone === "accent" ? "border-accent/20" : "border-line",
-        className,
-      )}
-    >
-      <div className="flex h-11 items-center gap-3 justify-between border-b border-line px-3.5">
-        <div className="flex items-center gap-2">
-          <span
-            className={cn(
-              "size-1.5 rounded-full",
-              tone === "danger" ? "bg-red" : tone === "accent" ? "bg-accent" : "bg-green",
-            )}
-          />
-          <span className="whitespace-nowrap text-[13px] font-medium">{label}</span>
-        </div>
-        <div className="hidden truncate text-[12px] text-faint sm:block">{meta}</div>
-      </div>
+    <div className={cn("relative overflow-hidden font-sans text-[14px] leading-[1.45]", className)}>
+      <Image src={PAINTINGS[painting]} alt="" fill sizes={sizes} className="object-cover" />
       {children}
     </div>
+  );
+}
+
+export function Swatch({ person, className }: { person: WifeId; className?: string }) {
+  return (
+    <Image src={PAINTINGS[person]} alt="" sizes="48px" className={cn("size-8 shrink-0 rounded-full object-cover", className)} />
   );
 }

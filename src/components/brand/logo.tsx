@@ -45,11 +45,11 @@ export function Logo({
 }) {
   return (
     <Link href={href} className={cn("group flex items-center gap-2", className)} aria-label="3Wives home">
-      <LogoMark className={compact ? "size-5" : "size-6"} />
+      <LogoMark tone="ink" className={compact ? "size-5" : "size-6"} />
       <span
         className={cn(
-          "font-[family-name:var(--font-display)] font-semibold tracking-[-0.03em] text-ink",
-          compact ? "text-[17px]" : "text-[18px]",
+          "font-[family-name:var(--font-display)] font-medium tracking-[-0.03em] text-ink",
+          compact ? "text-[17px]" : "text-[20px]",
         )}
       >
         3Wives

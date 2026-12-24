@@ -172,7 +172,7 @@ export function EngineConsole() {
               ))}
             </div>
 
-            <Button onClick={run} disabled={status === "running"} variant="accent" className="mt-4 w-full">
+            <Button onClick={run} disabled={status === "running"} variant="default" className="mt-4 w-full">
               {status === "running" ? (
                 <>
                   <Loader2 className="animate-spin" />

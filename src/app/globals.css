@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #ffffff;
+  --color-ground: #fcfcfc;
   --color-surface: #ffffff;
   --color-surface-2: #f6f6f7;
   --color-surface-3: #ececee;
-  --color-ink: #111214;
+  --color-ink: #191919;
   --color-muted: #50535b;
   --color-faint: #6c6f78;
   --color-accent: #1b5bd7;
@@ -21,7 +21,7 @@
   --color-line-strong: rgba(9, 9, 11, 0.14);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-host), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-xs: 4px;
@@ -73,39 +73,43 @@ a:focus-visible {
 }
 
 @layer utilities {
-  .container-page {
-    width: 100%;
-    max-width: 1200px;
+  /* The page sits between two hairlines that run its full height. */
+  .frame {
+    width: calc(100% - 32px);
+    max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 20px;
   }
 
   @media (min-width: 768px) {
-    .container-page {
-      padding-inline: 32px;
+    .frame {
+      width: calc(100% - 80px);
+      padding-inline: 16px;
+      border-inline: 1px solid var(--color-line);
     }
   }
 
-  @media (min-width: 1280px) {
-    .container-page {
-      padding-inline: 40px;
-    }
+  .display,
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .display {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-    text-wrap: balance;
+    font-size: clamp(30px, 3.4vw, 42px);
   }
 
   .heading {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    text-wrap: balance;
+    font-size: clamp(27px, 2.9vw, 36px);
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--color-faint);
   }
 
   /* Section kicker: quiet sentence-case label, not tracked caps */
@@ -157,18 +161,11 @@ a:focus-visible {
   }
 
   .shadow-float {
-    box-shadow: 0 0 0 1px rgba(17, 18, 20, 0.08), 0 1px 2px rgba(17, 18, 20, 0.04), 0 16px 40px -20px rgba(17, 18, 20, 0.18);
+    box-shadow: 0 0 0 1px rgba(17, 18, 20, 0.08), 0 1px 2px rgba(17, 18, 20, 0.04), 0 24px 60px -24px rgba(17, 18, 20, 0.28);
   }
 
   .tabular {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Neutral canvas that product mockups sit on */
-  .stage {
-    border-radius: var(--radius-xl);
-    padding: clamp(12px, 2.6vw, 32px);
-    background: var(--color-surface-2);
   }
 }
 
