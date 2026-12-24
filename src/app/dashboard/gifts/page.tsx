@@ -51,18 +51,18 @@ function GiftCard({
     <article className="rounded-md border border-line bg-ink/[0.015] p-2.5 transition-colors hover:border-line-strong">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
-          <span className="rounded border border-line px-1.5 py-px font-mono text-[7px] uppercase tracking-[0.07em] text-faint">
+          <span className="rounded border border-line px-1.5 py-px tabular-nums text-[11px] text-faint">
             {gift.category}
           </span>
-          <span className={cn("rounded border px-1.5 py-px font-mono text-[7px] uppercase tracking-[0.07em]", meta.className)}>
+          <span className={cn("rounded border px-1.5 py-px tabular-nums text-[11px]", meta.className)}>
             {meta.label}
           </span>
         </div>
-        <span className="shrink-0 font-mono text-[10px] tabular-nums text-ink">{formatCurrency(gift.price)}</span>
+        <span className="shrink-0 text-[12px] tabular-nums text-ink">{formatCurrency(gift.price)}</span>
       </div>
 
-      <h3 className="mt-1.5 text-[11.5px] leading-snug text-ink">{gift.name}</h3>
-      <p className="mt-1 line-clamp-3 text-[9.5px] leading-relaxed text-faint">{gift.rationale}</p>
+      <h3 className="mt-1.5 text-[12px] leading-snug text-ink">{gift.name}</h3>
+      <p className="mt-1 line-clamp-3 text-[11px] leading-relaxed text-faint">{gift.rationale}</p>
 
       <div className="mt-2 flex items-center gap-2">
         <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-ink/[0.06]">
@@ -71,15 +71,15 @@ function GiftCard({
             style={{ width: `${gift.match}%`, background: MATCH_COLOR(gift.match) }}
           />
         </div>
-        <span className="font-mono text-[8px] tabular-nums" style={{ color: MATCH_COLOR(gift.match) }}>
+        <span className="text-[11px] tabular-nums" style={{ color: MATCH_COLOR(gift.match) }}>
           {gift.match}% match
         </span>
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-2 border-t border-line pt-2">
-        <span className="truncate font-mono text-[7px] uppercase tracking-[0.05em] text-faint">{gift.occasion}</span>
+        <span className="truncate tabular-nums text-[11px] text-faint">{gift.occasion}</span>
         {gift.status === "idea" && (
-          <Button variant="outline" size="sm" className="h-6 px-2 text-[9.5px]" onClick={() => onStatus(gift.id, "approved")}>
+          <Button variant="outline" size="sm" className="h-6 px-2 text-[11px]" onClick={() => onStatus(gift.id, "approved")}>
             <BadgeCheck />
             Approve
           </Button>
@@ -88,7 +88,7 @@ function GiftCard({
           <Button
             variant="accent"
             size="sm"
-            className="h-6 px-2 text-[9.5px]"
+            className="h-6 px-2 text-[11px]"
             onClick={() => onStatus(gift.id, "purchased")}
           >
             <ShoppingBag />
@@ -96,14 +96,14 @@ function GiftCard({
           </Button>
         )}
         {gift.status === "purchased" && (
-          <span className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.05em] text-green">
+          <span className="flex items-center gap-1 tabular-nums text-[11px] text-green">
             <PackageCheck className="size-2.5" />
             {gift.acquiredAt ? format(new Date(gift.acquiredAt), "MMM d") : "acquired"}
           </span>
         )}
       </div>
       {exceeded && (
-        <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.05em] text-amber">
+        <p className="mt-1 tabular-nums text-[11px] text-amber">
           exceeds current envelope · raise ceiling or cancel approval
         </p>
       )}
@@ -233,12 +233,12 @@ export default function GiftsPage() {
               <item.icon className={cn("size-3.5", item.danger ? "text-red" : "text-faint")} />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{item.label}</p>
-              <p className={cn("font-mono text-[15px] leading-tight tabular-nums", item.danger ? "text-red" : "text-ink")}>
+              <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+              <p className={cn("text-[15px] leading-tight tabular-nums", item.danger ? "text-red" : "text-ink")}>
                 {item.value}
               </p>
             </div>
-            <span className="ml-auto hidden text-right font-mono text-[7px] uppercase tracking-[0.04em] text-faint sm:block">
+            <span className="ml-auto hidden text-right tabular-nums text-[11px] text-faint sm:block">
               {item.detail}
             </span>
           </div>
@@ -248,19 +248,19 @@ export default function GiftsPage() {
       <section className="panel p-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
+            <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
               <Sparkles className="size-3 text-accent" />
               Budget optimizer
             </p>
             <h2 className="mt-1 text-[14px] font-medium tracking-[-0.02em] text-ink">Allocate by match, not by guilt.</h2>
-            <p className="mt-1 max-w-[560px] text-[11px] leading-relaxed text-muted">
+            <p className="mt-1 max-w-[560px] text-[12px] leading-relaxed text-muted">
               The allocator funds the highest-match proposals that fit the remaining envelope. Purchases above the
               ceiling are blocked at the click, not discovered at the statement.
             </p>
           </div>
           <div className="text-right">
-            <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">ceiling</p>
-            <p className="font-mono text-[20px] leading-none tabular-nums text-ink">{formatCurrency(envelope)}</p>
+            <p className="tabular-nums text-[11px] text-faint">ceiling</p>
+            <p className="text-[20px] leading-none tabular-nums text-ink">{formatCurrency(envelope)}</p>
           </div>
         </div>
 
@@ -273,7 +273,7 @@ export default function GiftsPage() {
             onValueChange={(values) => setEnvelope(values[0] ?? 1800)}
             aria-label="Monthly gift envelope"
           />
-          <div className="mt-1 flex items-center justify-between font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+          <div className="mt-1 flex items-center justify-between tabular-nums text-[11px] text-faint">
             <span>$500</span>
             <span className={remaining < 0 ? "text-red" : "text-green"}>
               {remaining < 0 ? `${formatCurrency(Math.abs(remaining))} over` : `${formatCurrency(remaining)} free`}
@@ -283,7 +283,7 @@ export default function GiftsPage() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2 rounded border border-line bg-ink/[0.015] p-2.5">
-          <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.06em] text-muted">
+          <span className="flex items-center gap-1.5 tabular-nums text-[11px] text-muted">
             <Sparkles className="size-3 text-violet" />
             {suggestions.length} of {state.gifts.filter((gift) => gift.status === "idea").length} ideas fit ·{" "}
             {formatCurrency(suggestions.reduce((sum, gift) => sum + gift.price, 0))}
@@ -291,7 +291,7 @@ export default function GiftsPage() {
           <Button
             variant="outline"
             size="sm"
-            className="ml-auto h-7 text-[10px]"
+            className="ml-auto h-7 text-[12px]"
             onClick={approveSuggestions}
             disabled={suggestions.length === 0}
           >
@@ -311,7 +311,7 @@ export default function GiftsPage() {
                 onClick={() => setFilter(value)}
                 aria-pressed={filter === value}
                 className={cn(
-                  "rounded px-2 py-1 font-mono text-[8px] uppercase tracking-[0.06em] transition-colors",
+                  "rounded px-2 py-1 tabular-nums text-[11px] transition-colors",
                   filter === value ? "bg-ink/[0.08] text-ink" : "text-faint hover:text-muted",
                 )}
               >
@@ -319,10 +319,10 @@ export default function GiftsPage() {
               </button>
             ))}
           </div>
-          <span className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+          <span className="tabular-nums text-[11px] text-faint">
             {totalVisible} proposals visible
           </span>
-          <span className="ml-auto flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-green">
+          <span className="ml-auto flex items-center gap-1 tabular-nums text-[11px] text-green">
             <Lock className="size-2.5" />
             wishlists isolated per context
           </span>
@@ -348,16 +348,16 @@ export default function GiftsPage() {
                 <header className="flex items-center gap-2.5 border-b border-line px-3 py-2.5">
                   <IdentityAvatar wife={wife} size={28} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] text-ink">{wife.name}</p>
-                    <p className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+                    <p className="truncate text-[12px] text-ink">{wife.name}</p>
+                    <p className="tabular-nums text-[11px] text-faint">
                       {formatCurrency(wife.budget)} / mo · {gifts.length} proposals
                     </p>
                   </div>
-                  <span className="font-mono text-[7px] uppercase tracking-[0.05em] text-faint">ns.{wife.id}</span>
+                  <span className="tabular-nums text-[11px] text-faint">ns.{wife.id}</span>
                 </header>
                 <div className="space-y-2 p-2.5">
                   {gifts.length === 0 ? (
-                    <p className="px-1 py-6 text-center text-[10.5px] text-faint">No proposals in this state.</p>
+                    <p className="px-1 py-6 text-center text-[12px] text-faint">No proposals in this state.</p>
                   ) : (
                     gifts.map((gift) => (
                       <GiftCard
@@ -381,7 +381,7 @@ export default function GiftsPage() {
           className="xl:col-span-7"
           kicker="Spend history · 6 months"
           title="Where the money actually went"
-          action={<span className="font-mono text-[9px] tabular-nums text-muted">{formatCurrency(historyTotal)}</span>}
+          action={<span className="text-[11px] tabular-nums text-muted">{formatCurrency(historyTotal)}</span>}
         >
           <GroupedBars
             labels={state.giftHistory.map((point) => point.month)}
@@ -398,13 +398,13 @@ export default function GiftsPage() {
               { label: "Olivia", value: formatCurrency(historyTotals.olivia) },
               { label: "Isabella", value: formatCurrency(historyTotals.isabella) },
             ].map((item) => (
-              <div key={item.label} className="bg-[#ffffff] px-2 py-1.5">
-                <p className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">{item.label}</p>
-                <p className="mt-0.5 font-mono text-[9.5px] tabular-nums text-ink">{item.value}</p>
+              <div key={item.label} className="bg-surface px-2 py-1.5">
+                <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+                <p className="mt-0.5 text-[11px] tabular-nums text-ink">{item.value}</p>
               </div>
             ))}
           </div>
-          <p className="mt-2 font-mono text-[7.5px] uppercase tracking-[0.05em] text-faint">
+          <p className="mt-2 tabular-nums text-[11px] text-faint">
             {formatCurrency(purchased)} currently marked purchased · demo records only
           </p>
         </SectionCard>
@@ -426,13 +426,13 @@ export default function GiftsPage() {
               <li key={title} className="flex items-start gap-2">
                 <span className="mt-1 size-1 shrink-0 rounded-full bg-accent/60" />
                 <div>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-muted">{title}</p>
-                  <p className="text-[9.5px] leading-relaxed text-faint">{detail}</p>
+                  <p className="tabular-nums text-[11px] text-muted">{title}</p>
+                  <p className="text-[11px] leading-relaxed text-faint">{detail}</p>
                 </div>
               </li>
             ))}
           </ul>
-          <div className="mt-3 flex items-center justify-between rounded border border-green/15 bg-green/[0.03] px-2.5 py-1.5 font-mono text-[7.5px] uppercase tracking-[0.05em] text-green">
+          <div className="mt-3 flex items-center justify-between rounded border border-green/15 bg-green/[0.03] px-2.5 py-1.5 tabular-nums text-[11px] text-green">
             <span className="flex items-center gap-1">
               <Lock className="size-2.5" />
               wishlist isolation
@@ -442,7 +442,7 @@ export default function GiftsPage() {
         </SectionCard>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Fictional wishlists · local approvals only · no vendors contacted · nothing purchased or shipped
       </p>
     </div>

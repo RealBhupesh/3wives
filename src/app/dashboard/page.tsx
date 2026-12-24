@@ -66,7 +66,7 @@ function LiveClock() {
   }, []);
 
   return (
-    <span className="font-mono text-[9px] tabular-nums tracking-[0.08em] text-faint">
+    <span className="text-[11px] tabular-nums text-faint">
       {time ?? "--:--:--"} PST
     </span>
   );
@@ -112,12 +112,12 @@ function LiveTimeline() {
               <Icon className="mt-0.5 size-3 shrink-0 text-faint" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="truncate text-[11px] text-ink/90">{event.title}</p>
-                  <span className="shrink-0 font-mono text-[8px] tabular-nums text-faint">
+                  <p className="truncate text-[12px] text-ink/90">{event.title}</p>
+                  <span className="shrink-0 text-[11px] tabular-nums text-faint">
                     {formatDistanceToNowStrict(new Date(event.at), { addSuffix: false })}
                   </span>
                 </div>
-                <p className="truncate font-mono text-[8px] uppercase tracking-[0.05em] text-faint">{event.detail}</p>
+                <p className="truncate tabular-nums text-[11px] text-faint">{event.detail}</p>
               </div>
             </div>
           </li>
@@ -220,7 +220,7 @@ export default function CommandCenterPage() {
           },
           { label: "p50 inference", value: `${p50}ms`, detail: "target 400ms", tone: "ok" as const, icon: Zap },
         ].map((item) => (
-          <div key={item.label} className="flex items-center gap-3 bg-[#ffffff] px-4 py-3">
+          <div key={item.label} className="flex items-center gap-3 bg-surface px-4 py-3">
             <span
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-md border",
@@ -230,17 +230,17 @@ export default function CommandCenterPage() {
               <item.icon className={cn("size-3.5", item.tone === "danger" ? "text-red" : "text-green")} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.11em] text-faint">{item.label}</p>
+              <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
               <p
                 className={cn(
-                  "mt-0.5 font-mono text-[16px] tabular-nums leading-tight tracking-[-0.03em]",
+                  "mt-0.5 text-[16px] tabular-nums leading-tight tracking-[-0.03em]",
                   item.tone === "danger" ? "text-red" : "text-ink",
                 )}
               >
                 {item.value}
               </p>
             </div>
-            <span className="hidden shrink-0 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint sm:block">
+            <span className="hidden shrink-0 tabular-nums text-[11px] text-faint sm:block">
               {item.detail}
             </span>
           </div>
@@ -264,11 +264,11 @@ export default function CommandCenterPage() {
           title="Relationship stability index"
           action={
             <div className="flex items-center gap-3">
-              <span className="hidden items-center gap-1 font-mono text-[8px] uppercase tracking-[0.08em] text-green sm:flex">
+              <span className="hidden items-center gap-1 tabular-nums text-[11px] text-green sm:flex">
                 <TrendingUp className="size-2.5" />
                 composite +2.4
               </span>
-              <span className="rounded border border-line px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+              <span className="rounded border border-line px-1.5 py-0.5 tabular-nums text-[11px] text-faint">
                 14d
               </span>
             </div>
@@ -283,13 +283,13 @@ export default function CommandCenterPage() {
           />
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-2 pb-2">
             {stabilitySeries.map((item) => (
-              <span key={item.key} className="flex items-center gap-1.5 font-mono text-[8.5px] uppercase tracking-[0.07em] text-faint">
+              <span key={item.key} className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
                 <span className="size-1.5 rounded-full" style={{ background: item.color }} />
                 {item.label}
                 <span className="tabular-nums text-muted">{item.values.at(-1)}%</span>
               </span>
             ))}
-            <span className="ml-auto hidden font-mono text-[8px] uppercase tracking-[0.06em] text-faint sm:block">
+            <span className="ml-auto hidden tabular-nums text-[11px] text-faint sm:block">
               threshold 70% · below triggers recovery
             </span>
           </div>
@@ -299,7 +299,7 @@ export default function CommandCenterPage() {
           className="lg:col-span-4"
           kicker="Attention allocation"
           title="Where the hours went"
-          action={<span className="font-mono text-[8px] uppercase tracking-[0.08em] text-faint">7d</span>}
+          action={<span className="tabular-nums text-[11px] text-faint">7d</span>}
           bodyClassName="flex flex-col items-center gap-4 p-4"
         >
           <Donut
@@ -318,7 +318,7 @@ export default function CommandCenterPage() {
               const wife = wifeMap[item.wifeId];
               return (
                 <div key={item.wifeId}>
-                  <div className="flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.06em]">
+                  <div className="flex items-center justify-between tabular-nums text-[11px]">
                     <span className="flex items-center gap-1.5 text-muted">
                       <span className="size-1.5 rounded-full" style={{ background: wife?.palette.from }} />
                       {wife?.name}
@@ -337,7 +337,7 @@ export default function CommandCenterPage() {
               );
             })}
           </div>
-          <p className="w-full border-t border-line pt-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.06em] text-faint">
+          <p className="w-full border-t border-line pt-2 tabular-nums text-[11px] leading-relaxed text-faint">
             Balance deviation 6.4% · within policy
           </p>
         </SectionCard>
@@ -357,14 +357,14 @@ export default function CommandCenterPage() {
               return (
                 <div key={item.wifeId}>
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-[11px] text-ink">
+                    <span className="flex items-center gap-1.5 text-[12px] text-ink">
                       <span className="size-1.5 rounded-full" style={{ background: wife?.palette.from }} />
                       {wife?.name}
                     </span>
                     <span className="flex items-center gap-2">
                       <span
                         className={cn(
-                          "flex items-center gap-0.5 font-mono text-[8.5px] tabular-nums",
+                          "flex items-center gap-0.5 text-[11px] tabular-nums",
                           item.trend > 0 ? "text-red" : "text-green",
                         )}
                       >
@@ -372,7 +372,7 @@ export default function CommandCenterPage() {
                         {item.trend > 0 ? "+" : ""}
                         {item.trend}
                       </span>
-                      <span className={cn("font-mono text-[12px] tabular-nums", high ? "text-red" : "text-muted")}>
+                      <span className={cn("font-mono text-[13px] tabular-nums", high ? "text-red" : "text-muted")}>
                         {item.value}
                       </span>
                     </span>
@@ -386,7 +386,7 @@ export default function CommandCenterPage() {
                       }}
                     />
                   </div>
-                  <p className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+                  <p className="mt-1 tabular-nums text-[11px] text-faint">
                     {high ? "recovery protocol prepared" : item.value >= 25 ? "monitoring · nudge scheduled" : "within tolerance"}
                   </p>
                 </div>
@@ -394,8 +394,8 @@ export default function CommandCenterPage() {
             })}
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-line pt-2.5">
-            <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-faint">threshold</span>
-            <span className="font-mono text-[8.5px] text-amber">50 / 100 · isabella above</span>
+            <span className="tabular-nums text-[11px] text-faint">threshold</span>
+            <span className="tabular-nums text-[11px] text-amber">50 / 100 · isabella above</span>
           </div>
         </SectionCard>
 
@@ -407,8 +407,8 @@ export default function CommandCenterPage() {
         >
           <div className="flex items-center gap-4">
             <Ring value={Math.max(state.analytics.leakage, 0.4)} size={94} stroke={6} color="#12a26b" label="Context leakage risk 0.4 percent">
-              <span className="font-mono text-[17px] tabular-nums tracking-[-0.04em] text-green">{state.analytics.leakage}%</span>
-              <span className="font-mono text-[7px] uppercase tracking-[0.1em] text-faint">risk</span>
+              <span className="text-[17px] tabular-nums tracking-[-0.04em] text-green">{state.analytics.leakage}%</span>
+              <span className="tabular-nums text-[11px] text-faint">risk</span>
             </Ring>
             <div className="min-w-0 flex-1 space-y-1.5">
               {[
@@ -417,14 +417,14 @@ export default function CommandCenterPage() {
                 ["Safety blocks", "7d · 3"],
                 ["Audit ledger", "sealed"],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between gap-2 font-mono text-[8.5px] uppercase tracking-[0.05em]">
+                <div key={label} className="flex items-center justify-between gap-2 tabular-nums text-[11px]">
                   <span className="truncate text-faint">{label}</span>
                   <span className="shrink-0 text-muted">{value}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="mt-4 space-y-1.5 rounded border border-green/15 bg-green/[0.03] p-2.5 font-mono text-[8px] leading-relaxed tracking-[0.04em]">
+          <div className="mt-4 space-y-1.5 rounded border border-green/15 bg-green/[0.03] p-2.5 tabular-nums text-[11px] leading-relaxed">
             <p className="flex items-center gap-1.5 text-green">
               <ShieldCheck className="size-3" />
               isolation.strict · enforced
@@ -433,7 +433,7 @@ export default function CommandCenterPage() {
           </div>
           <Link
             href="/dashboard/memory"
-            className="mt-3 flex items-center justify-between border-t border-line pt-2.5 font-mono text-[8px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+            className="mt-3 flex items-center justify-between border-t border-line pt-2.5 tabular-nums text-[11px] text-muted transition-colors hover:text-ink"
           >
             Inspect memory vault
             <ArrowUpRight className="size-3" />
@@ -451,7 +451,7 @@ export default function CommandCenterPage() {
               const wife = wifeMap[item.wifeId];
               return (
                 <div key={item.wifeId}>
-                  <div className="flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.06em]">
+                  <div className="flex items-center justify-between tabular-nums text-[11px]">
                     <span className="flex items-center gap-1.5 text-muted">
                       <span className="size-1.5 rounded-full" style={{ background: wife?.palette.from }} />
                       {wife?.name}
@@ -469,16 +469,16 @@ export default function CommandCenterPage() {
             })}
           </div>
           <div className="mt-3 flex items-baseline justify-between border-t border-line pt-2.5">
-            <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-faint">conversation coverage</span>
-            <span className="font-mono text-[13px] tabular-nums text-ink">{avgCoverage}%</span>
+            <span className="tabular-nums text-[11px] text-faint">conversation coverage</span>
+            <span className="text-[14px] tabular-nums text-ink">{avgCoverage}%</span>
           </div>
           <div className="mt-3">
-            <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.06em]">
+            <div className="flex items-center justify-between tabular-nums text-[11px]">
               <span className="text-faint">latency · last 14 inferences</span>
               <span className="text-green">p50 {p50}ms</span>
             </div>
             <MiniBars values={latency} labels={["", "", "", "", "", "", "", "", "", "", "", "", "", ""]} formatValue={(value) => `${value}ms`} />
-            <div className="flex justify-between font-mono text-[8px] uppercase tracking-[0.06em] text-faint">
+            <div className="flex justify-between tabular-nums text-[11px] text-faint">
               <span>p95 {p95}ms</span>
               <span>target 400ms</span>
             </div>
@@ -492,7 +492,7 @@ export default function CommandCenterPage() {
           kicker="Next 5 commitments"
           title="Upcoming obligations"
           action={
-            <Link href="/dashboard/calendar" className="font-mono text-[8px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink">
+            <Link href="/dashboard/calendar" className="tabular-nums text-[11px] text-muted transition-colors hover:text-ink">
               Calendar →
             </Link>
           }
@@ -514,19 +514,19 @@ export default function CommandCenterPage() {
                 return (
                   <li key={event.id} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-ink/[0.015]">
                     <div className="flex w-9 shrink-0 flex-col items-center rounded border border-line bg-ink/[0.02] py-1">
-                      <span className="font-mono text-[7px] uppercase tracking-[0.08em] text-faint">{format(date, "MMM")}</span>
-                      <span className="font-mono text-[13px] leading-none tabular-nums text-ink">{format(date, "d")}</span>
+                      <span className="tabular-nums text-[11px] text-faint">{format(date, "MMM")}</span>
+                      <span className="text-[14px] leading-none tabular-nums text-ink">{format(date, "d")}</span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-1.5 truncate text-[11.5px] text-ink">
+                      <p className="flex items-center gap-1.5 truncate text-[12px] text-ink">
                         {event.title}
                         {collision && <AlertTriangle className="size-2.5 shrink-0 text-red" />}
                       </p>
-                      <p className="truncate font-mono text-[8px] uppercase tracking-[0.05em] text-faint">
+                      <p className="truncate tabular-nums text-[11px] text-faint">
                         {wife?.code} · {format(date, "HH:mm")} · {event.location}
                       </p>
                     </div>
-                    <span className={cn("shrink-0 font-mono text-[8.5px] tabular-nums", collision ? "text-red" : days <= 2 ? "text-accent" : "text-faint")}>
+                    <span className={cn("shrink-0 text-[11px] tabular-nums", collision ? "text-red" : days <= 2 ? "text-accent" : "text-faint")}>
                       T-{days}d
                     </span>
                   </li>
@@ -557,13 +557,13 @@ export default function CommandCenterPage() {
               { label: "Olivia", value: formatCurrency(giftTotals.olivia) },
               { label: "Isabella", value: formatCurrency(giftTotals.isabella) },
             ].map((item) => (
-              <div key={item.label} className="bg-[#ffffff] px-2 py-1.5">
-                <p className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">{item.label}</p>
-                <p className="mt-0.5 font-mono text-[9.5px] tabular-nums text-ink">{item.value}</p>
+              <div key={item.label} className="bg-surface px-2 py-1.5">
+                <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+                <p className="mt-0.5 text-[11px] tabular-nums text-ink">{item.value}</p>
               </div>
             ))}
           </div>
-          <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2 font-mono text-[8px] uppercase tracking-[0.06em] text-faint">
+          <div className="mt-2.5 flex items-center justify-between border-t border-line pt-2 tabular-nums text-[11px] text-faint">
             <span>duplicate silhouettes</span>
             <span className="text-green">0 detected</span>
           </div>
@@ -576,9 +576,9 @@ export default function CommandCenterPage() {
           action={<Activity className="size-3.5 text-faint" />}
         >
           <div className="flex items-baseline gap-1.5">
-            <span className="font-mono text-[26px] leading-none tabular-nums tracking-[-0.05em] text-ink">258</span>
-            <span className="text-[10px] text-faint">/ day</span>
-            <span className="ml-auto flex items-center gap-0.5 font-mono text-[9px] text-green">
+            <span className="text-[26px] leading-none tabular-nums tracking-[-0.05em] text-ink">258</span>
+            <span className="text-[12px] text-faint">/ day</span>
+            <span className="ml-auto flex items-center gap-0.5 tabular-nums text-[11px] text-green">
               <TrendingUp className="size-2.5" />
               +9.4%
             </span>
@@ -586,7 +586,7 @@ export default function CommandCenterPage() {
           <div className="mt-3">
             <MiniBars values={state.analytics.inferenceVolume} formatValue={(value) => `${value}`} />
           </div>
-          <dl className="mt-3 space-y-1.5 border-t border-line pt-2.5 font-mono text-[8.5px] uppercase tracking-[0.05em]">
+          <dl className="mt-3 space-y-1.5 border-t border-line pt-2.5 tabular-nums text-[11px]">
             <div className="flex justify-between">
               <dt className="text-faint">style match</dt>
               <dd className="text-muted">{state.settings.toneMirroring}%</dd>
@@ -609,7 +609,7 @@ export default function CommandCenterPage() {
           kicker="Live operations"
           title="Event timeline"
           action={
-            <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-green">
+            <span className="flex items-center gap-1.5 tabular-nums text-[11px] text-green">
               <span className="status-dot" />
               streaming
             </span>
@@ -637,20 +637,20 @@ export default function CommandCenterPage() {
                   {positive ? <ShieldCheck className="size-2.5 text-green" /> : <BellRing className="size-2.5 text-faint" />}
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] text-ink/90">{label}</p>
-                  <p className="font-mono text-[8px] uppercase tracking-[0.05em] text-faint">{detail}</p>
+                  <p className="text-[12px] text-ink/90">{label}</p>
+                  <p className="tabular-nums text-[11px] text-faint">{detail}</p>
                 </div>
               </li>
             ))}
           </ul>
           <div className="mt-3 flex items-center justify-between rounded border border-line bg-ink/[0.015] px-2.5 py-1.5">
-            <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-faint">model</span>
-            <span className="font-mono text-[8.5px] text-muted">voice.twin.v6</span>
+            <span className="tabular-nums text-[11px] text-faint">model</span>
+            <span className="tabular-nums text-[11px] text-muted">voice.twin.v6</span>
           </div>
         </SectionCard>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Demonstration environment · seeded fictional data · persisted locally · no external integrations · no messages are sent
       </p>
     </div>

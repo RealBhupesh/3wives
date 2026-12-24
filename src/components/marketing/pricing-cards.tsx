@@ -137,7 +137,7 @@ function ProvisionRunner({ plan, onClose }: { plan: Plan; onClose: () => void })
       </DialogHeader>
 
       <div className="rounded-md border border-line bg-ground p-3">
-        <div className="flex items-center justify-between text-[11.5px]">
+        <div className="flex items-center justify-between text-[12px]">
           <span className="text-faint">Provisioning sequence</span>
           <span className="tabular-nums text-muted">{Math.round((step / PROVISION_STEPS.length) * 100)}%</span>
         </div>
@@ -149,13 +149,13 @@ function ProvisionRunner({ plan, onClose }: { plan: Plan; onClose: () => void })
         </div>
         <div className="mt-3 space-y-1.5">
           {PROVISION_STEPS.map((label, index) => (
-            <div key={label} className="flex items-center gap-2 font-mono text-[9px]">
+            <div key={label} className="flex items-center gap-2 text-[13px]">
               {index < step ? (
-                <Check className="size-2.5 text-green" />
+                <Check className="size-3.5 text-green" />
               ) : index === step ? (
-                <Loader2 className="size-2.5 animate-spin text-accent" />
+                <Loader2 className="size-3.5 animate-spin text-accent" />
               ) : (
-                <span className="size-2.5 rounded-full border border-line" />
+                <span className="size-3.5 rounded-full border border-line" />
               )}
               <span className={index < step ? "text-muted" : index === step ? "text-ink" : "text-faint"}>
                 {label}
@@ -167,7 +167,7 @@ function ProvisionRunner({ plan, onClose }: { plan: Plan; onClose: () => void })
 
       {done ? (
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Button asChild variant="accent" className="flex-1">
+          <Button asChild className="sm:flex-1">
             <Link href="/dashboard" onClick={onClose}>
               Enter command center
               <ArrowRight />
@@ -178,7 +178,7 @@ function ProvisionRunner({ plan, onClose }: { plan: Plan; onClose: () => void })
           </Button>
         </div>
       ) : (
-        <p className="text-[11.5px] text-faint">
+        <p className="text-[12px] text-faint">
           No payment method required · demo data only
         </p>
       )}
@@ -186,7 +186,7 @@ function ProvisionRunner({ plan, onClose }: { plan: Plan; onClose: () => void })
   );
 }
 
-export function PricingCards({ compact = false }: { compact?: boolean }) {
+export function PricingCards() {
   const { updateCommander } = useDemo();
   const [annual, setAnnual] = useState(false);
   const [selected, setSelected] = useState<Plan | null>(null);
@@ -203,17 +203,15 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <Switch checked={annual} onCheckedChange={setAnnual} aria-label="Bill annually" />
-          <span className="text-[12px] text-muted">Annual billing</span>
-          <span className="rounded-full border border-green/25 bg-green/[0.06] px-1.5 py-0.5 text-[11.5px] text-green">
+          <span className="text-[15px]">Annual billing</span>
+          <span className="text-[14px] font-medium text-green">
             Save 20%
           </span>
         </div>
-        <p className="text-[11.5px] text-faint">
-          Prices in USD · demo environment · no charge
-        </p>
+        <p className="text-[14px] text-faint">Prices in USD. Demo environment, nothing is charged.</p>
       </div>
 
-      <div className={cn("mt-6 grid gap-3 lg:grid-cols-3", compact && "lg:gap-4")}>
+      <div className="mt-6 grid gap-4 lg:grid-cols-3">
         {PLANS.map((plan) => {
           const price = annual ? plan.annual : plan.price;
           return (
@@ -221,81 +219,67 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
               key={plan.id}
               id={plan.id}
               className={cn(
-                "relative flex scroll-mt-24 flex-col overflow-hidden rounded-lg border p-5",
-                plan.recommended
-                  ? "border-accent/35 bg-accent/[0.025]"
-                  : "border-line bg-[#ffffff]",
+                "flex scroll-mt-24 flex-col rounded-lg border bg-surface p-6",
+                plan.recommended ? "border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border-line-strong",
               )}
             >
-              {plan.recommended && (
-                <>
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-70"
-                    style={{ background: "radial-gradient(60% 100% at 50% 0%, rgba(17,118,110,0.18), transparent 70%)" }}
-                  />
-                  <span className="absolute right-4 top-4 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-[11.5px] text-accent">
-                    Most chosen
-                  </span>
-                </>
-              )}
-              <div className="relative">
-                <p className="text-[11.5px] text-faint">{plan.name}</p>
-                <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className="font-mono text-[38px] font-medium tracking-[-0.06em] tabular-nums text-ink">
-                    ${price}
-                  </span>
-                  <span className="text-[12px] text-faint">/month</span>
-                </div>
-                <p className="mt-1 text-[11.5px] text-faint">
-                  {annual
-                    ? plan.price === 0
-                      ? "Free forever"
-                      : `$${price * 12} billed annually`
-                    : plan.price === 0
-                      ? "No card required"
-                      : "Billed monthly"}
-                </p>
-                <p className="mt-4 text-[13px] leading-snug text-ink">{plan.tagline}</p>
-                <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{plan.description}</p>
-
-                <Button
-                  onClick={() => choose(plan)}
-                  variant={plan.recommended ? "accent" : "subtle"}
-                  className="mt-5 w-full"
-                >
-                  {plan.cta}
-                  <ArrowRight />
-                </Button>
-
-                <ul className="mt-5 space-y-2 border-t border-line pt-4">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-[11.5px] leading-snug text-muted">
-                      <Check className="mt-[2px] size-3 shrink-0 text-green" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex items-center justify-between">
+                <h3 className="text-[18px] font-semibold tracking-[-0.02em]">{plan.name}</h3>
+                {plan.recommended && (
+                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-[13px] font-medium text-white">Most chosen</span>
+                )}
               </div>
+              <p className="mt-1 text-[15px] leading-snug text-muted">{plan.tagline}</p>
+              <div className="mt-6 flex items-baseline gap-1.5">
+                <span className="text-[44px] font-semibold leading-none tracking-[-0.045em] tabular-nums">${price}</span>
+                <span className="text-[15px] text-muted">/month</span>
+              </div>
+              <p className="mt-2 text-[14px] text-faint">
+                {annual
+                  ? plan.price === 0
+                    ? "Free forever"
+                    : `$${price * 12} billed annually`
+                  : plan.price === 0
+                    ? "No card required"
+                    : "Billed monthly"}
+              </p>
+
+              <Button
+                onClick={() => choose(plan)}
+                variant={plan.recommended ? "default" : "outline"}
+                size="lg"
+                className="mt-6 w-full"
+              >
+                {plan.cta}
+              </Button>
+
+              <ul className="mt-6 space-y-3 border-t border-line pt-6">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug">
+                    <Check className="mt-0.5 size-4 shrink-0 text-green" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
             </div>
           );
         })}
       </div>
 
-      <div className="mt-3 flex flex-col items-start justify-between gap-3 rounded-lg border border-line bg-ink/[0.015] px-5 py-4 sm:flex-row sm:items-center">
+      <div
+        id="enterprise"
+        className="mt-4 flex scroll-mt-24 flex-col items-start justify-between gap-4 rounded-lg border border-line-strong p-6 sm:flex-row sm:items-center"
+      >
         <div>
-          <p className="text-[13px] font-medium">4+ wives? Contact sales.</p>
-          <p className="mt-0.5 text-[11.5px] text-muted">
-            Custom identity routing, private isolation clusters, and a dedicated relationship operations team.
+          <h3 className="text-[18px] font-semibold tracking-[-0.02em]">Enterprise</h3>
+          <p className="mt-1 max-w-[620px] text-[15px] leading-relaxed text-muted">
+            For four or more relationships. Custom identity routing, private isolation clusters, and a dedicated
+            relationship operations team.
           </p>
         </div>
-        <a
-          href="mailto:enterprise@3wives.ai?subject=Enterprise%20relationship%20infrastructure"
-          className="flex shrink-0 items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-[11.5px] text-ink transition-colors hover:bg-ink/[0.05]"
-        >
-          Contact sales
-          <ArrowRight className="size-3" />
-        </a>
+        <Button asChild variant="outline" size="lg">
+          <a href="mailto:enterprise@3wives.ai?subject=Enterprise%20relationship%20infrastructure">Contact sales</a>
+        </Button>
       </div>
 
       <ProvisionDialog plan={selected} open={open} onOpenChange={setOpen} />
@@ -305,9 +289,9 @@ export function PricingCards({ compact = false }: { compact?: boolean }) {
 
 export function PricingFinePrint() {
   return (
-    <p className="mt-6 text-[11.5px] leading-relaxed text-faint">
-      All plans include 99.9% context isolation · no external messaging integrations · no messages are sent ·
-      cancel anytime · this is a demonstration environment
+    <p className="mt-5 text-[14px] leading-relaxed text-faint">
+      All plans include 99.9% context isolation. Cancel anytime. This is a demonstration environment: there are no
+      external messaging integrations, and no messages are sent.
     </p>
   );
 }

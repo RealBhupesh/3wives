@@ -168,7 +168,7 @@ function AddMemoryDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
           </div>
           <div className="flex items-end">
             <label className="flex w-full items-center justify-between rounded-md border border-line bg-ink/[0.02] px-3 py-2">
-              <span className="flex items-center gap-1.5 text-[11px] text-muted">
+              <span className="flex items-center gap-1.5 text-[12px] text-muted">
                 <Star className="size-3 text-accent" />
                 Pin to context
               </span>
@@ -261,19 +261,19 @@ function MemoryVaultView() {
               <div className="flex items-center gap-2.5">
                 <IdentityAvatar wife={wife} size={30} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11.5px] text-ink">
-                    {wife.name} <span className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{wife.code}</span>
+                  <p className="truncate text-[12px] text-ink">
+                    {wife.name} <span className="tabular-nums text-[11px] text-faint">{wife.code}</span>
                   </p>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">ns.{wife.id}.v2</p>
+                  <p className="tabular-nums text-[11px] text-faint">ns.{wife.id}.v2</p>
                 </div>
                 <Lock className="size-3 text-green" />
               </div>
               <div className="mt-2.5 flex items-baseline gap-3">
-                <span className="font-mono text-[18px] leading-none tabular-nums text-ink">{memories.length}</span>
-                <span className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">vectors</span>
-                <span className="ml-auto font-mono text-[8px] tabular-nums text-muted">{pinned} pinned</span>
+                <span className="text-[18px] leading-none tabular-nums text-ink">{memories.length}</span>
+                <span className="tabular-nums text-[11px] text-faint">vectors</span>
+                <span className="ml-auto text-[11px] tabular-nums text-muted">{pinned} pinned</span>
               </div>
-              <p className="mt-1.5 font-mono text-[7.5px] uppercase tracking-[0.05em] text-faint">
+              <p className="mt-1.5 tabular-nums text-[11px] text-faint">
                 last write {last ? formatDistanceToNowStrict(new Date(last), { addSuffix: true }) : "never"}
               </p>
             </div>
@@ -292,7 +292,7 @@ function MemoryVaultView() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search titles, details, classifications…"
                   aria-label="Search memory vault"
-                  className="h-8 pl-8 text-[12px]"
+                  className="h-8 pl-8 text-[13px]"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -304,7 +304,7 @@ function MemoryVaultView() {
                       onClick={() => setWifeFilter(value)}
                       aria-pressed={wifeFilter === value}
                       className={cn(
-                        "rounded px-2 py-1 font-mono text-[8px] uppercase tracking-[0.06em] transition-colors",
+                        "rounded px-2 py-1 tabular-nums text-[11px] transition-colors",
                         wifeFilter === value ? "bg-ink/[0.08] text-ink" : "text-faint hover:text-muted",
                       )}
                     >
@@ -316,7 +316,7 @@ function MemoryVaultView() {
                   value={kindFilter}
                   onChange={(event) => setKindFilter(event.target.value as MemoryKind | "all")}
                   aria-label="Filter by classification"
-                  className="h-8 w-[132px] text-[11px]"
+                  className="h-8 w-[132px] text-[12px]"
                 >
                   <option value="all">All classes</option>
                   {(Object.keys(KIND_META) as MemoryKind[]).map((value) => (
@@ -328,7 +328,7 @@ function MemoryVaultView() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-b border-line px-3 py-1.5 font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+            <div className="flex items-center justify-between border-b border-line px-3 py-1.5 tabular-nums text-[11px] text-faint">
               <span>
                 {filtered.length} of {state.memories.length} vectors
               </span>
@@ -364,17 +364,17 @@ function MemoryVaultView() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="truncate text-[12px] text-ink">{memory.title}</p>
+                            <p className="truncate text-[13px] text-ink">{memory.title}</p>
                             {memory.pinned && (
                               <Star className="size-2.5 shrink-0 fill-accent/20 text-accent" aria-label="Pinned" />
                             )}
-                            <span className={cn("rounded border px-1.5 py-px font-mono text-[7px] uppercase tracking-[0.06em]", meta.className)}>
+                            <span className={cn("rounded border px-1.5 py-px tabular-nums text-[11px]", meta.className)}>
                               {meta.label}
                             </span>
-                            <span className="font-mono text-[7px] uppercase tracking-[0.05em] text-faint">{memory.source}</span>
+                            <span className="tabular-nums text-[11px] text-faint">{memory.source}</span>
                           </div>
-                          <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">{memory.detail}</p>
-                          <p className="mt-1 font-mono text-[7px] uppercase tracking-[0.05em] text-faint">
+                          <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{memory.detail}</p>
+                          <p className="mt-1 tabular-nums text-[11px] text-faint">
                             {wife?.name} · {memory.namespace} · accessed{" "}
                             {formatDistanceToNowStrict(new Date(memory.lastAccessed), { addSuffix: true })}
                           </p>
@@ -397,7 +397,7 @@ function MemoryVaultView() {
           </section>
 
           {filteredOut && (
-            <p className="font-mono text-[8px] uppercase tracking-[0.06em] text-faint">
+            <p className="tabular-nums text-[11px] text-faint">
               Filtered view · the vault itself is unchanged · {state.memories.length - filtered.length} vectors hidden
             </p>
           )}
@@ -407,17 +407,17 @@ function MemoryVaultView() {
           <SectionCard kicker="Isolation matrix" title="Who can read what" action={<Fingerprint className="size-3.5 text-green" />}>
             <div className="overflow-hidden rounded border border-line">
               <div className="grid grid-cols-4 gap-px bg-line">
-                <div className="bg-[#ffffff] px-2 py-1.5 font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+                <div className="bg-surface px-2 py-1.5 tabular-nums text-[11px] text-faint">
                   reader ↓
                 </div>
                 {state.wives.map((wife) => (
-                  <div key={wife.id} className="bg-[#ffffff] px-1.5 py-1.5 text-center font-mono text-[7px] uppercase tracking-[0.04em] text-faint">
+                  <div key={wife.id} className="bg-surface px-1.5 py-1.5 text-center tabular-nums text-[11px] text-faint">
                     {wife.name.slice(0, 3)}
                   </div>
                 ))}
                 {state.wives.map((reader) => (
                   <div key={`row-${reader.id}`} className="contents">
-                    <div className="bg-[#ffffff] px-2 py-2 font-mono text-[7px] uppercase tracking-[0.04em] text-muted">
+                    <div className="bg-surface px-2 py-2 tabular-nums text-[11px] text-muted">
                       {reader.name.slice(0, 3)}
                     </div>
                     {state.wives.map((owner) => {
@@ -426,7 +426,7 @@ function MemoryVaultView() {
                         <div
                           key={`${reader.id}-${owner.id}`}
                           className={cn(
-                            "flex items-center justify-center py-2 font-mono text-[8px]",
+                            "flex items-center justify-center py-2 tabular-nums text-[11px]",
                             self ? "bg-green/[0.06] text-green" : "bg-red/[0.025] text-faint",
                           )}
                         >
@@ -438,7 +438,7 @@ function MemoryVaultView() {
                 ))}
               </div>
             </div>
-            <p className="mt-2.5 font-mono text-[7.5px] uppercase leading-relaxed tracking-[0.05em] text-faint">
+            <p className="mt-2.5 tabular-nums text-[11px] leading-relaxed text-faint">
               Off-diagonal cells are blocked at the storage layer. There is no prompt-level override.
             </p>
             <div className="mt-3 space-y-1.5 border-t border-line pt-2.5">
@@ -448,7 +448,7 @@ function MemoryVaultView() {
                 ["Audit ledger", "sealed"],
                 ["Training on memory", "disabled"],
               ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.05em]">
+                <div key={label} className="flex items-center justify-between tabular-nums text-[11px]">
                   <span className="text-faint">{label}</span>
                   <span className={value === "0" || value === "sealed" ? "text-green" : "text-muted"}>{value}</span>
                 </div>
@@ -463,7 +463,7 @@ function MemoryVaultView() {
                 const percentage = Math.round((count / Math.max(state.memories.length, 1)) * 100);
                 return (
                   <div key={kind}>
-                    <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.05em]">
+                    <div className="flex items-center justify-between tabular-nums text-[11px]">
                       <span className="text-muted">{KIND_META[kind].label}</span>
                       <span className="tabular-nums text-faint">
                         {count} · {percentage}%
@@ -476,24 +476,24 @@ function MemoryVaultView() {
                 );
               })}
             </div>
-            <p className="mt-3 border-t border-line pt-2.5 text-[10px] leading-relaxed text-faint">
+            <p className="mt-3 border-t border-line pt-2.5 text-[12px] leading-relaxed text-faint">
               Sensitive vectors are excluded from generated small talk, regardless of relevance score.
             </p>
           </SectionCard>
 
           <div className="rounded-md border border-line bg-ink/[0.015] p-3">
-            <p className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+            <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
               <Database className="size-3" />
               storage layer
             </p>
-            <p className="mt-1.5 font-mono text-[8px] uppercase leading-relaxed tracking-[0.05em] text-muted">
+            <p className="mt-1.5 tabular-nums text-[11px] leading-relaxed text-muted">
               local browser storage · AES not claimed · demo data only
             </p>
           </div>
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Fictional memories · persisted locally · no external systems · deleting a vector does not notify anyone
       </p>
 

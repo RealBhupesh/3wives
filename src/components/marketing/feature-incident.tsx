@@ -45,7 +45,7 @@ export function IncidentDemo() {
   };
 
   return (
-    <DemoShell label="Emergency response protocol" meta="INCIDENT INC-0847" tone="danger" className="relative">
+    <DemoShell label="Emergency response protocol" meta="Incident INC-0847" tone="danger" className="relative">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-80"
@@ -58,33 +58,33 @@ export function IncidentDemo() {
               <AlertOctagon className="size-3.5 text-red" />
             </span>
             <div>
-              <p className="text-[11.5px] text-red">Severity · serious</p>
-              <p className="mt-0.5 max-w-[280px] text-[12px] font-medium leading-snug">
+              <p className="text-[12px] text-red">Severity · serious</p>
+              <p className="mt-0.5 max-w-[280px] text-[13px] font-medium leading-snug">
                 Wife 02 has asked about Wife 01.
               </p>
-              <p className="mt-1 text-[11.5px] text-faint">
+              <p className="mt-1 text-[12px] text-faint">
                 opened 42m ago · outbound paused
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2.5">
             <Ring value={incident.exposureRisk} size={52} stroke={3.5} color="#e5383b" label="Context exposure risk 94 percent">
-              <span className="font-mono text-[10px] tabular-nums text-red">{incident.exposureRisk}%</span>
+              <span className="text-[12px] tabular-nums text-red">{incident.exposureRisk}%</span>
             </Ring>
             <div>
-              <p className="font-mono text-[7.5px] text-faint">Exposure risk</p>
-              <p className="font-mono text-[7.5px] text-red">Urgency high</p>
+              <p className="tabular-nums text-[11px] text-faint">Exposure risk</p>
+              <p className="tabular-nums text-[11px] text-red">Urgency high</p>
             </div>
           </div>
         </div>
 
-        <div className="mt-3 rounded-md border border-line bg-[#ffffff] p-2.5">
+        <div className="mt-3 rounded-md border border-line bg-surface p-2.5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[7.5px] text-faint">Inbound · 20:14</span>
-            <span className="font-mono text-[7.5px] text-red">risk query</span>
+            <span className="tabular-nums text-[11px] text-faint">Inbound · 20:14</span>
+            <span className="tabular-nums text-[11px] text-red">risk query</span>
           </div>
-          <p className="mt-1 text-[12px] text-ink">“who&apos;s jessica”</p>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-faint">
+          <p className="mt-1 text-[13px] text-ink">“who&apos;s jessica”</p>
+          <p className="mt-1 text-[12px] leading-relaxed text-faint">
             3 candidate entities · 1 cross-context match · safety check failed
           </p>
         </div>
@@ -93,7 +93,7 @@ export function IncidentDemo() {
           <button
             onClick={analyze}
             className={cn(
-              "flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[10.5px] transition-colors",
+              "flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] transition-colors",
               phase === "idle" || phase === "analyzing"
                 ? "border-ink/15 bg-ink/[0.05] text-ink hover:bg-ink/[0.08]"
                 : "border-green/25 bg-green/[0.05] text-green",
@@ -104,7 +104,7 @@ export function IncidentDemo() {
           </button>
           <button
             onClick={generate}
-            className="flex h-8 items-center gap-1.5 rounded-md border border-red/30 bg-red/10 px-2.5 text-[10.5px] text-red transition-colors hover:bg-red/15"
+            className="flex h-8 items-center gap-1.5 rounded-md border border-red/30 bg-red/10 px-2.5 text-[12px] text-red transition-colors hover:bg-red/15"
           >
             <MessageSquareText className="size-3" />
             Generate response
@@ -122,7 +122,7 @@ export function IncidentDemo() {
               <div className="mt-3 rounded-md border border-line bg-ground/80 p-2.5">
                 <div className="flex items-center gap-1.5">
                   <ShieldAlert className="size-3 text-amber" />
-                  <span className="font-mono text-[7.5px] text-faint">Inference analysis</span>
+                  <span className="tabular-nums text-[11px] text-faint">Inference analysis</span>
                 </div>
                 <div className="mt-1.5 space-y-1">
                   {incident.analysis.slice(0, Math.max(visibleLines, phase === "analyzed" || phase === "drafted" ? 3 : 0)).map((line) => (
@@ -130,13 +130,13 @@ export function IncidentDemo() {
                       key={line}
                       initial={reduce ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="text-[9.5px] leading-[1.55] text-muted"
+                      className="text-[11px] leading-[1.55] text-muted"
                     >
                       <span className="text-faint">· </span>
                       {line}
                     </motion.p>
                   ))}
-                  {phase === "analyzing" && <p className="font-mono text-[8px] text-amber">resolving entity graph…</p>}
+                  {phase === "analyzing" && <p className="tabular-nums text-[11px] text-amber">resolving entity graph…</p>}
                 </div>
               </div>
             </motion.div>
@@ -159,7 +159,7 @@ export function IncidentDemo() {
                       setStaged(false);
                     }}
                     className={cn(
-                      "rounded-full px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.08em] transition-colors",
+                      "rounded-full px-1.5 py-0.5 tabular-nums text-[11px] transition-colors",
                       draft === index ? "bg-ink/[0.09] text-ink" : "text-faint hover:text-muted",
                     )}
                   >
@@ -167,15 +167,15 @@ export function IncidentDemo() {
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-[8px] tabular-nums text-faint">
+              <span className="text-[11px] tabular-nums text-faint">
                 {incident.drafts[draft].confidence}% confidence · risk {incident.drafts[draft].risk}%
               </span>
             </div>
-            <p className="mt-1.5 text-[10.5px] leading-[1.6] text-ink/90">{incident.drafts[draft].text}</p>
+            <p className="mt-1.5 text-[12px] leading-[1.6] text-ink/90">{incident.drafts[draft].text}</p>
             <button
               onClick={() => setStaged(true)}
               className={cn(
-                "mt-2 flex h-7 w-full items-center justify-center gap-1.5 rounded border font-mono text-[8px] uppercase tracking-[0.1em] transition-colors",
+                "mt-2 flex h-7 w-full items-center justify-center gap-1.5 rounded border tabular-nums text-[11px] transition-colors",
                 staged
                   ? "border-green/25 bg-green/[0.05] text-green"
                   : "border-line text-muted hover:border-line-strong hover:text-ink",

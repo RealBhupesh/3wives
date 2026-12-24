@@ -236,9 +236,9 @@ function CalendarGrid({
 
   return (
     <div className="overflow-hidden rounded-md border border-line">
-      <div className="grid grid-cols-7 border-b border-line bg-[#ffffff]">
+      <div className="grid grid-cols-7 border-b border-line bg-surface">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((label) => (
-          <div key={label} className="px-1 py-1.5 text-center font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">
+          <div key={label} className="px-1 py-1.5 text-center tabular-nums text-[11px] text-faint">
             {label}
           </div>
         ))}
@@ -257,14 +257,14 @@ function CalendarGrid({
               onClick={() => onSelectDay(day)}
               aria-label={`Preview ${format(day, "EEEE, MMMM d")}, ${dayEvents.length} commitments`}
               className={cn(
-                "group flex min-h-[72px] flex-col items-stretch gap-1 bg-[#ffffff] px-1 py-1 text-left transition-colors hover:bg-[#f7f8fa] sm:min-h-[96px] sm:px-1.5 md:min-h-[108px]",
+                "group flex min-h-[72px] flex-col items-stretch gap-1 bg-surface px-1 py-1 text-left transition-colors hover:bg-[#f7f8fa] sm:min-h-[96px] sm:px-1.5 md:min-h-[108px]",
                 outside && "opacity-40",
               )}
             >
               <div className="flex items-center justify-between px-0.5">
                 <span
                   className={cn(
-                    "flex size-5 items-center justify-center rounded-full font-mono text-[9px] tabular-nums",
+                    "flex size-5 items-center justify-center rounded-full text-[11px] tabular-nums",
                     isToday(day)
                       ? "bg-accent font-medium text-white"
                       : "text-muted group-hover:text-ink",
@@ -276,7 +276,7 @@ function CalendarGrid({
                   <AlertTriangle className="size-2.5 text-red" aria-label="Collision on this day" />
                 ) : (
                   dayEvents.length > 0 && (
-                    <span className="font-mono text-[6.5px] uppercase tracking-[0.04em] text-faint">
+                    <span className="tabular-nums text-[11px] text-faint">
                       {dayEvents.length}
                     </span>
                   )
@@ -290,7 +290,7 @@ function CalendarGrid({
                     <span
                       key={event.id}
                       className={cn(
-                        "truncate rounded border px-1 py-[2px] text-[8px] leading-tight",
+                        "truncate rounded border px-1 py-[2px] text-[11px] leading-tight",
                         flagged && collisionEvents.has(event.id) ? "border-red/35 bg-red/[0.08] text-red" : KIND_CHIP[event.wifeId],
                       )}
                       style={{ borderLeftColor: wife?.palette.from, borderLeftWidth: 2 }}
@@ -300,7 +300,7 @@ function CalendarGrid({
                   );
                 })}
                 {dayEvents.length > 2 && (
-                  <span className="px-1 font-mono text-[6.5px] uppercase tracking-[0.04em] text-faint">
+                  <span className="px-1 tabular-nums text-[11px] text-faint">
                     +{dayEvents.length - 2} more
                   </span>
                 )}
@@ -379,10 +379,10 @@ function CalendarView() {
       {filteredWife && (
         <div className="flex items-center gap-2 rounded-md border border-line bg-ink/[0.02] px-3 py-2">
           <span className="size-1.5 rounded-full" style={{ background: wifeMap[filteredWife]?.palette.from }} />
-          <p className="font-mono text-[8.5px] uppercase tracking-[0.08em] text-muted">
+          <p className="tabular-nums text-[11px] text-muted">
             Linked context · {wifeMap[filteredWife]?.name} · all commitments still visible
           </p>
-          <span className="ml-auto font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+          <span className="ml-auto tabular-nums text-[11px] text-faint">
             calendar is a shared surface, not shared memory
           </span>
         </div>
@@ -411,13 +411,13 @@ function CalendarView() {
                 </Button>
               </div>
               <h2 className="text-[14px] font-medium tracking-[-0.02em] text-ink">{format(month, "MMMM yyyy")}</h2>
-              <span className="rounded border border-line px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+              <span className="rounded border border-line px-1.5 py-0.5 tabular-nums text-[11px] text-faint">
                 {monthEvents.length} commitments
               </span>
               <div className="ml-auto flex items-center gap-2">
                 <span className="hidden items-center gap-2 sm:flex">
                   {state.wives.map((wife) => (
-                    <span key={wife.id} className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.05em] text-faint">
+                    <span key={wife.id} className="flex items-center gap-1 tabular-nums text-[11px] text-faint">
                       <span className="size-1.5 rounded-full" style={{ background: wife.palette.from }} />
                       {wife.name}
                     </span>
@@ -480,12 +480,12 @@ function CalendarView() {
                   <item.icon className={cn("size-3.5", item.danger ? "text-red" : "text-faint")} />
                 </span>
                 <div>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{item.label}</p>
-                  <p className={cn("font-mono text-[16px] leading-tight tabular-nums", item.danger ? "text-red" : "text-ink")}>
+                  <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+                  <p className={cn("text-[16px] leading-tight tabular-nums", item.danger ? "text-red" : "text-ink")}>
                     {item.value}
                   </p>
                 </div>
-                <span className="ml-auto text-right font-mono text-[7px] uppercase tracking-[0.04em] text-faint">
+                <span className="ml-auto text-right tabular-nums text-[11px] text-faint">
                   {item.detail}
                 </span>
               </div>
@@ -498,7 +498,7 @@ function CalendarView() {
             kicker="Collision console"
             title="Unresolvable overlaps"
             action={
-              <span className={cn("font-mono text-[8px] uppercase tracking-[0.08em]", openCollisions.length ? "text-red" : "text-green")}>
+              <span className={cn("tabular-nums text-[11px]", openCollisions.length ? "text-red" : "text-green")}>
                 {openCollisions.length ? "action required" : "clear"}
               </span>
             }
@@ -527,14 +527,14 @@ function CalendarView() {
                     )}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className={cn("rounded border px-1.5 py-px font-mono text-[7px] uppercase tracking-[0.08em]", meta.className)}>
+                      <span className={cn("rounded border px-1.5 py-px tabular-nums text-[11px]", meta.className)}>
                         {meta.label}
                       </span>
-                      <span className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">
+                      <span className="tabular-nums text-[11px] text-faint">
                         {collision.overlapMins} min overlap
                       </span>
                       {highlighted && (
-                        <span className="ml-auto rounded border border-accent/30 bg-accent/[0.08] px-1 font-mono text-[6.5px] uppercase tracking-[0.06em] text-accent">
+                        <span className="ml-auto rounded border border-accent/30 bg-accent/[0.08] px-1 tabular-nums text-[11px] text-accent">
                           linked
                         </span>
                       )}
@@ -550,8 +550,8 @@ function CalendarView() {
                               style={{ background: wife?.palette.from }}
                             />
                             <div className="min-w-0">
-                              <p className="truncate text-[10.5px] text-ink">{event.title}</p>
-                              <p className="font-mono text-[7px] uppercase tracking-[0.04em] text-faint">
+                              <p className="truncate text-[12px] text-ink">{event.title}</p>
+                              <p className="tabular-nums text-[11px] text-faint">
                                 {wife?.name} · {format(new Date(event.start), "EEE MMM d, HH:mm")}
                               </p>
                             </div>
@@ -563,7 +563,7 @@ function CalendarView() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="h-7 flex-1 text-[10px]"
+                        className="h-7 flex-1 text-[12px]"
                         onClick={() => {
                           resolveCollision(collision.id, "reschedule");
                           toast.success("Secondary commitment moved 24 hours. No one was notified.");
@@ -574,7 +574,7 @@ function CalendarView() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 flex-1 text-[10px] text-red hover:text-red"
+                        className="h-7 flex-1 text-[12px] text-red hover:text-red"
                         onClick={() => {
                           resolveCollision(collision.id, "cancel");
                           toast.success("Secondary commitment declined. Apology drafted, not sent.");
@@ -601,14 +601,14 @@ function CalendarView() {
                   return (
                     <li key={event.id} className="flex items-center gap-2.5 px-3 py-2">
                       <span className="flex w-8 shrink-0 flex-col items-center rounded border border-line bg-ink/[0.02] py-1">
-                        <span className="font-mono text-[6.5px] uppercase text-faint">{format(new Date(event.start), "MMM")}</span>
-                        <span className="font-mono text-[11px] leading-none tabular-nums text-ink">
+                        <span className="tabular-nums text-[11px] text-faint">{format(new Date(event.start), "MMM")}</span>
+                        <span className="font-mono text-[12px] leading-none tabular-nums text-ink">
                           {format(new Date(event.start), "d")}
                         </span>
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[10.5px] text-ink">{event.title}</p>
-                        <p className="truncate font-mono text-[7px] uppercase tracking-[0.04em] text-faint">
+                        <p className="truncate text-[12px] text-ink">{event.title}</p>
+                        <p className="truncate tabular-nums text-[11px] text-faint">
                           {wife?.name} · {format(new Date(event.start), "HH:mm")} · {event.location}
                         </p>
                       </div>
@@ -629,8 +629,8 @@ function CalendarView() {
               <div key={label} className="flex items-start gap-2">
                 <span className="mt-1 size-1 shrink-0 rounded-full bg-accent/60" />
                 <div>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-muted">{label}</p>
-                  <p className="text-[9.5px] leading-relaxed text-faint">{detail}</p>
+                  <p className="tabular-nums text-[11px] text-muted">{label}</p>
+                  <p className="text-[11px] leading-relaxed text-faint">{detail}</p>
                 </div>
               </div>
             ))}
@@ -638,7 +638,7 @@ function CalendarView() {
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Fictional commitments · local calendar only · no invitations sent · no external calendars connected
       </p>
 
@@ -687,12 +687,12 @@ function CalendarView() {
                       <span className="mt-1 size-2 shrink-0 rounded-full" style={{ background: wife?.palette.from }} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <p className="truncate text-[11.5px] text-ink">{event.title}</p>
-                          <span className={cn("shrink-0 rounded border px-1 py-px font-mono text-[6.5px] uppercase tracking-[0.06em]", KIND_CHIP[event.wifeId])}>
+                          <p className="truncate text-[12px] text-ink">{event.title}</p>
+                          <span className={cn("shrink-0 rounded border px-1 py-px tabular-nums text-[11px]", KIND_CHIP[event.wifeId])}>
                             {wife?.name}
                           </span>
                         </div>
-                        <p className="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[7.5px] uppercase tracking-[0.04em] text-faint">
+                        <p className="mt-0.5 flex flex-wrap items-center gap-2 tabular-nums text-[11px] text-faint">
                           <span className="flex items-center gap-1">
                             <Clock3 className="size-2.5" />
                             {format(new Date(event.start), "HH:mm")} · {event.durationMins}m
@@ -703,7 +703,7 @@ function CalendarView() {
                           </span>
                           <span className="text-muted">{KIND_LABEL[event.kind]}</span>
                         </p>
-                        {event.notes && <p className="mt-1 text-[9.5px] leading-relaxed text-muted">{event.notes}</p>}
+                        {event.notes && <p className="mt-1 text-[11px] leading-relaxed text-muted">{event.notes}</p>}
                       </div>
                       <Button
                         variant="ghost"

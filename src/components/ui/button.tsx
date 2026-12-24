@@ -4,13 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13px] font-medium transition-all duration-200 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ground [&_svg]:pointer-events-none [&_svg]:shrink-0 active:translate-y-px",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[14px] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ground [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-ink text-ground hover:bg-ink/85",
-        accent: "bg-accent text-white hover:bg-accent-dim shadow-[0_1px_2px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.18)]",
-        outline: "border border-line-strong bg-ink/[0.02] text-ink hover:bg-ink/[0.06]",
+        accent: "bg-accent text-white hover:bg-accent-dim",
+        outline: "border border-line-strong bg-surface text-ink hover:bg-surface-2",
         ghost: "text-muted hover:bg-ink/[0.05] hover:text-ink",
         subtle: "bg-surface-2 text-ink border border-line hover:bg-surface-3",
         destructive: "bg-red text-white hover:bg-red/90",
@@ -19,8 +19,8 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-4 [&_svg]:size-4",
-        sm: "h-8 px-3 text-xs [&_svg]:size-3.5",
-        lg: "h-11 px-5 text-sm [&_svg]:size-4",
+        sm: "h-8 px-3 text-[13px] [&_svg]:size-3.5",
+        lg: "h-11 px-5 text-[15px] [&_svg]:size-4",
         xl: "h-12 px-6 text-sm [&_svg]:size-4",
         icon: "size-9 [&_svg]:size-4",
         iconSm: "size-7 [&_svg]:size-3.5",

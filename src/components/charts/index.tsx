@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -35,7 +35,17 @@ export function LineChart({
   const uid = useId().replace(/[:]/g, "");
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
-  const W = 720;
+  // Draw at the measured width so axis text keeps its real size on every screen.
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setW(Math.round(entry.contentRect.width));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const H = height;
   const pad = { l: compact ? 0 : 30, r: 8, t: 14, b: 24 };
   const min = domain[0];
@@ -51,6 +61,7 @@ export function LineChart({
     `${linePath(values)} L${xFor(count - 1)} ${H - pad.b} L${xFor(0)} ${H - pad.b} Z`;
 
   const ticks = 4;
+  const labelStep = Math.max(1, Math.ceil((count * 72) / W));
 
   return (
     <div ref={ref} className={cn("relative w-full", className)}>
@@ -85,7 +96,7 @@ export function LineChart({
             <g key={i}>
               <line x1={pad.l} x2={W - pad.r} y1={y} y2={y} stroke="rgba(11,13,18,0.055)" strokeWidth="1" />
               {!compact && (
-                <text x={pad.l - 8} y={y + 3} textAnchor="end" fontSize="9" fill="#8b909a" fontFamily="var(--font-geist-mono)">
+                <text x={pad.l - 8} y={y + 3} textAnchor="end" fontSize="11" fill="#6c6f78">
                   {Math.round(value)}
                 </text>
               )}
@@ -146,15 +157,14 @@ export function LineChart({
           ))}
 
         {labels.map((label, i) =>
-          i % (compact ? 4 : 2) === 0 || i === count - 1 ? (
+          i === count - 1 || (i % labelStep === 0 && count - 1 - i >= labelStep) ? (
             <text
               key={label + i}
               x={xFor(i)}
               y={H - 6}
               textAnchor={i === 0 ? "start" : i === count - 1 ? "end" : "middle"}
-              fontSize="9"
-              fill="#8b909a"
-              fontFamily="var(--font-geist-mono)"
+              fontSize="11"
+              fill="#6c6f78"
             >
               {label}
             </text>
@@ -169,15 +179,15 @@ export function LineChart({
             left: `${((pad.l + (hover * (W - pad.l - pad.r)) / Math.max(count - 1, 1)) / W) * 100}%`,
           }}
         >
-          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">{labels[hover]}</p>
+          <p className="tabular-nums text-[11px] text-faint">{labels[hover]}</p>
           <div className="mt-1.5 space-y-1">
             {series.map((s) => (
               <div key={s.key} className="flex items-center justify-between gap-4">
-                <span className="flex items-center gap-1.5 text-[11px] text-muted">
+                <span className="flex items-center gap-1.5 text-[12px] text-muted">
                   <span className="size-1.5 rounded-full" style={{ background: s.color }} />
                   {s.label}
                 </span>
-                <span className="font-mono text-[11px] tabular-nums text-ink">
+                <span className="font-mono text-[12px] tabular-nums text-ink">
                   {s.values[hover]}
                   {suffix}
                 </span>
@@ -215,7 +225,7 @@ export function Sparkline({
   const pts = values.map((v, i) => [(i * w) / (values.length - 1), height - 3 - ((v - min) / span) * (height - 6)]);
   const d = pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
   return (
-    <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} className={cn("block", className)} aria-hidden="true">
+    <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} preserveAspectRatio="none" className={cn("block", className)} aria-hidden="true">
       <defs>
         <linearGradient id={uid} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity="0.25" />
@@ -223,7 +233,7 @@ export function Sparkline({
         </linearGradient>
       </defs>
       {fill && <path d={`${d} L${w} ${height} L0 ${height} Z`} fill={`url(#${uid})`} />}
-      <path d={d} fill="none" stroke={color} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={color} strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -324,8 +334,8 @@ export function Donut({
         ))}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 text-center">
-        {centerValue && <span className="font-mono text-[20px] tabular-nums tracking-[-0.04em] text-ink">{centerValue}</span>}
-        {centerLabel && <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">{centerLabel}</span>}
+        {centerValue && <span className="text-[20px] tabular-nums tracking-[-0.04em] text-ink">{centerValue}</span>}
+        {centerLabel && <span className="tabular-nums text-[11px] text-faint">{centerLabel}</span>}
       </div>
     </div>
   );
@@ -373,7 +383,7 @@ export function GroupedBars({
               />
             ))}
             {hover === i && (
-              <div className="absolute -top-1 left-1/2 z-10 w-max -translate-x-1/2 rounded-sm border border-line-strong bg-surface-2 px-2 py-1 text-[10px] shadow-xl">
+              <div className="absolute -top-1 left-1/2 z-10 w-max -translate-x-1/2 rounded-sm border border-line-strong bg-surface-2 px-2 py-1 text-[12px] shadow-xl">
                 <span className="font-mono tabular-nums text-ink">
                   ${series.reduce((sum, s) => sum + s.values[i], 0)}
                   {suffix}
@@ -385,7 +395,7 @@ export function GroupedBars({
       </div>
       <div className="mt-2 flex gap-2">
         {labels.map((label, i) => (
-          <span key={label + i} className="flex-1 text-center font-mono text-[8.5px] uppercase tracking-[0.08em] text-faint">
+          <span key={label + i} className="flex-1 text-center tabular-nums text-[11px] text-faint">
             {label}
           </span>
         ))}
@@ -425,11 +435,11 @@ export function MiniBars({
                 background: isLast ? color : "rgba(11,13,18,0.14)",
               }}
             />
-            <span className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 rounded bg-surface-2 px-1 py-0.5 font-mono text-[9px] text-ink opacity-0 transition-opacity group-hover:opacity-100">
+            <span className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 rounded bg-surface-2 px-1 py-0.5 tabular-nums text-[11px] text-ink opacity-0 transition-opacity group-hover:opacity-100">
               {formatValue(value)}
             </span>
             {labels?.[i] && (
-              <span className="mt-1.5 text-center font-mono text-[8px] uppercase text-faint">{labels[i]}</span>
+              <span className="mt-1.5 text-center tabular-nums text-[11px] text-faint">{labels[i]}</span>
             )}
           </div>
         );

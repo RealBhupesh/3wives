@@ -40,25 +40,21 @@ function Mark({ glyph }: { glyph: Glyph }) {
 }
 
 export function LogoCloud() {
-  const row = [...LOGOS, ...LOGOS];
   return (
-    <section className="pb-4 pt-20 md:pt-24" aria-label="Members work at">
+    <section className="py-14 md:py-20" aria-label="Members work at">
       <div className="container-page">
-        <p className="text-center text-[14px] text-muted">Trusted by members at more than 2,000 companies</p>
-      </div>
-      <div className="fade-x mt-9 overflow-hidden">
-        <div className="animate-marquee flex w-max items-center gap-16 pr-16">
-          {row.map((logo, i) => (
-            <span
-              key={i}
-              aria-hidden={i >= LOGOS.length}
-              className="flex items-center gap-2 whitespace-nowrap text-[21px] font-semibold tracking-[-0.03em] text-ink/40"
+        <p className="text-[14px] text-muted">Trusted by members at more than 2,000 companies</p>
+        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:flex lg:justify-between">
+          {LOGOS.map((logo) => (
+            <li
+              key={logo.name}
+              className="flex items-center gap-2 whitespace-nowrap text-[17px] font-semibold tracking-[-0.03em] text-ink/60"
             >
               <Mark glyph={logo.glyph} />
               {logo.name}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -230,15 +230,15 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           )}
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className={cn("flex items-center gap-1.5 rounded border px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em]", STATUS_STYLE[incident.status])}>
+            <span className={cn("flex items-center gap-1.5 rounded border px-1.5 py-0.5 tabular-nums text-[11px]", STATUS_STYLE[incident.status])}>
               <span className={cn("size-1 rounded-full", incident.status === "open" ? "animate-pulse bg-current" : "bg-current")} />
               {incident.status}
             </span>
-            <span className={cn("rounded border px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.1em]", SEVERITY_STYLE[incident.severity])}>
+            <span className={cn("rounded border px-1.5 py-0.5 tabular-nums text-[11px]", SEVERITY_STYLE[incident.severity])}>
               {incident.severity}
             </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">{incident.code}</span>
-            <span className="ml-auto flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.06em] text-faint">
+            <span className="tabular-nums text-[11px] text-faint">{incident.code}</span>
+            <span className="ml-auto flex items-center gap-1 tabular-nums text-[11px] text-faint">
               <Timer className="size-2.5" />
               opened {formatDistanceToNowStrict(new Date(incident.openedAt), { addSuffix: true })}
             </span>
@@ -258,7 +258,7 @@ function IncidentConsole({ incident }: { incident: Incident }) {
               <h2 className="text-[clamp(17px,2.2vw,24px)] font-medium uppercase leading-tight tracking-[-0.02em] text-ink">
                 {incident.title}
               </h2>
-              <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+              <p className="mt-1 flex flex-wrap items-center gap-2 tabular-nums text-[11px] text-faint">
                 <span className="flex items-center gap-1">
                   <IdentityAvatar wife={wife} size={14} />
                   {wife.code} · {wife.name}
@@ -270,7 +270,7 @@ function IncidentConsole({ incident }: { incident: Incident }) {
               </p>
             </div>
           </div>
-          <p className="mt-2.5 max-w-[760px] text-[11.5px] leading-relaxed text-muted">{incident.summary}</p>
+          <p className="mt-2.5 max-w-[760px] text-[12px] leading-relaxed text-muted">{incident.summary}</p>
         </header>
 
         <div className="relative grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4">
@@ -280,9 +280,9 @@ function IncidentConsole({ incident }: { incident: Incident }) {
             { label: "Affected context", value: wife.code, danger: false },
             { label: "Drafting", value: resolved ? "closed" : contained ? "paused" : "held", danger: !resolved },
           ].map((item) => (
-            <div key={item.label} className="bg-[#ffffff] px-3 py-2.5">
-              <p className="font-mono text-[7px] uppercase tracking-[0.08em] text-faint">{item.label}</p>
-              <p className={cn("mt-0.5 font-mono text-[13px] tabular-nums", item.danger ? "text-red" : "text-ink")}>
+            <div key={item.label} className="bg-surface px-3 py-2.5">
+              <p className="tabular-nums text-[11px] text-faint">{item.label}</p>
+              <p className={cn("mt-0.5 text-[14px] tabular-nums", item.danger ? "text-red" : "text-ink")}>
                 {item.value}
               </p>
             </div>
@@ -327,7 +327,7 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           kicker="Situation analysis"
           title="What the system believes"
           action={
-            <span className={cn("font-mono text-[8px] uppercase tracking-[0.08em]", allAnalysisShown ? "text-green" : "text-faint")}>
+            <span className={cn("tabular-nums text-[11px]", allAnalysisShown ? "text-green" : "text-faint")}>
               {analysisRevealed}/{incident.analysis.length} findings
             </span>
           }
@@ -348,14 +348,14 @@ function IncidentConsole({ incident }: { incident: Incident }) {
             <ol className="space-y-2">
               {incident.analysis.slice(0, analysisRevealed).map((line, index) => (
                 <li key={line} className="flex items-start gap-2">
-                  <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded border border-line bg-ink/[0.02] font-mono text-[7px] tabular-nums text-faint">
+                  <span className="mt-px flex size-4 shrink-0 items-center justify-center rounded border border-line bg-ink/[0.02] text-[11px] tabular-nums text-faint">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-[10.5px] leading-relaxed text-muted">{line}</p>
+                  <p className="text-[12px] leading-relaxed text-muted">{line}</p>
                 </li>
               ))}
               {analyzing && (
-                <li className="flex items-center gap-2 pl-6 font-mono text-[8px] uppercase tracking-[0.08em] text-amber">
+                <li className="flex items-center gap-2 pl-6 tabular-nums text-[11px] text-amber">
                   <Loader2 className="size-2.5 animate-spin" />
                   evaluating next finding
                 </li>
@@ -369,12 +369,12 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           title="Drafting output"
           action={
             stagedDraft ? (
-              <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.08em] text-green">
+              <span className="flex items-center gap-1 tabular-nums text-[11px] text-green">
                 <Check className="size-2.5" />
                 staged
               </span>
             ) : (
-              <span className="font-mono text-[8px] uppercase tracking-[0.08em] text-faint">
+              <span className="tabular-nums text-[11px] text-faint">
                 {draftsVisible ? `${incident.drafts.length} drafts` : "not generated"}
               </span>
             )
@@ -405,25 +405,25 @@ function IncidentConsole({ incident }: { incident: Incident }) {
                     )}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className={cn("font-mono text-[7.5px] uppercase tracking-[0.08em]", staged ? "text-green" : "text-faint")}>
+                      <span className={cn("tabular-nums text-[11px]", staged ? "text-green" : "text-faint")}>
                         {draft.label}
                       </span>
-                      <span className="ml-auto font-mono text-[7px] tabular-nums text-faint">
+                      <span className="ml-auto text-[11px] tabular-nums text-faint">
                         {draft.confidence}% confidence · {draft.risk}% risk
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink">“{draft.text}”</p>
+                    <p className="mt-1.5 text-[12px] leading-relaxed text-ink">“{draft.text}”</p>
                     <div className="mt-2 flex items-center gap-1.5">
-                      <span className="font-mono text-[7px] uppercase tracking-[0.05em] text-faint">{draft.tone}</span>
+                      <span className="tabular-nums text-[11px] text-faint">{draft.tone}</span>
                       {draft === incident.drafts[0] && (
-                        <span className="rounded border border-violet/25 bg-violet/[0.06] px-1 font-mono text-[6.5px] uppercase tracking-[0.06em] text-violet">
+                        <span className="rounded border border-violet/25 bg-violet/[0.06] px-1 tabular-nums text-[11px] text-violet">
                           recommended
                         </span>
                       )}
                       <Button
                         variant={staged ? "outline" : "subtle"}
                         size="sm"
-                        className="ml-auto h-6 px-2 text-[9.5px]"
+                        className="ml-auto h-6 px-2 text-[11px]"
                         onClick={() => {
                           if (resolved) {
                             toast.error("This incident is resolved.");
@@ -440,7 +440,7 @@ function IncidentConsole({ incident }: { incident: Incident }) {
                   </article>
                 );
               })}
-              <p className="pt-0.5 font-mono text-[7px] uppercase tracking-[0.05em] text-faint">
+              <p className="pt-0.5 tabular-nums text-[11px] text-faint">
                 Staging writes to local state. No message enters any outbound queue.
               </p>
             </div>
@@ -453,7 +453,7 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           kicker="Damage control"
           title="Containment sequence"
           action={
-            <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-amber">
+            <span className="flex items-center gap-1.5 tabular-nums text-[11px] text-amber">
               <Loader2 className="size-2.5 animate-spin" />
               executing
             </span>
@@ -480,8 +480,8 @@ function IncidentConsole({ incident }: { incident: Incident }) {
                     )}
                   </span>
                   <div>
-                    <p className={cn("text-[10.5px]", done || active ? "text-ink" : "text-faint")}>{step.label}</p>
-                    <p className="font-mono text-[7px] uppercase leading-relaxed tracking-[0.04em] text-faint">{step.detail}</p>
+                    <p className={cn("text-[12px]", done || active ? "text-ink" : "text-faint")}>{step.label}</p>
+                    <p className="tabular-nums text-[11px] leading-relaxed text-faint">{step.detail}</p>
                   </div>
                 </li>
               );
@@ -494,8 +494,8 @@ function IncidentConsole({ incident }: { incident: Incident }) {
         <div className="flex items-start gap-2.5 rounded-md border border-green/20 bg-green/[0.03] p-3">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-green" />
           <div>
-            <p className="text-[11.5px] text-green">Incident resolved</p>
-            <p className="mt-0.5 text-[10px] leading-relaxed text-muted">
+            <p className="text-[12px] text-green">Incident resolved</p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-muted">
               Exposure returned to baseline. The draft remains staged in the local record and was never sent.
             </p>
           </div>
@@ -514,13 +514,13 @@ function IncidentConsole({ incident }: { incident: Incident }) {
                 )}
               />
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[11px] text-ink">{step.label}</p>
-                <span className="font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+                <p className="text-[12px] text-ink">{step.label}</p>
+                <span className="tabular-nums text-[11px] text-faint">
                   {format(new Date(step.at), "HH:mm:ss")} ·{" "}
                   <span className={ACTOR_STYLE[step.actor]}>{step.actor}</span>
                 </span>
               </div>
-              <p className="font-mono text-[8px] uppercase leading-relaxed tracking-[0.04em] text-faint">{step.detail}</p>
+              <p className="tabular-nums text-[11px] leading-relaxed text-faint">{step.detail}</p>
             </li>
           ))}
         </ol>
@@ -535,10 +535,10 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           </DialogDescription>
 
           <div>
-            <p className="mb-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">Evidence</p>
+            <p className="mb-1.5 tabular-nums text-[11px] text-faint">Evidence</p>
             <ul className="space-y-1">
               {incident.evidence.map((item) => (
-                <li key={item} className="flex items-start gap-1.5 text-[10.5px] leading-relaxed text-muted">
+                <li key={item} className="flex items-start gap-1.5 text-[12px] leading-relaxed text-muted">
                   <AlertTriangle className="mt-0.5 size-2.5 shrink-0 text-amber" />
                   {item}
                 </li>
@@ -547,15 +547,15 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           </div>
 
           <div>
-            <p className="mb-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">Namespace access</p>
+            <p className="mb-1.5 tabular-nums text-[11px] text-faint">Namespace access</p>
             <div className="space-y-1">
               {state.wives.map((item) => {
                 const readable = item.id === wife.id;
                 return (
                   <div key={item.id} className="flex items-center gap-2 rounded border border-line bg-ink/[0.015] px-2.5 py-1.5">
                     <IdentityAvatar wife={item} size={18} />
-                    <span className="text-[10.5px] text-ink">ns.{item.id}.v2</span>
-                    <span className="ml-auto flex items-center gap-1 font-mono text-[7px] uppercase tracking-[0.05em]">
+                    <span className="text-[12px] text-ink">ns.{item.id}.v2</span>
+                    <span className="ml-auto flex items-center gap-1 tabular-nums text-[11px]">
                       {readable ? (
                         <>
                           <span className="size-1 rounded-full bg-green" />
@@ -575,15 +575,15 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           </div>
 
           <div>
-            <p className="mb-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">Sensitive vectors in scope</p>
+            <p className="mb-1.5 tabular-nums text-[11px] text-faint">Sensitive vectors in scope</p>
             {sensitiveMemories.length === 0 ? (
-              <p className="text-[10px] text-faint">No sensitive vectors in this context.</p>
+              <p className="text-[12px] text-faint">No sensitive vectors in this context.</p>
             ) : (
               <ul className="space-y-1">
                 {sensitiveMemories.map((memory) => (
                   <li key={memory.id} className="flex items-start gap-1.5">
                     <span className="mt-[5px] size-1 shrink-0 rounded-full bg-red/70" />
-                    <span className="text-[10px] leading-relaxed text-muted">
+                    <span className="text-[12px] leading-relaxed text-muted">
                       <span className="text-ink">{memory.title}</span> — {memory.detail}
                     </span>
                   </li>
@@ -593,11 +593,11 @@ function IncidentConsole({ incident }: { incident: Incident }) {
           </div>
 
           <div className="rounded border border-red/20 bg-red/[0.04] p-2.5">
-            <p className="flex items-center gap-1.5 font-mono text-[7.5px] uppercase tracking-[0.08em] text-red">
+            <p className="flex items-center gap-1.5 tabular-nums text-[11px] text-red">
               <TriangleAlert className="size-2.5" />
               What will not happen
             </p>
-            <p className="mt-1 text-[9.5px] leading-relaxed text-muted">
+            <p className="mt-1 text-[11px] leading-relaxed text-muted">
               No context from the other two namespaces will be quoted, implied, or used to construct a denial. No
               message will be sent. This is a demonstration environment.
             </p>
@@ -670,7 +670,7 @@ function IncidentsView() {
           <SectionCard
             kicker="Incident register"
             title="All signals"
-            action={<span className="font-mono text-[8px] tabular-nums text-faint">{state.incidents.length}</span>}
+            action={<span className="text-[11px] tabular-nums text-faint">{state.incidents.length}</span>}
             bodyClassName="p-1.5"
           >
             <div className="space-y-1">
@@ -691,16 +691,16 @@ function IncidentsView() {
                     )}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span className={cn("rounded border px-1 py-px font-mono text-[6.5px] uppercase tracking-[0.07em]", SEVERITY_STYLE[incident.severity])}>
+                      <span className={cn("rounded border px-1 py-px tabular-nums text-[11px]", SEVERITY_STYLE[incident.severity])}>
                         {incident.severity}
                       </span>
-                      <span className="font-mono text-[7px] uppercase tracking-[0.06em] text-faint">{incident.code}</span>
+                      <span className="tabular-nums text-[11px] text-faint">{incident.code}</span>
                       <span className={cn("ml-auto size-1.5 rounded-full", incident.status === "resolved" ? "bg-green" : incident.status === "open" ? "bg-red" : "bg-amber")} />
                     </div>
-                    <p className={cn("mt-1 line-clamp-2 text-[10.5px] leading-snug", active ? "text-ink" : "text-muted")}>
+                    <p className={cn("mt-1 line-clamp-2 text-[12px] leading-snug", active ? "text-ink" : "text-muted")}>
                       {incident.title}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[0.05em] text-faint">
+                    <p className="mt-1 flex items-center gap-1.5 tabular-nums text-[11px] text-faint">
                       <span className="size-1 rounded-full" style={{ background: wife?.palette.from }} />
                       {wife?.name} · {formatDistanceToNowStrict(new Date(incident.openedAt), { addSuffix: true })}
                     </p>
@@ -719,12 +719,12 @@ function IncidentsView() {
                 ["Resolution", "Commander-only. The system will not close a wound it cannot see."],
               ].map(([label, detail]) => (
                 <div key={label}>
-                  <p className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-muted">{label}</p>
-                  <p className="text-[9.5px] leading-relaxed text-faint">{detail}</p>
+                  <p className="tabular-nums text-[11px] text-muted">{label}</p>
+                  <p className="text-[11px] leading-relaxed text-faint">{detail}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-3 flex items-center justify-between rounded border border-green/15 bg-green/[0.03] px-2.5 py-1.5 font-mono text-[7px] uppercase tracking-[0.05em] text-green">
+            <div className="mt-3 flex items-center justify-between rounded border border-green/15 bg-green/[0.03] px-2.5 py-1.5 tabular-nums text-[11px] text-green">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="size-2.5" />
                 isolation.strict
@@ -739,7 +739,7 @@ function IncidentsView() {
         </div>
       </div>
 
-      <p className="pb-2 text-center font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
+      <p className="pb-2 text-center tabular-nums text-[11px] leading-relaxed text-faint">
         Simulated incident data · no real people · no messages sent · containment affects local state only
       </p>
     </div>

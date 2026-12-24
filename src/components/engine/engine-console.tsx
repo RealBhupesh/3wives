@@ -94,12 +94,12 @@ export function EngineConsole() {
 
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 lg:grid-cols-[360px_1fr]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[360px_1fr]">
         {/* Composer */}
-        <div className="rounded-lg border border-line bg-[#ffffff]">
+        <div className="rounded-lg border border-line bg-surface">
           <div className="flex h-10 items-center justify-between border-b border-line px-3.5">
-            <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">Request composer</span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">manual</span>
+            <span className="tabular-nums text-[11px] text-muted">Request composer</span>
+            <span className="tabular-nums text-[11px] text-faint">manual</span>
           </div>
           <div className="p-3.5">
             <p className="mono-label">Route to</p>
@@ -120,7 +120,7 @@ export function EngineConsole() {
                   )}
                 >
                   <IdentityAvatar wife={item} size={24} ring={false} />
-                  <span className="text-[10px] text-muted">{item.name}</span>
+                  <span className="text-[12px] text-muted">{item.name}</span>
                 </button>
               ))}
             </div>
@@ -129,7 +129,7 @@ export function EngineConsole() {
               <label htmlFor="engine-message" className="mono-label">
                 Incoming message
               </label>
-              <span className="font-mono text-[8px] tabular-nums text-faint">{message.length}/240</span>
+              <span className="text-[11px] tabular-nums text-faint">{message.length}/240</span>
             </div>
             <textarea
               id="engine-message"
@@ -140,7 +140,7 @@ export function EngineConsole() {
                 if (status !== "running") reset();
               }}
               rows={4}
-              className="mt-2 w-full resize-none rounded-md border border-line bg-ink/[0.025] p-2.5 text-[12px] leading-relaxed text-ink placeholder:text-faint focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
+              className="mt-2 w-full resize-none rounded-md border border-line bg-ink/[0.025] p-2.5 text-[13px] leading-relaxed text-ink placeholder:text-faint focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40"
               placeholder="Type an incoming message…"
             />
             <div className="mt-1.5 flex flex-wrap gap-1">
@@ -151,7 +151,7 @@ export function EngineConsole() {
                     setMessage(prompt);
                     reset();
                   }}
-                  className="rounded-full border border-line px-2 py-0.5 text-[9px] text-faint transition-colors hover:border-line-strong hover:text-ink"
+                  className="rounded-full border border-line px-2 py-0.5 text-[11px] text-faint transition-colors hover:border-line-strong hover:text-ink"
                 >
                   {prompt}
                 </button>
@@ -166,8 +166,8 @@ export function EngineConsole() {
                 ["Drafting policy", "Approval required"],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">{label}</span>
-                  <span className="truncate font-mono text-[8.5px] text-muted">{value}</span>
+                  <span className="tabular-nums text-[11px] text-faint">{label}</span>
+                  <span className="truncate tabular-nums text-[11px] text-muted">{value}</span>
                 </div>
               ))}
             </div>
@@ -190,20 +190,20 @@ export function EngineConsole() {
                 </>
               )}
             </Button>
-            <p className="mt-2 text-center font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+            <p className="mt-2 text-center tabular-nums text-[11px] text-faint">
               No external send · demo environment
             </p>
           </div>
         </div>
 
         {/* Pipeline */}
-        <div className="rounded-lg border border-line bg-[#ffffff]">
+        <div className="rounded-lg border border-line bg-surface">
           <div className="flex h-10 items-center justify-between border-b border-line px-3.5">
-            <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">Inference pipeline</span>
+            <span className="tabular-nums text-[11px] text-muted">Inference pipeline</span>
             <div className="flex items-center gap-2">
               <span
                 className={cn(
-                  "font-mono text-[8px] uppercase tracking-[0.1em]",
+                  "tabular-nums text-[11px]",
                   status === "done" ? "text-green" : status === "running" ? "text-accent" : "text-faint",
                 )}
               >
@@ -232,12 +232,12 @@ export function EngineConsole() {
                     >
                       <span
                         className={cn(
-                          "relative z-10 flex size-[22px] shrink-0 items-center justify-center rounded-full border font-mono text-[8px] transition-colors",
+                          "relative z-10 flex size-[22px] shrink-0 items-center justify-center rounded-full border tabular-nums text-[11px] transition-colors",
                           isActive
                             ? "border-accent/60 bg-accent/15 text-accent"
                             : isComplete
                               ? "border-green/30 bg-green/[0.08] text-green"
-                              : "border-line bg-[#ffffff] text-faint",
+                              : "border-line bg-surface text-faint",
                         )}
                       >
                         {isActive ? (
@@ -252,17 +252,17 @@ export function EngineConsole() {
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={cn(
-                              "truncate text-[11.5px]",
+                              "truncate text-[12px]",
                               isActive || isSelected ? "text-ink" : "text-muted",
                             )}
                           >
                             {item.name}
                           </span>
-                          <span className="shrink-0 font-mono text-[7.5px] tabular-nums uppercase tracking-[0.05em] text-faint">
+                          <span className="shrink-0 text-[11px] tabular-nums text-faint">
                             {item.latency}ms
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[0.06em] text-faint">
+                        <p className="mt-0.5 truncate tabular-nums text-[11px] text-faint">
                           {isActive ? "processing now" : isComplete ? "pass" : item.short}
                         </p>
                       </div>
@@ -274,10 +274,10 @@ export function EngineConsole() {
             </ol>
 
             <div className="mt-2 flex items-center justify-between border-t border-line px-1 pt-2.5">
-              <span className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">
+              <span className="tabular-nums text-[11px] text-faint">
                 total latency {totalMs > 0 ? `${totalMs}ms` : "—"}
               </span>
-              <span className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.1em] text-green">
+              <span className="flex items-center gap-1 tabular-nums text-[11px] text-green">
                 <Lock className="size-2.5" />
                 single namespace
               </span>
@@ -287,14 +287,14 @@ export function EngineConsole() {
       </div>
 
       {/* Trace log */}
-      <div className="overflow-hidden rounded-lg border border-line bg-[#ffffff]">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
         <div className="flex h-8 items-center justify-between border-b border-line px-3.5">
-          <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-faint">trace.log</span>
-          <span className="font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+          <span className="tabular-nums text-[11px] text-faint">trace.log</span>
+          <span className="tabular-nums text-[11px] text-faint">
             {logs.length ? `${logs.length} events` : "idle"}
           </span>
         </div>
-        <div className="h-[76px] overflow-y-auto p-2.5 font-mono text-[9px] leading-[1.7] slim-scroll">
+        <div className="h-[76px] overflow-y-auto p-2.5 tabular-nums text-[11px] leading-[1.7] slim-scroll">
           {logs.length === 0 ? (
             <p className="text-faint">
               <span className="text-muted">$</span> engine.ready — run inference to stream the trace.
@@ -309,53 +309,53 @@ export function EngineConsole() {
         </div>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-[1fr_400px]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_400px]">
         {/* Inspector */}
-        <div className="rounded-lg border border-line bg-[#ffffff] p-4">
+        <div className="rounded-lg border border-line bg-surface p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-mono text-[8px] uppercase tracking-[0.13em] text-faint">Stage inspector</p>
+              <p className="tabular-nums text-[11px] text-faint">Stage inspector</p>
               <h2 className="mt-1.5 text-[17px] font-medium tracking-[-0.02em]">{stage.name}</h2>
             </div>
-            <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
+            <span className="rounded-full border border-line px-2 py-0.5 tabular-nums text-[11px] text-muted">
               stage {String(ENGINE_STAGES.findIndex((s) => s.id === stage.id) + 1).padStart(2, "0")} / 08
             </span>
           </div>
-          <p className="mt-3 max-w-[600px] text-[12px] leading-[1.65] text-muted">{stage.description}</p>
+          <p className="mt-3 max-w-[600px] text-[13px] leading-[1.65] text-muted">{stage.description}</p>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <div className="rounded-md border border-line bg-ground/60 p-2.5">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">Model</p>
-              <p className="mt-1 font-mono text-[10px] text-ink">{stage.model}</p>
+              <p className="tabular-nums text-[11px] text-faint">Model</p>
+              <p className="mt-1 tabular-nums text-[12px] text-ink">{stage.model}</p>
             </div>
             <div className="rounded-md border border-line bg-ground/60 p-2.5">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">Latency budget</p>
-              <p className="mt-1 font-mono text-[10px] text-ink">{stage.latency}ms</p>
+              <p className="tabular-nums text-[11px] text-faint">Latency budget</p>
+              <p className="mt-1 tabular-nums text-[12px] text-ink">{stage.latency}ms</p>
             </div>
             <div className="rounded-md border border-line bg-ground/60 p-2.5">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">Input</p>
-              <p className="mt-1 font-mono text-[9.5px] text-muted">{stage.input}</p>
+              <p className="tabular-nums text-[11px] text-faint">Input</p>
+              <p className="mt-1 tabular-nums text-[11px] text-muted">{stage.input}</p>
             </div>
             <div className="rounded-md border border-line bg-ground/60 p-2.5">
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-faint">Output</p>
-              <p className="mt-1 font-mono text-[9.5px] text-muted">{stage.output}</p>
+              <p className="tabular-nums text-[11px] text-faint">Output</p>
+              <p className="mt-1 tabular-nums text-[11px] text-muted">{stage.output}</p>
             </div>
           </div>
 
           <div className="mt-2 flex items-start gap-2 rounded-md border border-green/20 bg-green/[0.035] p-2.5">
             <ShieldCheck className="mt-[1px] size-3.5 shrink-0 text-green" />
             <div>
-              <p className="font-mono text-[7.5px] uppercase tracking-[0.1em] text-green">Guard</p>
-              <p className="mt-0.5 text-[10px] leading-relaxed text-muted">{stage.guard}</p>
+              <p className="tabular-nums text-[11px] text-green">Guard</p>
+              <p className="mt-0.5 text-[12px] leading-relaxed text-muted">{stage.guard}</p>
             </div>
           </div>
         </div>
 
         {/* Output */}
-        <div className="flex flex-col rounded-lg border border-line bg-[#ffffff]">
+        <div className="flex flex-col rounded-lg border border-line bg-surface">
           <div className="flex h-10 items-center justify-between border-b border-line px-3.5">
-            <span className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">Response preview</span>
-            <span className="flex items-center gap-1 font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+            <span className="tabular-nums text-[11px] text-muted">Response preview</span>
+            <span className="flex items-center gap-1 tabular-nums text-[11px] text-faint">
               <Lock className="size-2.5" />
               no send
             </span>
@@ -368,8 +368,8 @@ export function EngineConsole() {
                   <CircleDashed className="size-5 text-faint" />
                 </span>
                 <div>
-                  <p className="text-[12px] text-muted">No inference yet</p>
-                  <p className="mt-1 max-w-[230px] text-[10.5px] leading-relaxed text-faint">
+                  <p className="text-[13px] text-muted">No inference yet</p>
+                  <p className="mt-1 max-w-[230px] text-[12px] leading-relaxed text-faint">
                     Run the pipeline to resolve the message and generate a grounded draft.
                   </p>
                 </div>
@@ -384,7 +384,7 @@ export function EngineConsole() {
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
                   <Loader2 className="size-3 animate-spin text-accent" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-accent">
+                  <span className="tabular-nums text-[11px] text-accent">
                     generating · stage {current + 1}/8
                   </span>
                 </div>
@@ -403,19 +403,19 @@ export function EngineConsole() {
                   className="space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-green">draft · verified</span>
-                    <span className="font-mono text-[8px] tabular-nums text-faint">{result.latencyMs}ms total</span>
+                    <span className="tabular-nums text-[11px] text-green">draft · verified</span>
+                    <span className="text-[11px] tabular-nums text-faint">{result.latencyMs}ms total</span>
                   </div>
                   <div className="rounded-md border border-accent/25 bg-accent/[0.045] p-3">
                     <div className="flex items-center gap-2 border-b border-accent/15 pb-2">
                       <IdentityAvatar wife={wife} size={20} />
-                      <span className="text-[10px] text-ink">To {wife.name}</span>
-                      <span className="ml-auto font-mono text-[7.5px] uppercase tracking-[0.08em] text-accent">
+                      <span className="text-[12px] text-ink">To {wife.name}</span>
+                      <span className="ml-auto tabular-nums text-[11px] text-accent">
                         {result.intent}
                       </span>
                     </div>
-                    <p className="mt-2 text-[11.5px] leading-[1.6] text-ink">{result.text}</p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-accent/15 pt-2 font-mono text-[7.5px] uppercase tracking-[0.06em]">
+                    <p className="mt-2 text-[12px] leading-[1.6] text-ink">{result.text}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-accent/15 pt-2 tabular-nums text-[11px]">
                       <span className="text-muted">{result.confidence}% confidence</span>
                       <span className="text-green">{result.styleMatch}% style</span>
                       <span className={result.risk > 40 ? "text-red" : "text-muted"}>{result.risk}% risk</span>
@@ -428,8 +428,8 @@ export function EngineConsole() {
                       <div className="mt-1.5 space-y-1">
                         {result.alternatives.map((alt) => (
                           <div key={alt.label} className="rounded border border-line bg-ink/[0.015] px-2 py-1.5">
-                            <p className="font-mono text-[7px] uppercase tracking-[0.08em] text-faint">{alt.label}</p>
-                            <p className="mt-0.5 text-[10px] leading-snug text-muted">{alt.text}</p>
+                            <p className="tabular-nums text-[11px] text-faint">{alt.label}</p>
+                            <p className="mt-0.5 text-[12px] leading-snug text-muted">{alt.text}</p>
                           </div>
                         ))}
                       </div>
@@ -460,7 +460,7 @@ export function EngineConsole() {
                       <X />
                     </Button>
                   </div>
-                  <p className="text-center font-mono text-[7.5px] uppercase tracking-[0.08em] text-faint">
+                  <p className="text-center tabular-nums text-[11px] text-faint">
                     staging only · no external integration
                   </p>
                 </motion.div>
@@ -471,7 +471,7 @@ export function EngineConsole() {
           {result && status === "done" && result.risk > 40 && (
             <div className="flex items-start gap-2 border-t border-red/20 bg-red/[0.04] p-2.5">
               <ShieldAlert className="mt-[1px] size-3.5 shrink-0 text-red" />
-              <p className="text-[9.5px] leading-snug text-muted">
+              <p className="text-[11px] leading-snug text-muted">
                 Risk elevated. Review the <span className="text-red">safety check</span> stage before approval.
               </p>
             </div>
@@ -482,11 +482,11 @@ export function EngineConsole() {
       <div className="flex flex-col gap-2 rounded-lg border border-line bg-ink/[0.015] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <Brain className="size-3.5 text-violet" />
-          <span className="text-[10.5px] text-muted">
+          <span className="text-[12px] text-muted">
             This simulation runs the same deterministic stage sequence used by the dashboard, with seeded demo data.
           </span>
         </div>
-        <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+        <span className="flex items-center gap-1 tabular-nums text-[11px] text-faint">
           <ArrowRight className="size-3" />
           <Sparkles className="size-3 text-accent" />
           3 candidates generated

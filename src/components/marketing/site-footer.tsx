@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { LogoMark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 
 const COLUMNS = [
   {
@@ -43,36 +42,30 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ground">
-      <div className="container-page relative">
-        <div className="grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr] lg:py-20">
+    <footer className="border-t border-line bg-surface-2">
+      <div className="container-page">
+        <div className="grid gap-12 py-14 lg:grid-cols-[1fr_2fr] lg:py-16">
           <div>
-            <LogoMark />
-            <p className="heading mt-6 max-w-[330px] text-[26px] leading-[1.1] text-ink">
-              Love is complicated.
-              <br />
-              <span className="text-muted">Infrastructure shouldn&apos;t be.</span>
+            <Logo className="w-fit" />
+            <p className="mt-4 max-w-[260px] text-[15px] leading-relaxed text-muted">
+              Love is complicated. Infrastructure shouldn&apos;t be.
             </p>
-            <div className="mt-8">
-              <span className="inline-flex items-center gap-2 text-[13px] text-muted"><span className="status-dot text-green" />All systems operational</span>
-            </div>
-            <p className="mt-3 text-[11.5px] leading-relaxed text-faint">
-              Uptime 99.99% · p50 latency 286ms
-              <br />
-              Namespaces 3 · Cross-context reads 0
+            <p className="mt-6 flex items-center gap-2 text-[14px] text-muted">
+              <span className="size-2 rounded-full bg-green" />
+              All systems operational
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {COLUMNS.map((column) => (
               <div key={column.title}>
-                <p className="mono-label">{column.title}</p>
-                <ul className="mt-4 space-y-2.5">
+                <p className="text-[14px] font-medium">{column.title}</p>
+                <ul className="mt-3 space-y-1">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="inline-flex items-center gap-1 text-[12.5px] text-muted transition-colors hover:text-ink"
+                        className="inline-block py-1 text-[14px] text-muted transition-colors hover:text-ink"
                       >
                         {link.label}
                       </Link>
@@ -84,32 +77,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <p
-          aria-hidden
-          className="display -mb-[0.2em] select-none text-center text-[clamp(96px,27vw,400px)] leading-[0.8] text-ink/[0.06]"
-        >
-          3wives
-        </p>
-        <div className="relative flex flex-col gap-4 border-t border-line bg-white py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[11px] text-faint">
-            © 2026 3Wives AI, Inc. A demonstration environment. Fictional profiles, conversations
-            and calendars. No external messaging integrations, no messages are sent.
+        <div className="flex flex-col gap-4 border-t border-line py-6 text-[13px] text-faint sm:flex-row sm:items-start sm:justify-between">
+          <p className="max-w-[680px] leading-relaxed">
+            © 2026 3Wives AI, Inc. A demonstration environment with fictional profiles, conversations and calendars. No
+            external messaging integrations, and no messages are sent.
           </p>
-          <div className="flex items-center gap-5 text-[11.5px] text-faint">
-            <Link href="/pricing" className="transition-colors hover:text-ink">
-              Terms
-            </Link>
-            <Link href="/pricing" className="transition-colors hover:text-ink">
-              Privacy
-            </Link>
-            <a
-              href="mailto:sales@3wives.ai?subject=Enterprise%20relationship%20infrastructure"
-              className="inline-flex items-center gap-1 transition-colors hover:text-ink"
-            >
-              Contact
-              <ArrowUpRight className="size-3" />
-            </a>
-          </div>
+          <a href="mailto:sales@3wives.ai" className="shrink-0 transition-colors hover:text-ink">
+            sales@3wives.ai
+          </a>
         </div>
       </div>
     </footer>

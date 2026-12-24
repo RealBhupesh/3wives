@@ -40,7 +40,7 @@ const Slider = React.forwardRef<
     <SliderPrimitive.Track className="relative h-[3px] w-full grow overflow-hidden rounded-full bg-ink/10">
       <SliderPrimitive.Range className="absolute h-full bg-accent" />
     </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block size-[13px] rounded-full border border-accent/60 bg-ink transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:pointer-events-none disabled:opacity-50" />
+    <SliderPrimitive.Thumb className="block size-4 rounded-full border-2 border-accent bg-white transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ground disabled:pointer-events-none disabled:opacity-50" />
   </SliderPrimitive.Root>
 ));
 Slider.displayName = SliderPrimitive.Root.displayName;
@@ -74,7 +74,7 @@ const TooltipContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 max-w-[260px] rounded-md border border-line-strong bg-surface-2 px-2.5 py-1.5 text-[11.5px] leading-relaxed text-ink shadow-xl",
+        "z-50 max-w-[260px] rounded-md border border-line-strong bg-surface-2 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink shadow-xl",
         className,
       )}
       {...props}

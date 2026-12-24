@@ -33,7 +33,7 @@ const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-[12.5px] text-muted outline-none transition-colors focus:bg-ink/[0.06] focus:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-[5px] px-2.5 py-1.5 text-[13px] text-muted outline-none transition-colors focus:bg-ink/[0.06] focus:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       inset && "pl-8",
       className,
     )}
@@ -48,7 +48,7 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn("px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-faint", className)}
+    className={cn("px-2.5 py-1.5 tabular-nums text-[11px] text-faint", className)}
     {...props}
   />
 ));
@@ -70,7 +70,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
     ref={ref}
     checked={checked}
     className={cn(
-      "relative flex cursor-pointer select-none items-center gap-2 rounded-[5px] py-1.5 pl-8 pr-2.5 text-[12.5px] text-muted outline-none transition-colors focus:bg-ink/[0.06] focus:text-ink",
+      "relative flex cursor-pointer select-none items-center gap-2 rounded-[5px] py-1.5 pl-8 pr-2.5 text-[13px] text-muted outline-none transition-colors focus:bg-ink/[0.06] focus:text-ink",
       className,
     )}
     {...props}
