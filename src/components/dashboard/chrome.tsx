@@ -207,7 +207,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-ground">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[238px] flex-col border-r border-line bg-surface px-3 py-4 lg:flex">
         <Link href="/dashboard" className="flex items-center gap-2.5 px-2" aria-label="3Wives AI command center">
-          <LogoMark />
+          <LogoMark tone="ink" />
           <span className="flex flex-col">
             <span className="flex items-baseline gap-1.5">
               <span className="text-[14px] font-semibold tracking-[-0.03em] text-ink">3Wives</span>
@@ -259,7 +259,7 @@ export function DashboardChrome({ children }: { children: React.ReactNode }) {
             <SheetContent side="left" className="w-[286px] bg-surface px-3 py-4">
               <SheetTitle>Dashboard navigation</SheetTitle>
               <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-2">
-                <LogoMark />
+                <LogoMark tone="ink" />
                 <span className="text-[14px] font-semibold tracking-[-0.03em]">3Wives AI</span>
               </Link>
               <div className="mt-5 flex-1 overflow-y-auto slim-scroll">

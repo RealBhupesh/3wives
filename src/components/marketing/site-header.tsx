@@ -5,15 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { AnnouncementBar } from "./announcement-bar";
+import { PillLink } from "./section";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/#product", label: "Product" },
-  { href: "/engine", label: "Engine" },
-  { href: "/#customers", label: "Customers" },
+  { href: "/engine", label: "How it works" },
+  { href: "/#security", label: "Security" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -32,51 +32,36 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        scrolled && "-translate-y-9",
+        "fixed inset-x-0 top-0 z-40 border-b bg-ground/90 backdrop-blur-lg transition-colors duration-300",
+        scrolled ? "border-line" : "border-transparent",
       )}
     >
-      <AnnouncementBar />
-      <div
-        className={cn(
-          "border-b bg-white/90 backdrop-blur-lg transition-colors duration-300",
-          scrolled ? "border-line" : "border-transparent",
-        )}
-      >
-      <div className="container-page flex h-16 items-center justify-between gap-6">
-        <div className="flex items-center gap-9">
+      <div className="mx-auto flex h-16 w-[calc(100%-32px)] max-w-[1280px] items-center justify-between gap-6 md:w-[calc(100%-80px)] md:px-4">
+        <div className="flex items-center gap-8">
           <Logo />
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-            {LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-md px-3 py-2 text-[14px] font-medium transition-colors hover:text-ink",
-                    active ? "text-ink" : "text-muted",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+          <nav aria-label="Primary" className="hidden items-center md:flex">
+            {LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className="rounded-full px-3 py-1.5 text-[15px] tracking-[-0.01em] transition-colors hover:bg-ink/[0.05] aria-[current=page]:bg-ink/[0.05]"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
         </div>
 
-        <div className="hidden items-center gap-1 md:flex">
-          <Button asChild variant="ghost" className="text-[14px]">
-            <Link href="/dashboard">Sign in</Link>
-          </Button>
-          <Button asChild className="text-[14px]">
-            <Link href="/pricing">Start free</Link>
-          </Button>
+        <div className="hidden items-center gap-2 md:flex">
+          <PillLink href="/dashboard" variant="outline">
+            Open the demo
+          </PillLink>
+          <PillLink href="/pricing">Get started</PillLink>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="rounded-full">
             <Link href="/dashboard">Demo</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -93,7 +78,7 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-[17px] font-medium text-ink transition-colors hover:bg-ink/5 hover:text-ink"
+                    className="flex items-center justify-between rounded-md px-3 py-3 text-[17px] text-ink transition-colors hover:bg-ink/5 hover:text-ink"
                   >
                     {link.label}
                   </Link>
@@ -101,22 +86,21 @@ export function SiteHeader() {
                 <Link
                   href="/dashboard"
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between rounded-md px-3 py-3 text-[17px] font-medium text-ink transition-colors hover:bg-ink/5 hover:text-ink"
+                  className="flex items-center justify-between rounded-md px-3 py-3 text-[17px] text-ink transition-colors hover:bg-ink/5 hover:text-ink"
                 >
-                  Command Center
+                  Open the demo
                 </Link>
               </div>
               <div className="mt-auto border-t border-line pt-4">
-                <Button asChild size="lg" className="w-full">
+                <Button asChild size="lg" className="w-full rounded-full">
                   <Link href="/pricing" onClick={() => setOpen(false)}>
-                    Start free
+                    Get started
                   </Link>
                 </Button>
               </div>
             </SheetContent>
           </Sheet>
         </div>
-      </div>
       </div>
     </header>
   );

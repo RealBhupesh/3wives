@@ -1,35 +1,20 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-
-const BACKERS = ["Kestrel Partners", "Arden Ventures", "Northfield Capital", "Halcyon Fund"];
+import Image from "next/image";
+import { PAINTINGS } from "@/components/brand/paintings";
+import { PillLink } from "./section";
 
 export function FinalCta() {
   return (
-    <section className="border-t border-line py-16 md:py-24">
-      <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <h2 className="display max-w-[720px] text-[clamp(38px,5.4vw,68px)]">Give every relationship your best.</h2>
-          <p className="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-muted">
-            Set up in minutes. Your first relationship is free, and nothing is ever sent without your approval.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link href="/pricing">Start free</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href="mailto:sales@3wives.ai?subject=3Wives">Talk to our team</a>
-            </Button>
+    <section className="border-b border-line">
+      <div className="frame py-4">
+        <div className="relative flex min-h-[420px] flex-col justify-between gap-16 overflow-hidden p-6 md:min-h-[520px] md:p-12">
+          <Image src={PAINTINGS.dusk} alt="" fill sizes="(min-width: 1280px) 1248px, 100vw" className="object-cover" />
+          <h2 className="display relative max-w-[560px]">They remember everything you say. Now you do too.</h2>
+          <div className="relative flex flex-wrap gap-2">
+            <PillLink href="/pricing">Get started</PillLink>
+            <PillLink href="/dashboard" variant="outline">
+              Open the demo
+            </PillLink>
           </div>
-        </div>
-        <div className="lg:col-span-4">
-          <p className="text-[14px] text-faint">Backed by</p>
-          <ul className="mt-2 divide-y divide-line border-y border-line text-[15px] font-medium">
-            {BACKERS.map((b) => (
-              <li key={b} className="py-2.5">
-                {b}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

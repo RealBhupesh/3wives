@@ -9,76 +9,7 @@ import type { Commander } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/controls";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { cn } from "@/lib/utils";
-
-export type PlanId = "monogamy" | "dual" | "triple";
-
-export interface Plan {
-  id: PlanId;
-  name: string;
-  price: number;
-  annual: number;
-  tagline: string;
-  description: string;
-  features: string[];
-  cta: string;
-  recommended?: boolean;
-}
-
-export const PLANS: Plan[] = [
-  {
-    id: "monogamy",
-    name: "Solo",
-    price: 0,
-    annual: 0,
-    tagline: "For one relationship, kept with care.",
-    description: "A private space for one relationship, with memory, reminders and drafting.",
-    features: [
-      "1 isolated relationship namespace",
-      "250 memory vectors",
-      "Anniversary + birthday tracking",
-      "Standard response latency",
-      "Community support",
-    ],
-    cta: "Start free",
-  },
-  {
-    id: "dual",
-    name: "Duo",
-    price: 19,
-    annual: 15,
-    tagline: "For two relationships, fully separate.",
-    description: "Two isolated spaces, shared scheduling intelligence, and conflict prevention.",
-    features: [
-      "2 isolated namespaces",
-      "5,000 memory vectors",
-      "Collision prevention engine",
-      "Gift intelligence",
-      "Emotional state model",
-      "Priority draft generation",
-    ],
-    cta: "Choose Duo",
-  },
-  {
-    id: "triple",
-    name: "Trio",
-    price: 49,
-    annual: 39,
-    tagline: "For three relationships, with every safeguard.",
-    description: "The complete platform. Three isolated spaces, priority support, and the incident center.",
-    features: [
-      "3 isolated namespaces",
-      "Unlimited memory vectors (fair use)",
-      "Collision prevention + resolution",
-      "Incident center with damage control",
-      "Gift optimizer across 3 budgets",
-      "p50 inference under 300ms",
-      "Dedicated isolation cluster",
-    ],
-    cta: "Start Trio",
-    recommended: true,
-  },
-];
+import { PLANS, type Plan } from "./plans";
 
 const PROVISION_STEPS = [
   "Verifying commander identity",
@@ -204,59 +135,38 @@ export function PricingCards() {
         <div className="flex items-center gap-2.5">
           <Switch checked={annual} onCheckedChange={setAnnual} aria-label="Bill annually" />
           <span className="text-[15px]">Annual billing</span>
-          <span className="text-[14px] font-medium text-green">
+          <span className="text-[14px] text-green">
             Save 20%
           </span>
         </div>
-        <p className="text-[14px] text-faint">Prices in USD. Demo environment, nothing is charged.</p>
+        <p className="text-[14px] text-faint">Prices in USD</p>
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-6 grid border-t border-line max-lg:divide-y max-lg:divide-line lg:grid-cols-3 lg:divide-x lg:divide-line">
         {PLANS.map((plan) => {
           const price = annual ? plan.annual : plan.price;
           return (
-            <div
-              key={plan.id}
-              id={plan.id}
-              className={cn(
-                "flex scroll-mt-24 flex-col rounded-lg border bg-surface p-6",
-                plan.recommended ? "border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border-line-strong",
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="text-[18px] font-semibold tracking-[-0.02em]">{plan.name}</h3>
-                {plan.recommended && (
-                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-[13px] font-medium text-white">Most chosen</span>
-                )}
-              </div>
-              <p className="mt-1 text-[15px] leading-snug text-muted">{plan.tagline}</p>
-              <div className="mt-6 flex items-baseline gap-1.5">
-                <span className="text-[44px] font-semibold leading-none tracking-[-0.045em] tabular-nums">${price}</span>
-                <span className="text-[15px] text-muted">/month</span>
-              </div>
-              <p className="mt-2 text-[14px] text-faint">
-                {annual
-                  ? plan.price === 0
-                    ? "Free forever"
-                    : `$${price * 12} billed annually`
-                  : plan.price === 0
-                    ? "No card required"
-                    : "Billed monthly"}
+            <div key={plan.id} id={plan.id} className="flex scroll-mt-24 flex-col py-8 lg:px-7 lg:first:pl-0 lg:last:pr-0">
+              <h3 className="text-[24px] tracking-[-0.025em]">{plan.name}</h3>
+              <p className="lede mt-1">{plan.tagline}</p>
+              <p className="mt-10 text-[42px] leading-none tracking-[-0.04em] tabular-nums">
+                ${price} <span className="text-[16px] tracking-[-0.01em] text-faint">a month</span>
               </p>
-
+              <p className="mt-2 text-[14px] text-faint">
+                {plan.price === 0 ? "No card required" : annual ? `$${price * 12} billed annually` : "Billed monthly"}
+              </p>
               <Button
                 onClick={() => choose(plan)}
                 variant={plan.recommended ? "default" : "outline"}
                 size="lg"
-                className="mt-6 w-full"
+                className="mt-6 w-full rounded-full font-normal"
               >
                 {plan.cta}
               </Button>
-
-              <ul className="mt-6 space-y-3 border-t border-line pt-6">
+              <ul className="mt-7 space-y-2.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug">
-                    <Check className="mt-0.5 size-4 shrink-0 text-green" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-faint" />
                     {feature}
                   </li>
                 ))}
@@ -268,16 +178,15 @@ export function PricingCards() {
 
       <div
         id="enterprise"
-        className="mt-4 flex scroll-mt-24 flex-col items-start justify-between gap-4 rounded-lg border border-line-strong p-6 sm:flex-row sm:items-center"
+        className="flex scroll-mt-24 flex-col items-start justify-between gap-4 border-y border-line py-8 sm:flex-row sm:items-center"
       >
         <div>
-          <h3 className="text-[18px] font-semibold tracking-[-0.02em]">Enterprise</h3>
-          <p className="mt-1 max-w-[620px] text-[15px] leading-relaxed text-muted">
-            For four or more relationships. Custom identity routing, private isolation clusters, and a dedicated
-            relationship operations team.
+          <h3 className="text-[24px] tracking-[-0.025em]">Enterprise</h3>
+          <p className="lede mt-1 max-w-[560px]">
+            For four or more relationships. Your own private deployment and a team that knows your calendar.
           </p>
         </div>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline" size="lg" className="rounded-full font-normal">
           <a href="mailto:enterprise@3wives.ai?subject=Enterprise%20relationship%20infrastructure">Contact sales</a>
         </Button>
       </div>
@@ -290,8 +199,7 @@ export function PricingCards() {
 export function PricingFinePrint() {
   return (
     <p className="mt-5 text-[14px] leading-relaxed text-faint">
-      All plans include 99.9% context isolation. Cancel anytime. This is a demonstration environment: there are no
-      external messaging integrations, and no messages are sent.
+      Every plan keeps relationships fully apart. This is a product demo, so nothing is charged and no messages are sent.
     </p>
   );
 }
