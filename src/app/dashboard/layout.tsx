@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { DashboardChrome } from "@/components/dashboard/chrome";
+import { Shell } from "@/components/app/shell";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Command Center",
-    template: "%s — 3Wives AI",
-  },
-  description:
-    "Relationship infrastructure command center: stability, coverage, emotional debt, collisions, gifts and incidents across three isolated contexts.",
+  title: { default: "Inbox | 3Wives", template: "%s | 3Wives" },
+  description: "The 3Wives demo. Everything in it is sample data, saved only in your browser.",
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return <DashboardChrome>{children}</DashboardChrome>;
+  return <Shell>{children}</Shell>;
 }

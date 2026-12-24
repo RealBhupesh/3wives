@@ -1,24 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Host_Grotesk } from "next/font/google";
+import { Host_Grotesk, Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { DemoProvider } from "@/lib/store";
 import "./globals.css";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
   variable: "--font-host",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -30,19 +24,12 @@ export const metadata: Metadata = {
   },
   description:
     "3Wives remembers what each person told you, drafts replies in your voice, and catches double bookings before anyone else does.",
-  applicationName: "3Wives AI",
-  keywords: [
-    "relationship orchestration",
-    "conversational inference",
-    "context isolation",
-    "AI digital twin",
-    "relationship infrastructure",
-  ],
+  applicationName: "3Wives",
   openGraph: {
     title: "3Wives: one assistant for every relationship you keep",
     description:
       "3Wives remembers what each person told you, drafts replies in your voice, and catches double bookings before anyone else does.",
-    siteName: "3Wives AI",
+    siteName: "3Wives",
     type: "website",
   },
   twitter: {
@@ -65,7 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${hostGrotesk.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${hostGrotesk.variable}`}>
       <body className="min-h-screen bg-ground text-ink antialiased">
         <a
           href="#main"
@@ -79,12 +66,12 @@ export default function RootLayout({
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#ffffff",
-              border: "1px solid rgba(11,13,18,0.1)",
-              boxShadow: "0 8px 24px -12px rgba(15,23,42,0.18)",
-              color: "#0b0d12",
-              borderRadius: "10px",
+              background: "#1f1f1f",
+              border: "none",
+              color: "#fff",
+              borderRadius: "8px",
               fontSize: "13px",
+              padding: "10px 14px",
             },
           }}
         />

@@ -1,10 +1,17 @@
-import type { StaticImageData } from "next/image";
-import dawn from "@/assets/paintings/dawn.jpg";
-import dusk from "@/assets/paintings/dusk.jpg";
-import isabella from "@/assets/paintings/isabella.jpg";
-import olivia from "@/assets/paintings/olivia.jpg";
-import sophia from "@/assets/paintings/sophia.jpg";
-import type { WifeId } from "@/lib/types";
+import cliff from "@/assets/paintings/cliff.jpg";
+import lilies from "@/assets/paintings/lilies.jpg";
+import pond from "@/assets/paintings/pond.jpg";
+import snow from "@/assets/paintings/snow.jpg";
+import storm from "@/assets/paintings/storm.jpg";
+import wheat from "@/assets/paintings/wheat.jpg";
 
-/** Every person has a painting that stands in for a portrait. Dawn and dusk belong to nobody. */
-export const PAINTINGS: Record<WifeId | "dawn" | "dusk", StaticImageData> = { sophia, olivia, isabella, dawn, dusk };
+/**
+ * Public-domain works from the Art Institute of Chicago (CC0), cropped:
+ * cliff   Monet, Cliff Walk at Pourville, 1882
+ * lilies  Monet, Water Lilies, 1906
+ * pond    Monet, Water Lily Pond, 1917–19
+ * wheat   Monet, Stacks of Wheat (End of Summer), 1890–91
+ * storm   Boudin, Approaching Storm, 1864
+ * snow    Turner, Valley of Aosta: Snowstorm, Avalanche, and Thunderstorm, 1836–37
+ */
+export const PAINTINGS = { cliff, lilies, pond, snow, storm, wheat };

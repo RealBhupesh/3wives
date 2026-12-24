@@ -2,27 +2,23 @@
 
 @theme {
   --color-ground: #fcfcfc;
+  --color-shell: #ededee;
   --color-surface: #ffffff;
   --color-surface-2: #f6f6f7;
   --color-surface-3: #ececee;
   --color-ink: #191919;
   --color-muted: #50535b;
   --color-faint: #6c6f78;
-  --color-accent: #1b5bd7;
-  --color-accent-dim: #154ab3;
-  --color-sophia: #f26b1d;
-  --color-olivia: #6e56f8;
-  --color-isabella: #0f9d8a;
-  --color-violet: #6e56f8;
+  --color-accent: #2563eb;
+  --color-accent-dim: #1d4fc4;
   --color-green: #0f7a3d;
   --color-amber: #9a5b00;
   --color-red: #c8282d;
   --color-line: rgba(9, 9, 11, 0.08);
   --color-line-strong: rgba(9, 9, 11, 0.14);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-host), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -112,45 +108,6 @@ a:focus-visible {
     color: var(--color-faint);
   }
 
-  /* Section kicker: quiet sentence-case label, not tracked caps */
-  .mono-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    color: var(--color-muted);
-  }
-
-  .mono-value {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-
-  .panel {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-  }
-
-  .panel-flat {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-  }
-
-  .panel-inset {
-    background: var(--color-surface-2);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
-  }
-
-  .hairline {
-    border-color: var(--color-line);
-  }
-
   .hide-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -164,8 +121,8 @@ a:focus-visible {
     box-shadow: 0 0 0 1px rgba(17, 18, 20, 0.08), 0 1px 2px rgba(17, 18, 20, 0.04), 0 24px 60px -24px rgba(17, 18, 20, 0.28);
   }
 
-  .tabular {
-    font-variant-numeric: tabular-nums;
+  .shadow-card {
+    box-shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
   }
 }
 
@@ -226,9 +183,6 @@ a:focus-visible {
   from { height: var(--radix-accordion-content-height); opacity: 1; }
   to { height: 0; opacity: 0; }
 }
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
 /* CSS rather than JS, so content is never stuck hidden under reduced motion. */
 @keyframes page-in {
   from { opacity: 0; }
@@ -244,63 +198,6 @@ a:focus-visible {
 .animate-slide-out-right { animation: slide-out-right 0.18s ease-in; }
 .animate-accordion-down { animation: accordion-down 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
 .animate-accordion-up { animation: accordion-up 0.18s ease-in; }
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 currentColor;
-  }
-  50% {
-    opacity: 0.65;
-    box-shadow: 0 0 0 4px transparent;
-  }
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: currentColor;
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-
-@keyframes ticker {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-@keyframes scan {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.6;
-  }
-  85% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-}
-
-@keyframes dash {
-  to {
-    stroke-dashoffset: -240;
-  }
-}
-
-.animated-dash {
-  stroke-dasharray: 3 7;
-  animation: dash 8s linear infinite;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

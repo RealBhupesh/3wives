@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "flex h-9 w-full rounded-md border border-line bg-ink/[0.025] px-3 py-1 text-[14px] text-ink shadow-none transition-colors placeholder:text-faint focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50";
+  "flex h-8 w-full rounded-[7px] border border-line-strong bg-white px-2.5 py-1 text-[13px] text-ink shadow-none transition-colors placeholder:text-faint focus-visible:border-line-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, type, ...props }, ref) => (
@@ -29,11 +29,14 @@ export const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttribute
 );
 Label.displayName = "Label";
 
+const CHEVRON = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="#6c6f78" stroke-width="1.3"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')}")`;
+
 export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(
-  ({ className, children, ...props }, ref) => (
+  ({ className, children, style, ...props }, ref) => (
     <select
       ref={ref}
-      className={cn(base, "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 fill=%22none%22 stroke=%22%238c8d99%22 stroke-width=%22.8%22><path d=%22M2 4l4 4 4-4%22/></svg>')] bg-[length:12px] bg-[right_12px_center] bg-no-repeat pr-8", className)}
+      style={{ backgroundImage: CHEVRON, ...style }}
+      className={cn(base, "appearance-none bg-[length:12px] bg-[position:right_9px_center] bg-no-repeat pr-7", className)}
       {...props}
     >
       {children}

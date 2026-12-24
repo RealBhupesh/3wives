@@ -14,7 +14,7 @@ const COLUMNS = [
   {
     title: "Demo",
     links: [
-      { label: "Command center", href: "/dashboard" },
+      { label: "Inbox", href: "/dashboard" },
       { label: "Conversations", href: "/dashboard/conversations" },
       { label: "Memory", href: "/dashboard/memory" },
       { label: "Calendar", href: "/dashboard/calendar" },
